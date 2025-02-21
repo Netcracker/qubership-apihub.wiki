@@ -52,6 +52,8 @@ To create new personal access token:
    - API to generate the token - [POST /api/v1/personalAccessToken](https://github.com/Netcracker/qubership-apihub-backend/blob/28_personal_access_token/docs/api/Public%20Registry%20API.yaml#L2991):
      - name - \<user input from Name field\>
      - daysUntilExpiry - \<user input from Expiration field\>
+6. User clicks Copy **button**.
+7. The system copies the value to clipboard and shows message "Personal access token copied".
 6. User reloads the page.
 7. The system no longer shows previously generated token.
 
