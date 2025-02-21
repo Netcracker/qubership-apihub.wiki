@@ -15,7 +15,7 @@
 ***
 
 # Description
-The functionality provide a user with the ability to generate, view and delete personal access tokens.  
+The functionality provides a user with the ability to generate, view and delete personal access tokens.   
 Personal access tokens are an alternative to using API key or Bearer token for authentication to APIHUB when using APIHUB API. Personal access tokens are intended to access APIHUB resources on behalf of yourself.
 
 # Start Point
