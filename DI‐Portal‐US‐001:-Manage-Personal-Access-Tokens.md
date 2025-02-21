@@ -67,3 +67,6 @@ To delete existing token:
 7. The system deletes the token. The deleted token can no no longer be used to authenticate to APIHUB.
    - API to delete token - [DELETE /api/v1/personalAccessToken/{id}](https://github.com/Netcracker/qubership-apihub-backend/blob/28_personal_access_token/docs/api/Public%20Registry%20API.yaml#L3122):
      - id - Id of the token that shall be deleted.
+
+# Screen View
+tbd
