@@ -2,8 +2,7 @@
 **Design Item Name**: Create Workspace  
 **Related Design Items**: -  
 **Related API**: 
-  * Create a new package ([POST /api/v2/packages]())
-  * Get packages list ([GET /api/v2/packages]())
+  * Create a new package ([POST /api/v2/packages](https://github.com/Netcracker/qubership-apihub-backend/blob/develop/docs/api/Public%20Registry%20API.yaml#L1010))
 
 **Revision History:**  
 
@@ -20,7 +19,7 @@ Workspace is first level grouping entity for groups, packages and dashboards. Wo
 1. Operation is initiated manually by sysadm from APIHUB Portal → Workspace tab.
 
 # Execution
-1. Sysadm clicks [Create] button. If user is not sysadm, then Create button will not be visible.
+1. Sysadm clicks **Create** button. If user is not sysadm, then Create button will not be visible.
 2. The system opens Create Workspace popup with the following fields:
    * Name - required field.
    * Alias - required field. Alias must be unique within parent group/workspace. If alias is not unique, the system shows the following message when user clicks Create button: "Alias "%s" is already reserved. Please use another alias.". Alias must be no longer than 10 characters.
@@ -28,7 +27,7 @@ Workspace is first level grouping entity for groups, packages and dashboards. Wo
    * Private - if checked, then package will be private and by default, will be visible to the current user only. 
 3. User clicks **Create** button. 
 4. The system creates new workspace.
-   - API to create workspace - [POST /api/v2/packages]():  
+   - API to create workspace - [POST /api/v2/packages](https://github.com/Netcracker/qubership-apihub-backend/blob/develop/docs/api/Public%20Registry%20API.yaml#L1010):  
      - kind = workspace
      - name = \<user input from Name field\>
      - alias = \<user input from Alias field\>
