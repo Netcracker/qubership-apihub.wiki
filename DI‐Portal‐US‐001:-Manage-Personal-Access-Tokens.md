@@ -60,6 +60,7 @@ To create new personal access token:
 To delete existing token:
 1. User opens Personal Access Tokens page.
 2. User hovers over the row with token that needs to be deleted.
+3. The system shoes Delete button with "Delete" tooltip on hover.
 3. User clicks **Delete** button.
 4. The system shows confirmation message "Delete token <token name>? Once a token is deleted, it can no longer be used to authenticate to APIHUB.".
 5. User clicks **Delete**.
