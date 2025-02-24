@@ -27,7 +27,7 @@ To see the list of existing personal access tokens:
 2. The system shows the table with existing tokens.
    - The system shows the following information: 
      - Name - short name of the token.
-     - Expiration Date - date after which something token is no longer in active.
+     - Expiration Date - date after which token is no longer in active.
      - Status - current status of the token: active - if current date is less than expiration date, expired if current date is equal to or greater than expiration date. Expired token cannot be used to authenticate to APIHUB.
    - API to show list of tokens - [GET /api/v1/personalAccessToken](https://github.com/Netcracker/qubership-apihub-backend/blob/28_personal_access_token/docs/api/Public%20Registry%20API.yaml#L3071)
 
