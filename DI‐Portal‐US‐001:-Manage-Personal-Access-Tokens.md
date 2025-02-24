@@ -33,8 +33,8 @@ To see the list of existing personal access tokens:
 
 To create new personal access token:
 1. User opens Personal Access Tokens page.
-2. The system checks that user has no more than 100 tokens. If there are more than 100 token, then the system disables the button and show the following tooltip on hover: "You can have up to 100 tokens. Please delete some tokens before creating a new one."
-   - The limitation to 100 token is applicable to both active and expired token (but not deleted token).
+2. The system checks that user has no more than 100 tokens. If there are more than 100 tokens, then the system disables the button and shows the following tooltip on hover: "You can have up to 100 tokens. Please delete some tokens before creating a new one."
+   - The limitation to 100 token is applicable to both active and expired tokens (but not deleted tokens).
 3. Use fills the following fields:
    - Name - name for the token. Field is required and value must be unique within current user tokens.
      - If user clicks Generate button without value in the field, the system shows an error message "The field must be filled".
