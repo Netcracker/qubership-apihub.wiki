@@ -59,7 +59,7 @@ To create role:
 To edit permissions of the role:
 1. User opens User Roles tab.
 2. User hovers over column with role and clicks **Edit** button.  
-It is prohibited to edit roles with readOnly = true - Admin, Viewer and None. If user hovers over such role, the Edit button will be disabled with tooltip: "<Role> cannot be edited".
+It is prohibited to edit roles with readOnly = true - Admin, Viewer and None. If user hovers over such role, the Edit button will be disabled with tooltip: "\<Role'> cannot be edited".
 3. The system opens Edit Role popup. Role name field is disabled since it is prohibited to change role name.
 4. User changes permissions for the role and clicks **Update**.
 5. The system saves changes.
@@ -68,7 +68,7 @@ It is prohibited to edit roles with readOnly = true - Admin, Viewer and None. If
 To delete role:
 1. User opens User Roles tab.
 2. User hovers over column with role and clicks **Delete** button.  
-It is prohibited to delete roles with readOnly = true - Admin, Viewer and None. If user hovers over such role, the Edit button will be disabled with tooltip: "<Role> cannot be deleted".
+It is prohibited to delete roles with readOnly = true - Admin, Viewer and None. If user hovers over such role, the Edit button will be disabled with tooltip: "\<Role\> cannot be deleted".
 4. The system shows confirmation message.
 5. The user clicks **Delete** button.
 6. The system deletes role. If deleted role was assigned to a user in some package (any kind), then this role will be removed from the user in this package.
