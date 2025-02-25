@@ -10,5 +10,7 @@
 ## Portal Global Settings
   - [Manage Roles](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90GS%E2%80%90001:-Manage-Roles)
   - [Manage System Tokens](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90GS%E2%80%90002:-Manage-System-Tokens)
+  - [Roles Hierarchy](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90GS%E2%80%90003:-Roles-Hierarchy)
+
 ## Portal User Settings
   - [Manage Personal Access Tokens](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90US%E2%80%90001:-Manage-Personal-Access-Tokens)
