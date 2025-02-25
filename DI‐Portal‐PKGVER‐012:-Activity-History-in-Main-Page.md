@@ -52,6 +52,7 @@ The system allows searching events by user name or package name. See details abo
 The system allows filtering events by event groups: See details about filters in [DI-Portal-PKGVER-012: Activity History](https://bass.netcracker.com/display/APIM/DI-Portal-PKGVER-012%3A+Activity+History).
 
 ## Screen View
+tbd
 
 # Flow 2 (for specific workspace or group)
 ## Start Point
@@ -67,3 +68,4 @@ The system allows filtering events by event groups: See details about filters in
 All functionality for activity history panel is the same as in "Flow 1".
 
 ## Screen View
+tbd
