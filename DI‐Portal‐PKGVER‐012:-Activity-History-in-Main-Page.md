@@ -3,7 +3,7 @@
 **Related Design Items**:
   - [Shared Packages](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90GF%E2%80%90006:-Shared-Packages)
   - [Favorite packages, dashboards, groups, workspaces](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90GF%E2%80%90005:-Favorite-packages,-dashboards,-groups,-workspaces)
-  - Activity History
+  - [Activity History](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90012:-Activity-History)
 
 **Related API**: 
   - Get activity history (GET /api/v4/activity)
@@ -17,7 +17,7 @@
 
 ***
 
-#Description
+# Description
 The functionality provides a user with the ability to view list of actions that are made by the users in some groups/packages/dashboards.
 
 # Flow 1 (For Favorite, Shared, Private tabs) 
