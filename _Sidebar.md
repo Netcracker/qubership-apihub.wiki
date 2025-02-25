@@ -8,6 +8,6 @@
   - [Favorite packages, dashboards, groups, workspaces](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90GF%E2%80%90005:-Favorite-packages,-dashboards,-groups,-workspaces)
 
 ## Portal Global Settings
-
+  - [Manage Roles](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90GS%E2%80%90001:-Manage-Roles)
 ## Portal User Settings
   - [Manage Personal Access Tokens](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90US%E2%80%90001:-Manage-Personal-Access-Tokens)
