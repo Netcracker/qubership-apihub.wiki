@@ -21,7 +21,7 @@ Each user in Portal can create personal workspace that will be available only fo
 
 # Execution
 1. User opens Private tab
-2. The system shows page with [Create Private Workspace] button if user does not have private workspace.
+2. The system shows page with **Create Private Workspace** button if user does not have private workspace.
 3. User clicks **Create Private Workspace** button.
 4. The system creates private workspace and opens it.
    - API to create private workspace - POST /api/v2/users/{userId}/space:
@@ -29,3 +29,6 @@ Each user in Portal can create personal workspace that will be available only fo
 
 Only one private workspace can exist per user and the user who created personal workspace has Admin role for this space.  
 "User" table in db has column "PrivateWorkspaceId". In case if there is integration with e.g. ADFS, PrivateWorkspaceId is automatically generated for the user by userId. During local user creation, there is an ability to specify PrivateWorkspaceId, but if it is not specified, then it will be generated automatically.
+
+# Screen View
+tbd
