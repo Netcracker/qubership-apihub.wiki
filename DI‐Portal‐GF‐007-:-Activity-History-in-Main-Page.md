@@ -48,7 +48,7 @@ The panel contains the list of events for all packages/dashboards/groups present
 5. User clicks left chevron button.
 6. The system expands activity history panel and saves state of the panel in local storage (expandActivityHistoryPanel: true).
 
-The system allows searching events by user name or package name. See details about search in [Activity History](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90012:-Activity-History).
+The system allows searching events by user name or package name. See details about search in [Activity History](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90012:-Activity-History).  
 The system allows filtering events by event groups: See details about filters in [Activity History](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90012:-Activity-History).
 
 ## Screen View
