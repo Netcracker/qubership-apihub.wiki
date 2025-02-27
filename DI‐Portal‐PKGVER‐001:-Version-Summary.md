@@ -1,5 +1,5 @@
 **Design Item ID**: DI-Portal-PKGVER-001  
-**Design Item Name**: Version summary
+**Design Item Name**: Version Summary  
 **Related Design Items**: -  
 **Related API**: 
   - Get package version content (GET /api/v3/packages/{packageId}/versions/{version})
