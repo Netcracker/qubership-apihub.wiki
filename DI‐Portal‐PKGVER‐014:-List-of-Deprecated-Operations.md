@@ -36,7 +36,7 @@ The functionality provides a user with the ability to view the list of all depre
    - By default, all operations are collapsed. 
    - If operation itself is deprecated, but does not have any deprecated item, then neither chevron nor human-readable description are shown.
    - Human-readable descriptions are generated based on the following rules:
-     - for REST API: [Human-readable description for deprecated items for OpenAPI 3.0]()
+     - for REST API: [Human-readable description for deprecated items for OpenAPI 3.0](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90015:-Human%E2%80%90readable-description-for-deprecated-items-for-OpenAPI-3.0)
      - for GraphQL API: _not supported_
 
 User can switch between list and detailed view in the same way as it described in [List of Operations]()
