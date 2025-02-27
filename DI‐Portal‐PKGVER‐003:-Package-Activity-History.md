@@ -1,7 +1,7 @@
 **Design Item ID**: DI-Portal-PKGVER-003  
 **Design Item Name**: Package Activity History  
 **Related Design Items**:
-  - [Activity History](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90012:-Activity-History).
+  - [Activity History](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90012:-Activity-History)
 
 **Related API**: 
   - Get activity history for the package (GET /api/v2/packages/{packageId}/activity)  
