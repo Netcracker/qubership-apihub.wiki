@@ -1,6 +1,7 @@
 **Design Item ID**: DI-Portal-PKGVER-014  
 **Design Item Name**: List of Deprecated Operations  
 **Related Design Items**:
+  - [Human‐readable description for deprecated items for OpenAPI 3.0](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90015:-Human%E2%80%90readable-description-for-deprecated-items-for-OpenAPI-3.0)
 
 **Related API**: 
   - Get list of deprecated operations (GET /api/v2/packages/{packageId}/versions/{version}/{apiType}/deprecated)
