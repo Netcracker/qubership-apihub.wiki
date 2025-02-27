@@ -11,6 +11,7 @@
 
 ## Package Version
   - [Version summary](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90001:-Version-summary)
+  - [List of Deprecated Operations](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90014:-List-of-Deprecated-Operations)
   - [Activity History](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90012:-Activity-History)
 
 ## Portal Global Settings
