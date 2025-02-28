@@ -36,7 +36,7 @@ User navigates to APIHUB Portal → workspace → group → package version →
        - format = \<exported file format selected by the user/>
    - if cache exists, the system exports specification in the required format.
    - if cache does not exists, the system executes async build task to transform document
-     - API: [POST /api/v3/packages/{packageId}/versions/{version}/{apiType}/build/groups/{groupName}/buildType/{buildType}](https://apihub.netcracker.com/portal/packages/NC.CP.AH.RS/develop/operations/rest/api-v3-packages-packageid-versions-version-apitype-build-groups-groupname-buildtype-buildtype-post#/)
+     - API: POST /api/v3/packages/{packageId}/versions/{version}/{apiType}/build/groups/{groupName}/buildType/{buildType}
        - apiType = rest
        - buildType = reducedSourceSpecifications
        - groupName = \<name of the exported group/>
@@ -78,7 +78,7 @@ sequenceDiagram
     portal -> backend: POST /api/v3/packages/{packageId}/publish/{publishId}/status (save buildResult)
     backend --> portal: 204 response
     
-    portal ->> backend: GET /api/v3/packages/{packageId}/versions/{version}/{apiType}/groups/{groupName}/documents
+    portal ->> backend: GET /api/v3/packages/{packageId}/versions/{version}/{apiType}/export/groups/{groupName}/buildType/{buildType} (buildType = reducedSourceSpecifications)
     backend -->> portal: 200 response
 ```
 
