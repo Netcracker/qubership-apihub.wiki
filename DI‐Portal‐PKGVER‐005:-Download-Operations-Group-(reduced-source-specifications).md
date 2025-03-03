@@ -60,7 +60,7 @@ sequenceDiagram
     participant api-processor
     participant backend
 
-    portal ->> backend: GET /api/v3/packages/{packageId}/versions/{version}/{apiType}/groups/{groupName}/documents (buildType = reducedSourceSpecifications)
+    portal ->> backend: GET /api/v3/packages/{packageId}/versions/{version}/{apiType}/export/groups/{groupName}/buildType/{buildType} (buildType = reducedSourceSpecifications)
     backend -->> portal: 404 response (cache does not exist)
 
     portal ->> backend: POST /api/v3/packages/{packageId}/versions/{version}/{apiType}/groups/{groupName}/documents
