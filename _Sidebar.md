@@ -19,6 +19,9 @@
   - [Download Operations Group (combined specification)](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90006:-Download-Operations-Group-(combined-specification))
   - [Activity History](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90012:-Activity-History)
 
+## Package Settings
+  - [Configure List of OAS Extensions Preserved on Export](https://github.com/Netcracker/qubership-apihub/wiki/Configure-List-of-OAS-Extensions-Preserved-on-Export)
+
 ## Portal Global Settings
   - [Manage Roles](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90GS%E2%80%90001:-Manage-Roles)
   - [Manage System Tokens](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90GS%E2%80%90002:-Manage-System-Tokens)
