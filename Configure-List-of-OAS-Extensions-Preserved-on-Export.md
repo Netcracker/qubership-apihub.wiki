@@ -46,7 +46,7 @@ It is impossible to change extension that was inherited.
    - Inherited extensions are disabled and cannot be removed.
    - Direct extensions are enabled and can be removed.
    - Mixed extension is displayed as own package extension (i.e., it is not disabled and can be removed).
-7. User hovers over inherited (disabled) OAS extension.
+7. User hovers over inherited (disabled) or mixed OAS extension.
 8. The system shows tooltip with the list of packages from which the extension was inherited. 
 9. User hovers over direct extension and deletes it.
 10. The system removes the value from popup.
