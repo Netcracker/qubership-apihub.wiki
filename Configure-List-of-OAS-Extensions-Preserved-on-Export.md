@@ -34,15 +34,15 @@ It is impossible to change extension that was inherited.
 
 # Execution
 1. User opens Export Settings tab.
-2. The system shows "List of OAS Extensions Preserved on Export" parameter with list of **unique** OAS extensions (both inherited and own package extensions).
+2. The system shows "List of OAS Extensions Preserved on Export" parameter with the list of existing **unique** OAS extensions (including inherited/mixed extensions).
    - API to show list of extensions: GET /api/v1/packages/{packageId}/exportConfig.
-3. User hovers over OAS Extensions Preserved on Export parameter.
+3. User hovers over "OAS Extensions Preserved on Export" parameter.
 4. The system shows Edit button.
-5. User clicks Edit button.
+5. User clicks **Edit** button.
 6. The system opens Edit List of OAS Extensions Preserved on Export popup.  
-   - In popup the system shows **unique** list of already specified OAS extensions. Extensions are sorted in the following way:
+   - In popup the system shows **unique** list of existing OAS extensions (including inherited/mixed extensions). Extensions are sorted in the following way:
      1. firstly, inherited extensions sorted in alphabetical order are displayed.
-     2. secondary, own package extensions sorted in alphabetical order are displayed.
+     2. secondary, direct/mixed extensions sorted in alphabetical order are displayed.
    - Inherited extensions are disabled and cannot be removed.
    - Direct extensions are enabled and can be removed.
    - Mixed extension is displayed as own package extension (i.e., it is not disabled and can be removed).
@@ -53,10 +53,10 @@ It is impossible to change extension that was inherited.
 11. User hovers over mixed extension and deletes it.
 12. The extension becomes inherited extension and displays appropriately (see points 6-8).
     - Note: in fact, the system removes the value from popup, but since the same extension value was inherited from parent package(s), it is still displayed in popup, but now it becomes inherited extension and it displays appropriately.
-13. User enters an extension that already exists (among all extensions, including inherited ones).
+13. User enters an extension that already exists (among all extensions, including inherited/mixed ones).
 14. The system shows an error message: "\<extension\>" already exists.
     - Note: this validation is available only on client side; server validates uniqueness of extensions only among direct package extensions.
-15. User enters unique (among all extensions, including inherited ones) extension and clicks Save.
+15. User enters unique (among all extensions, including inherited/mixed ones) extension and clicks **Save**.
 16. The system saves the value and closes popup.
     - API to update extensions PATCH /api/v1/packages/{packageId}/exportConfig:
       - The full list of direct extensions must be included in "allowedOasExtensions" parameter in the request, as the request replaces the items in the array rather than adding to them.
