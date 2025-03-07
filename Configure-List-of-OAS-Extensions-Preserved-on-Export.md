@@ -2,6 +2,8 @@
 **Design Item Name**: Configure List of OAS Extensions Preserved on Export  
 **Related Design Items**: -  
 **Related API**: 
+  - GET /api/v1/packages/{packageId}/exportConfig
+  - PACTH /api/v1/packages/{packageId}/exportConfig
 
 **Revision History:**  
 
@@ -17,12 +19,6 @@ OpenAPI specification can be extended via OAS extensions. These extensions can c
 APIHUB allows users to export OpenAPI specifications without those OAS extensions that are not defined in the allowed list of OAS extensions.
 Current page contains information about configuration of allowed list of OAS extensions (i.e. extensions that shall be preserved in OAS specifications during their export).
 
-# Start Point
-
-1. Workspace/group/dashboard/package settings page -> Export Settings tab
-
-# Execution
-
 **Note:** on this page the word "package" refers to all kinds of packages - workspaces, groups, dashboards, and packages.
 
 **Glossary**
@@ -32,6 +28,11 @@ It is impossible to change extension that was inherited.
   - Direct extension - extension that is directly specified for the current package and there is no identical extension which was inherited. For such an extension GET /api/v1/packages/{packageId}/exportConfig returns packageId that is equal to the packageId of the current package.
   - Mixed extension - extension that was inherited from parent package(s) **and** identical extension was directly specified for the current package. In this case GET /api/v1/packages/{packageId}/exportConfig returns one extension multiple times - one of which has a packageId that is equal to the current packageId and at least one of which has a packageId that is not equal to the current package. 
 
+# Start Point
+
+1. Workspace/group/dashboard/package settings page -> Export Settings tab
+
+# Execution
 1. User opens Export Settings tab.
 2. The system shows "List of OAS Extensions Preserved on Export" parameter with list of **unique** OAS extensions (both inherited and own package extensions).
    - API to show list of extensions: GET /api/v1/packages/{packageId}/exportConfig.
