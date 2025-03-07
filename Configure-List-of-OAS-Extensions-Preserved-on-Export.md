@@ -7,7 +7,7 @@
 
 | Date           | Description                         |
 | -------------- | ----------------------------------- |
-|08-03-2025      |initial version: https://github.com/Netcracker/qubership-apihub/issues/64|
+|08-03-2025      |initial version. https://github.com/Netcracker/qubership-apihub/issues/64, https://github.com/Netcracker/qubership-apihub/issues/71|
 
 ***
 
@@ -26,9 +26,11 @@ Current page contains information about configuration of allowed list of OAS ext
 **Note:** on this page the word "package" refers to all kinds of packages - workspaces, groups, dashboards, and packages.
 
 **Glossary**
-  - Inherited extension - extension that was specified on the parent package and is inherited by the current package. For such an extension (GET /api/v1/packages/{packageId}/exportConfig) packageId is not equal to the packageId of the current package. It is impossible to change extension that was inherited.
-  - Direct extension - extension that is directly specified for the current package. For such an extension (GET /api/v1/packages/{packageId}/exportConfig) packageId is equal to the packageId of the current package.
-  - Mixed extension - extension that was inherited from parent package(s) **and** extension with the same value was directly specified for the current package. In this case GET /api/v1/packages/{packageId}/exportConfig returns one extension multiple times - one of which has a packageId that is equal to the current packageId and at least one of which has a packageId that is not equal to the current package. 
+  - Inherited extension - extension that was inherited from parent package. For such an extension GET /api/v1/packages/{packageId}/exportConfig returns packageId that is not equal to the packageId of the current package. 
+If the GET method returns multiple identical extensions, none of their packageIds will match the identifier of the current package.  
+It is impossible to change extension that was inherited.
+  - Direct extension - extension that is directly specified for the current package and there is no identical extension which was inherited. For such an extension GET /api/v1/packages/{packageId}/exportConfig returns packageId that is equal to the packageId of the current package.
+  - Mixed extension - extension that was inherited from parent package(s) **and** identical extension was directly specified for the current package. In this case GET /api/v1/packages/{packageId}/exportConfig returns one extension multiple times - one of which has a packageId that is equal to the current packageId and at least one of which has a packageId that is not equal to the current package. 
 
 1. User opens Export Settings tab.
 2. The system shows "List of OAS Extensions Preserved on Export" parameter with list of **unique** OAS extensions (both inherited and own package extensions).
