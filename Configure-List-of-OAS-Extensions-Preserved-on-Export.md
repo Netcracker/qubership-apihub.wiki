@@ -7,7 +7,7 @@
 
 | Date           | Description                         |
 | -------------- | ----------------------------------- |
-|||
+|08-03-2025      |initial version: https://github.com/Netcracker/qubership-apihub/issues/64|
 
 ***
 
@@ -28,11 +28,11 @@ Current page contains information about configuration of allowed list of OAS ext
 **Glossary**
   - Inherited extension - extension that was specified on the parent package and is inherited by the current package. For such an extension (GET /api/v1/packages/{packageId}/exportConfig) packageId is not equal to the packageId of the current package. It is impossible to change extension that was inherited.
   - Direct extension - extension that is directly specified for the current package. For such an extension (GET /api/v1/packages/{packageId}/exportConfig) packageId is equal to the packageId of the current package.
-  - Mixed extension - extension that was inherited from one or multiple parent packages and extension with the same value was directly specified for the current package.
+  - Mixed extension - extension that was inherited from parent package(s) **and** extension with the same value was directly specified for the current package. In this case GET /api/v1/packages/{packageId}/exportConfig returns one extension multiple times - one of which has a packageId that is equal to the current packageId and at least one of which has a packageId that is not equal to the current package. 
 
 1. User opens Export Settings tab.
-2. The system shows List of OAS Extensions Preserved on Export parameter with list of **unique** OAS extensions (both inherited and own package extensions).
-   - API to show list of extensions: GET /api/v1/packages/{packageId}/exportConfig
+2. The system shows "List of OAS Extensions Preserved on Export" parameter with list of **unique** OAS extensions (both inherited and own package extensions).
+   - API to show list of extensions: GET /api/v1/packages/{packageId}/exportConfig.
 3. User hovers over OAS Extensions Preserved on Export parameter.
 4. The system shows Edit button.
 5. User clicks Edit button.
@@ -51,7 +51,7 @@ Current page contains information about configuration of allowed list of OAS ext
 12. The extension becomes inherited extension and displays appropriately (see points 6-8).
     - Note: in fact, the system removes the value from popup, but since the same extension value was inherited from parent package(s), it is still displayed in popup, but now it becomes inherited extension and it displays appropriately.
 13. User enters an extension that already exists (among all extensions, including inherited ones).
-14. The system shows an error message: "<extension>" already exists.
+14. The system shows an error message: "\<extension\>" already exists.
     - Note: this validation is available only on client side; server validates uniqueness of extensions only among direct package extensions.
 15. User enters unique (among all extensions, including inherited ones) extension and clicks Save.
 16. The system saves the value and closes popup.
