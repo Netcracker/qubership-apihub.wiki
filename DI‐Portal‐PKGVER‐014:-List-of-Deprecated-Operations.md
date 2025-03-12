@@ -40,6 +40,9 @@ The functionality provides a user with the ability to view the list of all depre
      - for REST API: [Human-readable description for deprecated items for OpenAPI 3.0](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90015:-Human%E2%80%90readable-description-for-deprecated-items-for-OpenAPI-3.0)
      - for GraphQL API: _not supported_
 
-User can switch between list and detailed view in the same way as it described in [List of Operations]()
+User can switch between list and detailed view in the same way as it described in [List of Operations](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90011:-List-of-Operations)
+
+User can filter and search operations, see [DI‐Portal‐PKGVER‐007: Search and Filter Operations
+](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90007:-Search-and-Filter-Operations)
 
 # Screen View
