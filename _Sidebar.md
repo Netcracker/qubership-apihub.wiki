@@ -17,6 +17,7 @@
   - [Manage Manual Operations Group](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90004:-Manage-Manual-Operations-Group)
   - [Download Operations Group (reduced source specifications)](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90005:-Download-Operations-Group-(reduced-source-specifications))
   - [Download Operations Group (combined specification)](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90006:-Download-Operations-Group-(combined-specification))
+  - [Export List of Operations in Excel](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90008:-Export-List-of-Operations-in-Excel)
   - [List of Operations](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90011:-List-of-Operations)
   - [Activity History](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90012:-Activity-History)
 
