@@ -30,7 +30,7 @@ User can filter operations using the left filtering panel. If at least one filte
 3. The system hides filter panel.  
 4. User clicks **Show/hide filter panel**.  
 5. The system shows filter panel with the following filters:
-   - Filter by Group - field is disabled if package version does not have any group. If at least one (manual or REST path prefix) group exists, the system shows the following options:
+   - Filter by Group - field is disabled if package version does not have any [operations group](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90009:-Operations-Group). If at least one (manual or REST path prefix) group exists, the system shows the following options:
      - All - selected by default, shows all operations.  
      - Ungrouped - of selected, shows operations, which are not included in any group.  
      - \<list of groups> - after the first two options, the system shows list of all groups from current package version.  
@@ -42,7 +42,19 @@ User can filter operations using the left filtering panel. If at least one filte
     - Filters by Tag - section shows list of all tags from all operations. If there is at least one operation without tag, then tag list will contain "default" value. The system allows searching tag by its name ('contains' criterion, case insensitive).  
 6. User selects required filtering options.  
 7. The system provides list of filtered operations based on selected parameters.  
-   - API to show list of filtered operations - GET /api/v2/packages/{packageId}/versions/{version}/{apiType}/operations:
+   - API to show list of filtered operations on API Operations tab - GET /api/v2/packages/{packageId}/versions/{version}/{apiType}/operations:
+     - emptyGroup = true, if 'Filter by Group' = Ungrouped.
+     - group = <selected group name in 'Filter by Group'>
+     - kind = <value selected in 'Filter by API Kind'>
+     - emptyTag = true`, if 'Filters by Tag' = default (i.e., operation without a tag).
+     - tag = <selected tag name in 'Filters by Tag'>
+   - API to show list of filtered operations on Deprecated tab - GET /api/v2/packages/{packageId}/versions/{version}/{apiType}/deprecated:
+     - emptyGroup = true, if 'Filter by Group' = Ungrouped.
+     - group = <selected group name in 'Filter by Group'>
+     - kind = <value selected in 'Filter by API Kind'>
+     - emptyTag = true`, if 'Filters by Tag' = default (i.e., operation without a tag).
+     - tag = <selected tag name in 'Filters by Tag'>
+   - API to show list of filtered operations on API Changes tab - GET /api/v3/packages/{packageId}/versions/{version}/{apiType}/changes:
      - emptyGroup = true, if 'Filter by Group' = Ungrouped.
      - group = <selected group name in 'Filter by Group'>
      - kind = <value selected in 'Filter by API Kind'>
@@ -52,7 +64,11 @@ User can filter operations using the left filtering panel. If at least one filte
 User can search operations using the Search Operations field. The system is able to search REST operations by title, path, and method; and GraphQL operations by title and method.
 1. User types the search criterion in the Search Operations panel.  
 2. The system displays a list of the matching operations.
-   - API to show the list of operations based on the search - GET /api/v2/packages/{packageId}/versions/{version}/{apiType}/operations:  
+   - API to show the list of operations based on the search on API Operations tab - GET /api/v2/packages/{packageId}/versions/{version}/{apiType}/operations:  
+     - textFilter = \<user input in Search Operations field>.
+   - API to show the list of operations based on the search on Deprecated tab - GET /api/v2/packages/{packageId}/versions/{version}/{apiType}/deprecated:
+     - textFilter = \<user input in Search Operations field>.
+   - API to show the list of operations based on the search on API Changes tab - GET /api/v3/packages/{packageId}/versions/{version}/{apiType}/changes:
      - textFilter = \<user input in Search Operations field>.
 
 # Screen View
