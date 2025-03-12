@@ -1,5 +1,8 @@
-|Step|ER|
-----------
+
+| Step    | ER |
+| ----------- | ----------- |
+| Header      | Title       |
+| Paragraph   | Text        |
 |1. Navigate to package in Portal |Summary of package is shown|
 |2. Click on button next to the User name|Dropdown list:
  * My Profile
