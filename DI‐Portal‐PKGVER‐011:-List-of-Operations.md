@@ -307,5 +307,8 @@ User can switch between list and detailed view. List view shows list of all oper
 
 Current list/detailed view state is persisted in current session. By default, list view is selected.
 
+User can filter and search operations, see [DI‐Portal‐PKGVER‐007: Search and Filter Operations
+](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90007:-Search-and-Filter-Operations)
+
 # Screen View
 tbd
