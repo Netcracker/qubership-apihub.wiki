@@ -1,4 +1,5 @@
-||Step||ER||
+|Step|ER|
+----------
 |1. Navigate to package in Portal |Summary of package is shown|
 |2. Click on button next to the User name|Dropdown list:
  * My Profile
