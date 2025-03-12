@@ -280,7 +280,7 @@ In this case Portal stores 3 operations:
 1. User opens API Operations tab.
 2. The system opens the API Operations page and displays a list of all operations.  
    - API to show list of operations - GET /api/v2/packages/{packageId}/versions/{version}/{apiType}/operations:  
-     - apiType = \<currently API type>  
+     - apiType = \<current API type>  
      - packageId = \<current package id>  
      - version = \<current package version>
 
@@ -298,11 +298,11 @@ The system shows the following information in the table for GraphQL operations:
 If package version contains both REST and GraphQL operations, then API Operations page will display API type selector. Otherwise, API type selector is not visible.
 
 User can switch between list and detailed view. List view shows list of all operations with information specified above. Detailed view allows user to see preview of operation content:  
-1. User clicks **[Detailed View]**.  
+1. User clicks **Detailed View**.  
 2. The system opens right panel with operation content and only Endpoint column is displayed.  
 3. User clicks on row with any operation (any place in the row except title, otherwise another page will be opened).  
 4. The system shows operations preview for the selected operation.  
-5. User clicks **[List View]**.  
+5. User clicks **List View**.  
 6. The system closes right panel with operation preview. All table columns are displayed.  
 
 Current list/detailed view state is persisted in current session. By default, list view is selected.
