@@ -16,6 +16,7 @@
   - [Download Operations Group (reduced source specifications)](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90005:-Download-Operations-Group-(reduced-source-specifications))
   - [Download Operations Group (combined specification)](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90006:-Download-Operations-Group-(combined-specification))
   - [Export List of Operations in Excel](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90008:-Export-List-of-Operations-in-Excel)
+  - [Search and Filter Operations](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90007:-Search-and-Filter-Operations)
   - [List of Operations](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90011:-List-of-Operations)
   - [Operations Group](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90009:-Operations-Group)
   - [Manage REST Path Prefix Group](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90010:-Manage-REST-Path-Prefix-Group)
