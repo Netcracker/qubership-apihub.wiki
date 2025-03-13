@@ -68,5 +68,5 @@ To delete existing token:
    - API to delete token - [DELETE /api/v1/personalAccessToken/{id}](https://github.com/Netcracker/qubership-apihub-backend/blob/28_personal_access_token/docs/api/Public%20Registry%20API.yaml#L3122):
      - id - Id of the token that shall be deleted.
 
-# Screen View
-tbd
+# Mockups
+![Personal access tokens](https://github.com/user-attachments/assets/ff41fe8b-4640-43f1-9d64-a82d79cef267)
