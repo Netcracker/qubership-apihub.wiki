@@ -1,4 +1,5 @@
-# Design Items
+<details>
+<summary>Design Items</summary>
 
 ## General Functionality
   - [Navigation to APIHUB (log in / log out)](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90GF%E2%80%90001:-Navigation-to-APIHUB-(log-in---log-out))
@@ -37,3 +38,11 @@
 
 ## Portal User Settings
   - [Manage Personal Access Tokens](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90US%E2%80%90001:-Manage-Personal-Access-Tokens)
+</details>
+
+<details>
+<summary>E2E Regression</summary>
+
+
+
+</details>
