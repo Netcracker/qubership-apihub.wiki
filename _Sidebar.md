@@ -43,6 +43,7 @@
 <details>
 <summary>E2E Regression</summary>
 
-
+## UI Regression
+  - [15.1 My Profile: Personal Access Tokens](https://github.com/Netcracker/qubership-apihub/wiki/%5BPortal%5D-15.1-My-Profile-(Personal-Access-Tokens))
 
 </details>
