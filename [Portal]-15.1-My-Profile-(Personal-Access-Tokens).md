@@ -30,3 +30,13 @@
 |2. Click My Profile option|My Profile page is shown. Buttons: Exit and Generate are available. Fields: Name(empty by default) and Expiration (180 by default) Table with configured PARs (if any) has columns: Name, Expiration Date, Status|
 |3. Fill Name=Tom, Expiration=No expiration date (dropdown list with options is shown for selection) and click Generate button | Token was generated and added to the table, Copy button is next to the token|
 |4. Click Copy button and try to use it in VSCode plugin APIHUB, refresh the page |Token was copied, successfully used. After page reload token is not shown any more|
+
+[PAT-4] Delete PAT
+-------------
+
+| Step    | ER |
+| ----------- | ----------- |
+|1. Navigate to My Profile |Dropdown list: My Profile, Logout|
+|2. Click My Profile option|My Profile page is shown. Buttons: Exit and Generate are available. Fields: Name(empty by default) and Expiration (180 by default) Table with configured PARs (if any) has columns: Name, Expiration Date, Status|
+|3. Fill Name=Mat, Expiration=90 (dropdown list with options is shown for selection) and click Generate button | Token was generated and added to the table, Copy button is next to the token|
+|4. Navigate to the newly added raw in the table (Delete button is shown in the end of raw), click Delete button |Token was deleted|
