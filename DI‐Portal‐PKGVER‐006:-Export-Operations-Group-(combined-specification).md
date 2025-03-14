@@ -52,7 +52,9 @@ This file will consolidate operations from both Specification A and Specificatio
    - ===
    - API to get allowed list of OAS extensions for tooltip: GET /api/v1/packages/{packageId}/exportConfig
 The system:
-5. User selects "Combined specification" option, required format and any OAS extensions option and clicks Export. 
+5. User selects "Combined specification" option.
+6. The system disables "Interactive HTML" option in File format section.
+7. User selects required format and any OAS extensions option and clicks **Export**. 
 6. The system exports the operations fro. 
    - API to export version:
      - start export process - POST /api/v1/export 
@@ -66,7 +68,6 @@ The system:
        - format = html
      - get export status / resulting file - GET /api/v1/export/{exportId}/status:
        - exportId = \<export process id returned in POST /api/v1/export>
-
 ***
 
 Operations group with REST API type can contain OpenAPI specification template. The OpenAPI specification template is the template that will be used when downloading the combined specification. The following information will be taken from the template, if specified, and applied to the combined specification:
@@ -74,8 +75,8 @@ Operations group with REST API type can contain OpenAPI specification template. 
 - servers
 - externalDocs
 - security and securitySchemes  
-T
-he template must be a valid JSON or YAML file, have an OpenAPI 3.0 structure and version openapi version 3.0 or 3.0.x (e.g., openapi: 3.0); otherwise   else the exporting operations group with combined specification option and with such template will be failed.  
+
+The template must be a valid JSON or YAML file, have an OpenAPI 3.0 structure and version openapi version 3.0 or 3.0.x (e.g., openapi: 3.0); otherwise   else the exporting operations group with combined specification option and with such template will be failed.  
 
 If the OpenAPI export template is not in the correct format or structure, the system will return the error message: "OpenAPI export template is incorrect. Template must have JSON or YAML format and have structure of OpenAPI specification. Please fix OpenAPI export template and try again."
 
@@ -339,5 +340,5 @@ externalDocs:
 **Warning:** The described rule implies that CRUD operations within the same path are included in one source specification. I.e., for example, if one source spec has /api/v1/users path and POST method and another spec has /api/v1/users path and GET method, then merge of this path is impossible and the system will return error message.
    - Error message: Unable to merge \<json path\>. Two or more specifications from the following list has different content for it: \<Specification Title 1\>, <\Specification Title 2\>,... , \<Spec Title N\>. Please resolve the conflicts in source specification, republish them and try again. You can also download reduced source specifications and merge operations manually.
 
-# Screen View
-tbd
+# Mockups
+![export_group_combined](https://github.com/user-attachments/assets/28e2180b-c01d-4f28-a481-462a2f085e7a)
