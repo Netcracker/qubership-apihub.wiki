@@ -2,8 +2,8 @@
 **Design Item Name**: Export Package Version  
 **Related Design Items**: -  
 **Related API**: 
-  - POST /api/v1/export
-  - GET /api/v1/export/{exportId}/status
+  - Async export of version, document or operations group (POST /api/v1/export)
+  - Get status of async export (GET /api/v1/export/{exportId}/status)
 
 **Revision History:**  
 | Date           | Description                         |
@@ -12,7 +12,8 @@
 
 ***
 # Description
-The functionality provides a user with the ability to export all documents in the version.
+The functionality provides a user with the ability to export all documents in the package version.
+For dashboard, UI does not provide the user with the ability to export a version.
 
 Start Point
 1. User navigates to APIHUB Portal → workspace → group → package version
@@ -55,5 +56,5 @@ The resulting file is ZIP file:
 # Security
 User must have "read" permission for the package to export package version.
 
-# Screen View
-tbd
+# Mockups
+![export_version_popup](https://github.com/user-attachments/assets/6c26eee9-d802-4c9b-b63d-35a4127a24b3)
