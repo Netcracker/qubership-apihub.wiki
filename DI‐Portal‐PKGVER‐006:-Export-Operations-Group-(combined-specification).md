@@ -340,5 +340,8 @@ externalDocs:
 **Warning:** The described rule implies that CRUD operations within the same path are included in one source specification. I.e., for example, if one source spec has /api/v1/users path and POST method and another spec has /api/v1/users path and GET method, then merge of this path is impossible and the system will return error message.
    - Error message: Unable to merge \<json path\>. Two or more specifications from the following list has different content for it: \<Specification Title 1\>, <\Specification Title 2\>,... , \<Spec Title N\>. Please resolve the conflicts in source specification, republish them and try again. You can also download reduced source specifications and merge operations manually.
 
+# Security
+The user must have read permission for the package to export operations group.
+
 # Mockups
 ![export_group_combined](https://github.com/user-attachments/assets/28e2180b-c01d-4f28-a481-462a2f085e7a)
