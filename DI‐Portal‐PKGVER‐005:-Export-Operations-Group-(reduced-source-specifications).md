@@ -1,6 +1,8 @@
 **Design Item ID**: DI-Portal-PKGVER-005  
-**Design Item Name**: Download Operations Group (reduced source specifications)  
-**Related Design Items**:  
+**Design Item Name**: Export Operations Group (reduced source specifications)  
+**Related Design Items**:
+  - [DI‐Portal‐PKGVER‐009: Operations Group](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90009:-Operations-Group)
+
 **Related API**: 
   - Async export of version, document or operations group (POST /api/v1/export)
   - Get status of async export (GET /api/v1/export/{exportId}/status)
@@ -8,7 +10,7 @@
 **Revision History:**  
 | Date           | Description                         |
 | -------------- | ----------------------------------- |
-|12.03.2025      | export redesign, export OAS specifications without OAS extensions (https://github.com/Netcracker/qubership-apihub/issues/73, https://github.com/Netcracker/qubership-apihub/issues/65)|
+|14.03.2025      | export redesign, export OAS specifications without OAS extensions (https://github.com/Netcracker/qubership-apihub/issues/73, https://github.com/Netcracker/qubership-apihub/issues/65)|
 
 ***
 
@@ -42,11 +44,13 @@ The system:
      - start export process - POST /api/v1/export 
        - packageId = \<current package id>
        - version = \<current version>
+       - groupName = \<current group name>
+       - operationsSpecTransformation = reducedSourceSpecifications
        - removeOasExtensions:
          - true if user selected "Remove OAS extensions" option
          - false if user selected "Preserve all OAS extensions" option
        - format = html
-     - get export status / resulting file - GET /api/v1/export/{exportId}/status.
+     - get export status / resulting file - GET /api/v1/export/{exportId}/status:
        - exportId = \<export process id returned in POST /api/v1/export>
 
 The resulting file is ZIP file which contains appropriate API specification(s) in the format selected by the user.
