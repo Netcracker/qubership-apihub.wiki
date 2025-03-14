@@ -55,7 +55,7 @@ The system:
 5. User selects "Combined specification" option.
 6. The system disables "Interactive HTML" option in File format section.
 7. User selects required format and any OAS extensions option and clicks **Export**. 
-6. The system exports the operations fro. 
+6. The system exports the operations. 
    - API to export version:
      - start export process - POST /api/v1/export 
        - packageId = \<current package id>
@@ -65,7 +65,7 @@ The system:
        - removeOasExtensions:
          - true if user selected "Remove OAS extensions" option
          - false if user selected "Preserve all OAS extensions" option
-       - format = html
+         - format = \<format selected by the user>
      - get export status / resulting file - GET /api/v1/export/{exportId}/status:
        - exportId = \<export process id returned in POST /api/v1/export>
 ***
