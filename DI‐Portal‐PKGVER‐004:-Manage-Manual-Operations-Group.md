@@ -1,6 +1,8 @@
 **Design Item ID**: DI-Portal-PKGVER-004  
 **Design Item Name**: Manage Manual Operations Group  
-**Related Design Items**: -  
+**Related Design Items**:
+  - [DI-Portal-PKGVER-009: List Operations Groups](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90009:-List-of-Operations-Groups)
+  -   
 **Related API**: 
   - Create manual operation group (POST /api/v3/packages/{packageId}/versions/{version}/{apiType}/groups)
   - Update parameters of operation group (PATCH /api/v3/packages/{packageId}/versions/{version}/{apiType}/groups/{groupName})
