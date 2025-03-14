@@ -50,5 +50,5 @@ Version summary:
 5. User hovers over any change type in Number of affected operations field.
 6. The system shows tooltip with description of the change type.
 
-# Screen View
-tbd
+# Mockups
+![Version Summary for Package Version](https://github.com/user-attachments/assets/5b606db5-3401-42d3-9ffc-b560964d9415)
