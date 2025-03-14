@@ -55,7 +55,7 @@ The system:
      - get export status / resulting file - GET /api/v1/export/{exportId}/status:
        - exportId = \<export process id returned in POST /api/v1/export>
 
-The resulting file is ZIP file which contains appropriate API specification(s) in the format selected by the user. If export was called for operations group from dashboard, then files in the resulting ZIP will have prefix with packageId of the package from which current file came from (<packageId>_<fileName>).
+The resulting file is ZIP file which contains appropriate API specification(s) in the format selected by the user. If export was called for operations group from dashboard, then files in the resulting ZIP will have prefix with packageId of the package from which current file came from (\<packageId>_\<fileName>).
 
 # Security
 The user must have read permission for the package to export operations group.
