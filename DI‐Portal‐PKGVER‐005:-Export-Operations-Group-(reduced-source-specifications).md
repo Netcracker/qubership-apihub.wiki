@@ -23,6 +23,8 @@ For example, package version contains two OpenAPI specifications:
 
 User creates a group where includes the following operations: GET /pets, POST /pet, GET /users. If user exports this operations group with reduced source specifications option in the result there will be two files: specification A - that contains only GET /pets and POST /pet, and specification B - that contains only GET /users.
 
+Note: Functionality is applicable for both packages and dashboards. Further on this page, the term "package" will mean both package and dashboard until otherwise stated.
+
 # Start Point
 User navigates to APIHUB Portal → workspace → group → package version → Groups tab
 
@@ -41,7 +43,7 @@ The system:
 5. User selects "Reduced source specifications" option, required format and any OAS extensions option and clicks Export. 
 6. The system exports the operations: 
    - API to export version:
-     - start export process - POST /api/v1/export 
+     - start export process - POST /api/v1/export. 
        - packageId = \<current package id>
        - version = \<current version>
        - groupName = \<current group name>
@@ -53,7 +55,7 @@ The system:
      - get export status / resulting file - GET /api/v1/export/{exportId}/status:
        - exportId = \<export process id returned in POST /api/v1/export>
 
-The resulting file is ZIP file which contains appropriate API specification(s) in the format selected by the user.
+The resulting file is ZIP file which contains appropriate API specification(s) in the format selected by the user. If export was called for operations group from dashboard, then files in the resulting ZIP will have prefix with packageId of the package from which current file came from (<packageId>_<fileName>).
 
 # Security
 The user must have read permission for the package to export operations group.
