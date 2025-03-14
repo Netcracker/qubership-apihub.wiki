@@ -42,9 +42,21 @@ Execution
        - format = <format selected by the user>
      - get export status / resulting file - GET /api/v1/export/{exportId}/status.
        - exportId = \<export process id returned in POST /api/v1/export>
-   - Export result is ZIP file which contains appropriate API specification(s) in the format selected by the user.
+
+The resulting file is ZIP file:
+1. if package version has no OpenAPI specification (i.e. documents with type types openapi-3-1, openapi-3-0, or openapi-2-0), then ZIP contains:
+   - metadata.json file with version metadata
+   - all files (in raw format) from package version
+2. if package version has OpenAPI specification(s), then ZIP contains:
+   - metadata.json file with version metadata
+   - all files (in raw format) from package version, which are not OpenAPI specifications
+   - OpenAPI specification file(s) in HTML format
+   - index.html file which shows table of contents with all OpenAPI specifications
+   - ls.html file with legal statement
+   - resources folder with corporatelogo.png and style.css
 
 # Security
 User must have "read" permission for the package to export package version.
 
 # Mockups
+![export_version_popup](https://github.com/user-attachments/assets/9aafc36c-1c8d-4e5a-b034-e1ccc27266b0)
