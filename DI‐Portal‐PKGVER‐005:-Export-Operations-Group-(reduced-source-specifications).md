@@ -39,7 +39,7 @@ User navigates to APIHUB Portal → workspace → group → package version →
    - API to get allowed list of OAS extensions for tooltip: GET /api/v1/packages/{packageId}/exportConfig
 The system:
 5. User selects "Reduced source specifications" option, required format and any OAS extensions option and clicks Export. 
-6. The system exports the operations fro. 
+6. The system exports the operations: 
    - API to export version:
      - start export process - POST /api/v1/export 
        - packageId = \<current package id>
@@ -49,7 +49,7 @@ The system:
        - removeOasExtensions:
          - true if user selected "Remove OAS extensions" option
          - false if user selected "Preserve all OAS extensions" option
-       - format = html
+       - format = \<format selected by the user>
      - get export status / resulting file - GET /api/v1/export/{exportId}/status:
        - exportId = \<export process id returned in POST /api/v1/export>
 
