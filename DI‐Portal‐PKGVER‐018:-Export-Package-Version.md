@@ -1,6 +1,6 @@
 **Design Item ID**: DI-Portal-PKGVER-018  
 **Design Item Name**: Export Package Version  
-**Related Design Items**: -  
+**Related Design Items**: -
 **Related API**: 
   - Async export of version, document or operations group (POST /api/v1/export)
   - Get status of async export (GET /api/v1/export/{exportId}/status)
@@ -29,32 +29,22 @@ Execution
    - ===
    - API to get allowed list of OAS extensions for tooltip: GET /api/v1/packages/{packageId}/exportConfig
 5. User selects Remove OAS extensions or Preserve all OAS extensions option and clicks **Export** button.
-2. The system exports the version. 
+6. The system exports the version. 
    - API to export version:
      - start export process - POST /api/v1/export 
        - packageId = \<current package id>
        - version = \<current version>
+       - groupName = \<current group name>
+       - operationsSpecTransformation = reducedSourceSpecifications
        - removeOasExtensions:
          - true if user selected "Remove OAS extensions" option
          - false if user selected "Preserve all OAS extensions" option
-       - format = html
+       - format = <format selected by the user>
      - get export status / resulting file - GET /api/v1/export/{exportId}/status.
        - exportId = \<export process id returned in POST /api/v1/export>
-
-The resulting file is ZIP file:
-1. if package version has no OpenAPI specification (i.e. documents with type types openapi-3-1, openapi-3-0, or openapi-2-0), then ZIP contains: 
-   - metadata.json file with version metadata
-   - all files (in raw format) from package version
-2. if package version has OpenAPI specification(s), then ZIP contains:
-   - metadata.json file with version metadata   
-   - all files (in raw format) from package version, which are not OpenAPI specifications
-   - OpenAPI specification file(s) in HTML format
-   - index.html file which shows table of contents with all OpenAPI specifications
-   - ls.html file with legal statement
-   - resources folder with corporatelogo.png and style.css
+   - Export result is ZIP file which contains appropriate API specification(s) in the format selected by the user.
 
 # Security
 User must have "read" permission for the package to export package version.
 
 # Mockups
-![export_version_popup](https://github.com/user-attachments/assets/6c26eee9-d802-4c9b-b63d-35a4127a24b3)
