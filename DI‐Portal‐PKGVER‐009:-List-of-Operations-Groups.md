@@ -1,5 +1,5 @@
 **Design Item ID**: DI-Portal-PKGVER-009  
-**Design Item Name**: Operations Group  
+**Design Item Name**: List of Operations Groups  
 **Related Design Items**: 
   - [DI-Portal-PKGVER-010: Manage REST Path Prefix Group](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90010:-Manage-REST-Path-Prefix-Group)  
   - [DI-Portal-PKGVER-004: Manage Manual Operations Group](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90004:-Manage-Manual-Operations-Group)  
