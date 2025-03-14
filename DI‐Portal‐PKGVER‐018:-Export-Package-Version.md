@@ -34,8 +34,6 @@ Execution
      - start export process - POST /api/v1/export 
        - packageId = \<current package id>
        - version = \<current version>
-       - groupName = \<current group name>
-       - operationsSpecTransformation = reducedSourceSpecifications
        - removeOasExtensions:
          - true if user selected "Remove OAS extensions" option
          - false if user selected "Preserve all OAS extensions" option
