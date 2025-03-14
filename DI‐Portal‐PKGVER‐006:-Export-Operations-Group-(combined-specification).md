@@ -1,17 +1,16 @@
 **Design Item ID**: DI-Portal-PKGVER-006  
-**Design Item Name**: Download Operations Group (combined specification)  
+**Design Item Name**: Export Operations Group (combined specification)  
 **Related Design Items**:
-  - [Download Operations Group (reduced source specifications)](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90005:-Download-Operations-Group-(reduced-source-specifications))  
+  - [DI‐Portal‐PKGVER‐009: Operations Group](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90009:-Operations-Group)
 
-**Related API**:
-  - Export operations group as OpenaAPI documents - (GET /api/v3/packages/{packageId}/versions/{version}/{apiType}/export/groups/{groupName}/buildType/{buildType})
-  - Async document transformation - (POST /api/v3/packages/{packageId}/versions/{version}/{apiType}/build/groups/{groupName}/buildType/{buildType})
+**Related API**: 
+  - Async export of version, document or operations group (POST /api/v1/export)
+  - Get status of async export (GET /api/v1/export/{exportId}/status)
 
 **Revision History:**  
-
 | Date           | Description                         |
 | -------------- | ----------------------------------- |
-|||
+|14.03.2025      | export redesign, export OAS specifications without OAS extensions (https://github.com/Netcracker/qubership-apihub/issues/73, https://github.com/Netcracker/qubership-apihub/issues/65)|
 
 ***
 
@@ -43,96 +42,30 @@ This file will consolidate operations from both Specification A and Specificatio
 1. User navigates to APIHUB Portal → workspace → group → package version → Groups tab
 
 # Execution
-
-1. In Groups tab, the user hovers over required groups, clicks Export button and selects needed format (YAML, JSON) of the specification under 'Download combined specification'.
-2. The system:
-   - checks if cache exists with reduced source specifications for the operations from operations group
-     - API: GET /api/v3/packages/{packageId}/versions/{version}/{apiType}/export/groups/{groupName}/buildType/{buildType} (response 200 - cache exists; responses 404 - cache does not exists)
-       - apiType = rest
-       - buildType = mergedSpecification
-       - groupName = \<name of the exported group\>
-       - format = \<exported file format selected by the user\>
-   - if cache exists, the system exports specification in the required format.
-   - if cache does not exists, the system executes async build task to transform document
-     - API: POST /api/v3/packages/{packageId}/versions/{version}/{apiType}/build/groups/{groupName}/buildType/{buildType}
-       - packageId = current package Id
-       - version = current version of the package.
-       - apiType = rest
-       - groupName = \<name of the exported group\>
-       - buildType = mergedSpecification
-       - format = \<exported file format selected by the user\>
-   - the system gets source documents for all operations from the operations group to merge them.
-     - API: GET /api/v3/packages/{packageId}/versions/{version}/{apiType}/groups/{groupName}/documents
-       - groupName = \<name of the exported group\>
-   - the system merges documents (see details how information is merged from multiple files and applied information from the template if any. See details in [merging rules]() section below.
-   - the system exports documents in the required format.
-     - API: GET /api/v3/packages/{packageId}/versions/{version}/{apiType}/export/groups/{groupName}/buildType/{buildType}
-       - packageId = current package Id
-       - version = current version of the package.
-       - apiType = rest
-       - groupName = \<name of the exported group\>
-       - buildType = mergedSpecification
-       - format = \<exported file format selected by the user\>
-
-**Client side build:**
-```mermaid
-sequenceDiagram
-    participant portal
-    participant api-processor
-    participant backend
-
-    portal ->> backend: GET /api/v3/packages/{packageId}/versions/{version}/{apiType}/groups/{groupName}/documents (buildType = mergedSpecification)
-    backend -->> portal: 404 response (cache does not exist)
-
-    portal ->> backend: POST /api/v3/packages/{packageId}/versions/{version}/{apiType}/groups/{groupName}/documents
-    backend -->> portal: buldConfig
-
-    portal ->> api-processor: dispatch buildConfig
-
-    api-processor ->> backend: GET /api/v3/packages/{packageId}/versions/{version}/{apiType}/groups/{groupName}/documents
-    backend -->> api-processor: 200 response (list of documents)
-
-    api-processor ->> api-processor: build
-
-    api-processor -->> portal: buildResult
-
-    portal -> backend: POST /api/v3/packages/{packageId}/publish/{publishId}/status (save buildResult)
-    backend --> portal: 204 response
-    
-    portal ->> backend: GET /api/v3/packages/{packageId}/versions/{version}/{apiType}/export/groups/{groupName}/buildType/{buildType} (buildType = mergedSpecification)
-    backend -->> portal: 200 response
-```
-
-**Server side build:**
-```mermaid
-sequenceDiagram
-    participant portal
-    participant api-processor
-    participant backend
-    
-    portal ->> backend: GET /api/v3/packages/{packageId}/versions/{version}/{apiType}/export/groups/{groupName}/buildType/{buildType} (buildType = mergedSpecification)
-    backend -->> portal: 404 response (cache does not exist)
-
-    portal ->> backend: POST /api/v3/packages/{packageId}/versions/{version}/{apiType}/build/groups/{groupName}/buildType/{buildType} 
-
-   api-processor ->> backend: get free build
-   backend -->> api-processor: free build
-
-   api-processor ->> backend: GET /api/v3/packages/{packageId}/versions/{version}/{apiType}/groups/{groupName}/documents
-   backend -->> api-processor: 200 response (list of documents)
-   
-   api-processor ->> api-processor: build
-
-   api-processor ->> backend: POST /api/v3/packages/{packageId}/publish/{publishId}/status (save buildResult)
-   backend -->> api-processor: 204 response
-
-   api-processor ->> backend: GET /api/v2/packages/{packageId}/publish/{publishId}/status
-   backend -->> api-processor: return status
-
-    portal ->> backend: GET /api/v3/packages/{packageId}/versions/{version}/{apiType}/export/groups/{groupName}/buildType/{buildType} (buildType = mergedSpecification)
-    backend -->> portal: 200 response
-
-```
+1. In Groups tab, the user hovers over groups with REST API type, clicks **Export** button.
+2. The system opens Export Settings popup.
+3. User hovers over info icon near Remove OAS extensions option.
+4. The system shows tooltip: 
+   - if there is least one allowed OAS extension defined on the package: "All extensions will be removed from the specifications except for the following: \<ext 1>, \<ext 2>, ..., \<ext N>".
+     - in tooltip the system shows only unique list of extensions.
+   - if there is no OAS extension defined on the package "All extensions will be removed from the specifications because no allowed list of extensions is defined for the package."
+   - ===
+   - API to get allowed list of OAS extensions for tooltip: GET /api/v1/packages/{packageId}/exportConfig
+The system:
+5. User selects "Combined specification" option, required format and any OAS extensions option and clicks Export. 
+6. The system exports the operations fro. 
+   - API to export version:
+     - start export process - POST /api/v1/export 
+       - packageId = \<current package id>
+       - version = \<current version>
+       - groupName = \<current group name>
+       - operationsSpecTransformation = combinedSpecification
+       - removeOasExtensions:
+         - true if user selected "Remove OAS extensions" option
+         - false if user selected "Preserve all OAS extensions" option
+       - format = html
+     - get export status / resulting file - GET /api/v1/export/{exportId}/status:
+       - exportId = \<export process id returned in POST /api/v1/export>
 
 ***
 
