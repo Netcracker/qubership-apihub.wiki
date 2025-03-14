@@ -38,7 +38,7 @@ paths:
 ```
 In the example above, the overall API is defined as internal
 
-# api-processor requirements:
+## api-processor requirements:
 1. For documents with types "openapi-3-1", "openapi-3-0", "openapi-2-0":
    - api-processor shall read value of "x-api-audience" extension from OAS (from "info" object) being published in Portal.
    - api-processor shall save value to (Store publish status - POST /api/v3/packages/{packageId}/publish/{publishId}/status):
