@@ -30,7 +30,7 @@
   - [Export Document from Package Version](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90019:-Export-Document-from-Package-Version)
 
 ## Package Settings
-  - [Configure List of OAS Extensions Preserved on Export](https://github.com/Netcracker/qubership-apihub/wiki/Configure-List-of-OAS-Extensions-Preserved-on-Export)
+  - [Configure List of OAS Extensions Preserved on Export](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PS%E2%80%90007:-Configure-List-of-OAS-Extensions-Preserved-on-Export)
 
 ## Portal Global Settings
   - [Manage Roles](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90GS%E2%80%90001:-Manage-Roles)
