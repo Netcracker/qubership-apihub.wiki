@@ -59,4 +59,4 @@ The resulting file is ZIP file which contains appropriate API specification(s) i
 The user must have read permission for the package to export operations group.
 
 # Mockups
-![export_group_reduced](https://github.com/user-attachments/assets/55fe7830-5fdc-423b-8e54-8413d8bd14ea)
+![export_group_reduced 2](https://github.com/user-attachments/assets/bfe88f2b-9106-4660-a61f-794b53b6e582)
