@@ -1,0 +1,58 @@
+**Design Item ID**: DI-Portal-PKGVER-005  
+**Design Item Name**: Download Operations Group (reduced source specifications)  
+**Related Design Items**:  
+**Related API**: 
+  - Async export of version, document or operations group (POST /api/v1/export)
+  - Get status of async export (GET /api/v1/export/{exportId}/status)
+
+**Revision History:**  
+| Date           | Description                         |
+| -------------- | ----------------------------------- |
+|12.03.2025      | export redesign, export OAS specifications without OAS extensions (https://github.com/Netcracker/qubership-apihub/issues/73, https://github.com/Netcracker/qubership-apihub/issues/65)|
+
+***
+
+# Description
+User can download operations included into operations group (with API type = REST) and in the result receive OpenAPI specification with these operations. There are two options of downloading operations group - reduced source specifications and combined specification (see info about combined specification in [Download Operations Group (combined specification)]()).  
+Reduced source specifications option allows the user to obtain the source specifications, which contain only those operations that are included in the exported group.  
+For example, package version contains two OpenAPI specifications:  
+- specification A contains 3 operations: GET /pets, POST /pet, Delete /pet/{Id}  
+- specification B contains 2 operations: GET /users, GET /users/{username}
+
+User creates a group where includes the following operations: GET /pets, POST /pet, GET /users. If user exports this operations group with reduced source specifications option in the result there will be two files: specification A - that contains only GET /pets and POST /pet, and specification B - that contains only GET /users.
+
+# Start Point
+User navigates to APIHUB Portal → workspace → group → package version → Groups tab
+
+# Execution
+
+1. In Groups tab, the user hovers over groups with REST API type, clicks **Export** button.
+2. The system opens Export Settings popup.
+3. User hovers over info icon near Remove OAS extensions option.
+4. The system shows tooltip: 
+   - if there is least one allowed OAS extension defined on the package: "All extensions will be removed from the specifications except for the following: \<ext 1>, \<ext 2>, ..., \<ext N>".
+     - in tooltip the system shows only unique list of extensions.
+   - if there is no OAS extension defined on the package "All extensions will be removed from the specifications because no allowed list of extensions is defined for the package."
+   - ===
+   - API to get allowed list of OAS extensions for tooltip: GET /api/v1/packages/{packageId}/exportConfig
+The system:
+5. User selects "Reduced source specifications" option, required format and any OAS extensions option and clicks Export. 
+6. The system exports the operations fro. 
+   - API to export version:
+     - start export process - POST /api/v1/export 
+       - packageId = \<current package id>
+       - version = \<current version>
+       - removeOasExtensions:
+         - true if user selected "Remove OAS extensions" option
+         - false if user selected "Preserve all OAS extensions" option
+       - format = html
+     - get export status / resulting file - GET /api/v1/export/{exportId}/status.
+       - exportId = \<export process id returned in POST /api/v1/export>
+
+The resulting file is ZIP file which contains appropriate API specification(s) in the format selected by the user.
+
+# Security
+The user must have read permission for the package to export operations group.
+
+# Mockups
+![export_group_reduced](https://github.com/user-attachments/assets/55fe7830-5fdc-423b-8e54-8413d8bd14ea)
