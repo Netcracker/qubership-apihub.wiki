@@ -3,8 +3,8 @@
 **Related Design Items**:
 
 **Related API**: 
-  - Get list of operations (GET /api/v2/packages/{packageId}/versions/{version}/{apiType}/operations)
-  - Export operations to xlsx file (GET /api/v2/packages/{packageId}/versions/{version}/{apiType}/export/operations)
+  - Get package version content (GET /api/v3/packages/{packageId}/versions/{version})
+  - Store publish status (POST /api/v3/packages/{packageId}/publish/{publishId}/status)
 
 **Revision History:**  
 
@@ -59,5 +59,8 @@ In the example above, the overall API is defined as internal
    - The system shows warning icon, if there is at least one operation that changed audience (compared to previous release version) from external to internal.
    - The system shows tooltip when user hovers over warning icon: "API audience changed from external to internal for N operations".
 3. The system displays "Number of operations for unknown audience" parameter if there is at least one unknown operation. If there are no such operations, then the system does not display this parameter.
-   - the system shows warning icon, if there is at least one operation that changed audience (compared to previous release version) from external to unknown OR internal to unknown
+   - the system shows warning icon, if there is at least one operation that changed audience (compared to previous release version) from external to unknown OR internal to unknown.
    - the system shows tooltip when user hovers over warning icon: "API audience changed from external/internal to unknown for N operations"
+
+# Mockups
+![audience_summary](https://github.com/user-attachments/assets/ac0db4fc-9892-40fa-bb3f-07fa22d29ad2)
