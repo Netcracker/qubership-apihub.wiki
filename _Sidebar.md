@@ -26,6 +26,8 @@
   - [Human‐readable description for deprecated items for OpenAPI 3.0](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90015:-Human%E2%80%90readable-description-for-deprecated-items-for-OpenAPI-3.0)
   - [List of Documents](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90016:-List-of-Documents) 
   - [Copy Package Version](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90017:-Copy-Package-Version)
+  - [Export Package Version](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90018:-Export-Package-Version)
+  - [Export Document from Package Version](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90019:-Export-Document-from-Package-Version)
 
 ## Package Settings
   - [Configure List of OAS Extensions Preserved on Export](https://github.com/Netcracker/qubership-apihub/wiki/Configure-List-of-OAS-Extensions-Preserved-on-Export)
