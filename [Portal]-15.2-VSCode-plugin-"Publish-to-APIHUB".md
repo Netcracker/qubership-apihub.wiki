@@ -29,21 +29,17 @@ Precondition: user have all types of files yaml, yml, json, gql, graphql which h
 | Step    | ER |
 | ----------- | ----------- |
 |1. Open VSCode. Navigate to APIHUB plugin (left sidebar) |3 expandable/collapsible sections with their fields are there: APIHUB ENVIRONMENT, DOCUMENTS TO PUBLISH, PUBLISH TO APIHUB|
-|2. Expand/collapse PUBLISH TO APIHUB section| By default section is expanded, section displays 4 mandatory fields 
-(Package Id, Version, Status, Previous Release version) and multi-value field Labels |
+|2. Expand/collapse PUBLISH TO APIHUB section| By default section is expanded, section displays 4 mandatory fields 1. * (Package Id, Version, Status, Previous Release version) and multi-value field Labels |
 |3. Set Package Id, try both correct and wrong option | System validates that selected package exists|
 |4. Set Version and Status, try release, draft, archived  |System validates the version matches regular expression of current package. Dropdown list for field Status is available.|
-|5. Set all values and click Publish button  |5. 1. Version, status, labels and previous release version fields shall be disabled until package id is not specified with the correct value
-5. 2. While the publish process is in progress, the extension shows the Status Bar item with the loading icon (with spin animation) 
-5. 3. If a version is successfully published, the extension shall show information notification with the following text: "Package version was successfully published in APIHUB Portal”. Notification shall have a "Check it out" button that shall be a link to the published package version.
-5. 4. Published version on APIHUB corresponds to input values|
+|5. Set all values and click Publish button  |1. Version, status, labels and previous release version fields shall be disabled until package id is not specified with the correct value.  <br><br>2. While the publish process is in progress, the extension shows the Status Bar item with the loading icon (with spin animation).  <br><br>3. If a version is successfully published, the extension shall show information notification with the following text: "Package version was successfully published in APIHUB Portal”. Notification shall have a "Check it out" button that shall be a link to the published package version. <br><br> 4. User navigates using link from notification to APIHUB Published version, it corresponds to input values|
 
-[PAT-4] Delete PAT
--------------
+[Pl-4] Publication via plugin
+-----------------------------
 
 | Step    | ER |
 | ----------- | ----------- |
-|1. Navigate to My Profile |Dropdown list: My Profile, Logout|
-|2. Click My Profile option|My Profile page is shown. Buttons: Exit and Generate are available. Fields: Name(empty by default) and Expiration (180 by default) Table with configured PARs (if any) has columns: Name, Expiration Date, Status|
-|3. Fill Name=Mat, Expiration=90 (dropdown list with options is shown for selection) and click Generate button | Token was generated and added to the table, Copy button is next to the token|
-|4. Navigate to the newly added raw in the table (Delete button is shown in the end of raw), click Delete button |Token was deleted|
+|1. Open VSCode. Navigate to APIHUB plugin (left sidebar)|3 expandable/collapsible sections with their fields are there: APIHUB ENVIRONMENT, DOCUMENTS TO PUBLISH, PUBLISH TO APIHUB|
+|2. Publish Draft version: select several files from DOCUMENTS TO PUBLISH, set valid package id, Version, Status=Draft, Labels, try to set  Previous release version |Previous release version can be set for Release status. Version was published and corresponds to the input values|
+|3. Publish Release version: select several files from DOCUMENTS TO PUBLISH, set valid package id, Version, Status=Release, NO Labels, try to set  Previous release version | Previous release version field with dropdown list and with the ability to search version using text filter|
+|4. Publish Archived version: select several files from DOCUMENTS TO PUBLISH, set valid package id, Version, Status=Archived, Labels, try to set  Previous release version |1. Previous release version can be set for Release status. <br><br> 2. Version was published and corresponds to the input values.<br><br> 3. If version publication failed, the extension shall show error notification with the error message.|
