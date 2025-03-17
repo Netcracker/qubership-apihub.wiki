@@ -43,10 +43,8 @@ Execution
 
 The resulting file is ZIP file:
 1. if package version has no OpenAPI specification (i.e. documents with type types openapi-3-1, openapi-3-0, or openapi-2-0), then ZIP contains:
-   - metadata.json file with version metadata
    - all files (in raw format) from package version
 2. if package version has OpenAPI specification(s), then ZIP contains:
-   - metadata.json file with version metadata
    - all files (in raw format) from package version, which are not OpenAPI specifications
    - OpenAPI specification file(s) in HTML format
    - index.html file which shows table of contents with all OpenAPI specifications
