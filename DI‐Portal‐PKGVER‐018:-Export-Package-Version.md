@@ -13,7 +13,7 @@
 ***
 # Description
 The functionality provides a user with the ability to export all documents in the package version.
-For dashboard, UI does not provide the user with the ability to export a version.
+The functionality is not supported for the dashboards.
 
 Start Point
 1. User navigates to APIHUB Portal → workspace → group → package version
@@ -50,6 +50,7 @@ The resulting file is ZIP file:
    - index.html file which shows table of contents with all OpenAPI specifications
    - ls.html file with legal statement
    - resources folder with corporatelogo.png and style.css
+3. If multiple files have the same name, a postfix " N" will be added, where N is 1, 2, 3, etc., for each duplicate file name.
 
 # Security
 User must have "read" permission for the package to export package version.
