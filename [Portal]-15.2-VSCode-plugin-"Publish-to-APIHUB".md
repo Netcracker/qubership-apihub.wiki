@@ -6,9 +6,9 @@
 | ----------- | ----------- |
 |1. Open VSCode. Navigate to APIHUB plugin (left sidebar) |3 expandable/collapsible sections with their fields are there: APIHUB ENVIRONMENT, DOCUMENTS TO PUBLISH, PUBLISH TO APIHUB|
 |2. Set env-t and PAT (previously generated on the env-t) |Auth. Token can be mask/unmask|
-|3. Click Test connection button |After few moments green tick sign is shown|
-|4. Remove some symbols in the env raw to make wrong env and click Test connection button |APIHUB URL becomes RED, which means Test connection failed|
-|5. Put correct APIHUB URL and change PAT value to make it wrong and click Test connection button |Authentication Token filed becomes RED, which means Test connection failed|
+|3. Click Test connection button |After few moments green tick sign is shown next to the Test Connection button|
+|4. Remove some symbols in the env raw to make wrong env and click Test connection button |APIHUB URL becomes RED, red sign is shown next to the Test Connection button which means Test connection failed|
+|5. Put correct APIHUB URL and change PAT value to make it wrong and click Test connection button |Authentication Token filed becomes RED, red sign is shown next to the Test Connection button which means Test connection failed|
 |6. Put correct values again, click test connection and close VSCode. Open VSCode, navigate to plugin and observe APIHUB ENVIRONMENT section |Test connection successful, after opening VSCode again Section APIHUB ENVIRONMENT is collapsed and preselected from previous run|
 
 [Pl-2] DOCUMENTS TO PUBLISH section
