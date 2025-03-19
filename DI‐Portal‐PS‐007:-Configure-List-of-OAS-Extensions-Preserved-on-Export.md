@@ -61,5 +61,8 @@ It is impossible to change extension that was inherited.
     - API to update extensions PATCH /api/v1/packages/{packageId}/exportConfig:
       - The full list of direct extensions must be included in "allowedOasExtensions" parameter in the request, as the request replaces the items in the array rather than adding to them.
 
-# Screen View
+# Security
+The user must have create_and_update_package permission for the package to edit "List of OAS Extensions Preserved on Export" parameter. If user does not have permission, the Edit button is disabled and the system shows the following tooltip on hover: "You do not have permission to edit the package"
+
+# Mockups
 tbd
