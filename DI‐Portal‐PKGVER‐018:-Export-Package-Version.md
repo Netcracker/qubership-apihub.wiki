@@ -12,24 +12,25 @@
 
 ***
 # Description
-The functionality provides a user with the ability to export all documents in the package version.
-The functionality is not supported for the dashboards.
+The functionality provides a user with the ability to export all documents in the package version.\
+**Note:** The functionality is not supported for the dashboards (neither via UI nor API).
 
 Start Point
 1. User navigates to APIHUB Portal → workspace → group → package version
 
 Execution
-1. User clicks **Export** button in the page subheader.
-2. The system opens Export Settings popup with two options: Remove OAS extensions and Preserve all OAS extensions.
-3. User hovers over info icon near Remove OAS extensions option.
-4. The system shows tooltip: 
+1. User clicks **Export** button in the page subheader. 
+2. The system checks if current version has at least one OpenAPI document (documents with type types openapi-3-1, openapi-3-0, or openapi-2-0) and if so, go to step 3. If there is no OpenAPI document, the system immediately exports version, i.e. go directly to step 7.
+3. The system opens Export Settings popup with two options: Remove OAS extensions and Preserve all OAS extensions.
+4. User hovers over info icon near Remove OAS extensions option.
+5. The system shows tooltip: 
    - if there is least one allowed OAS extension defined on the package: "All extensions will be removed from the specifications except for the following: \<ext 1>, \<ext 2>, ..., \<ext N>".
      - in tooltip the system shows only unique list of extensions.
    - if there is no OAS extension defined on the package "All extensions will be removed from the specifications because no allowed list of extensions is defined for the package."
    - ===
    - API to get allowed list of OAS extensions for tooltip: GET /api/v1/packages/{packageId}/exportConfig
-5. User selects Remove OAS extensions or Preserve all OAS extensions option and clicks **Export** button.
-6. The system exports the version. 
+6. User selects Remove OAS extensions or Preserve all OAS extensions option and clicks **Export** button.
+7. The system exports the version. 
    - API to export version:
      - start export process - POST /api/v1/export 
        - packageId = \<current package id>
