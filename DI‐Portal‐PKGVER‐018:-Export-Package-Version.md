@@ -38,7 +38,7 @@ Execution
        - removeOasExtensions:
          - true if user selected "Remove OAS extensions" option
          - false if user selected "Preserve all OAS extensions" option
-       - format = <format selected by the user>
+       - format = \<format selected by the user>
      - get export status / resulting file - GET /api/v1/export/{exportId}/status.
        - exportId = \<export process id returned in POST /api/v1/export>
 
