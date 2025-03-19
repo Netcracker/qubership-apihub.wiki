@@ -21,6 +21,11 @@ Precondition: user have all types of files yaml, yml, json, gql, graphql which h
 |1. Open VSCode. Navigate to APIHUB plugin (left sidebar) |3 expandable/collapsible sections with their fields are there: APIHUB ENVIRONMENT, DOCUMENTS TO PUBLISH, PUBLISH TO APIHUB|
 |2. Expand/collapse DOCUMENTS TO PUBLISH| By default section is expanded, section displays all of files which have “openapi:” field (type: yaml, yml, json, gql, graphql)|
 |3. Try to select one or multiple files in the section| It's possible to select one or multiple files in the section, all files listed in config file shall be preselected by default (if there is no config file then all files shall be preselected by default)|
+|4. Try to select one or multiple files in the section| It's possible to select one or multiple files in the section, all files listed in config file shall be preselected by default (if there is no config file then all files shall be preselected by default)|
+|5. Navigate to workspace1 in Explorer and go to Plugin and tick 2 files.|In plugin user can see files related to the workspace1, files were selected|
+|6.  Navigate to workspace2 in Explorer and go to Plugin and tick 3 files| In plugin user can see files related to the workspace2, files were selected|
+|7. Navigate back to the workspace1, go to plugin and observe file |Ticked files remain selected|
+|8. Close VSCode and open again, check selected files| Selection is not preserved from the previous session|
 
 
 [Pl-3] PUBLISH TO APIHUB section
