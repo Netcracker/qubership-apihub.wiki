@@ -47,6 +47,10 @@
 ## Operation Content View
   - [REST Operation Schema Rendering in Doc View](https://github.com/Netcracker/qubership-apihub/wiki/REST-Operation-Schema-Rendering-in-Doc-View)
 
+## Comparison
+  - [Semi-breaking severity of changes](https://github.com/Netcracker/qubership-apihub/wiki/Semi%E2%80%90breaking-severity-of-changes)
+  - [Severity of Changes](https://github.com/Netcracker/qubership-apihub/wiki/Severity-of-Changes)
+
 ## Portal Global Settings
   - [Manage Roles](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90GS%E2%80%90001:-Manage-Roles)
   - [Manage System Tokens](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90GS%E2%80%90002:-Manage-System-Tokens)
