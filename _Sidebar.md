@@ -32,6 +32,15 @@
 ## Dashboard version editing/creation
   - [Configure dashboard version from scratch](https://github.com/Netcracker/qubership-apihub/wiki/Configure-dashboard-version-from-scratch)
   - [Edit dashboard version](https://github.com/Netcracker/qubership-apihub/wiki/Edit-dashboard-version)
+
+## Package/Dashboard Settings
+  - [General Settings](https://github.com/Netcracker/qubership-apihub/wiki/General-Settings)
+  - [Package versions list](https://github.com/Netcracker/qubership-apihub/wiki/Package-versions-list)
+  - [Access Tokens Management](https://github.com/Netcracker/qubership-apihub/wiki/Access-Tokens-Management)
+  - [Delete Package](https://github.com/Netcracker/qubership-apihub/wiki/Delete-Package)
+  - [Default Release Version](https://github.com/Netcracker/qubership-apihub/wiki/Default-Release-Version)
+  - [Define Release Version Pattern](https://github.com/Netcracker/qubership-apihub/wiki/Define-Release-Version-Pattern)
+
 ## Package Settings
   - [Configure List of OAS Extensions Preserved on Export](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PS%E2%80%90007:-Configure-List-of-OAS-Extensions-Preserved-on-Export)
 
