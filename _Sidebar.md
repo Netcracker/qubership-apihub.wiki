@@ -68,6 +68,9 @@
 ## Custom OpenAPI Extensions
    - [API Audience (x‐api‐audience)](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90COE%E2%80%90001:-API-Audience-(x%E2%80%90api%E2%80%90audience))
 
+## Global Search
+[Global Search](https://github.com/Netcracker/qubership-apihub/wiki/Global-Search)
+
 </details>
 
 <details>
