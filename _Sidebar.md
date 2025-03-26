@@ -12,6 +12,7 @@
 
 ## Package Version
   - [Version summary](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90001:-Version-summary)
+  - [Revision History](https://github.com/Netcracker/qubership-apihub/wiki/Revision-History)
   - [Package Activity History](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90003:-Package-Activity-History)
   - [Manage Manual Operations Group](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90004:-Manage-Manual-Operations-Group)
   - [Export Operations Group (reduced source specifications)](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90005:-Export-Operations-Group-(reduced-source-specifications))
