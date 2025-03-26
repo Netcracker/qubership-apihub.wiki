@@ -9,6 +9,7 @@
   - [Favorite packages, dashboards, groups, workspaces](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90GF%E2%80%90005:-Favorite-packages,-dashboards,-groups,-workspaces)
   - [Shared Packages](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90GF%E2%80%90006:-Shared-Packages)
   - [Activity History in Main Page](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90GF%E2%80%90007-:-Activity-History-in-Main-Page)
+  - [Personal private workspace](https://github.com/Netcracker/qubership-apihub/wiki/Personal-private-workspace)
 
 ## Package Version
   - [Version summary](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90001:-Version-summary)
