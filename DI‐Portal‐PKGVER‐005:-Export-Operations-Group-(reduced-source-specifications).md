@@ -55,7 +55,18 @@ The system:
      - get export status / resulting file - GET /api/v1/export/{exportId}/status:
        - exportId = \<export process id returned in POST /api/v1/export>
 
-The resulting file is ZIP file which contains appropriate API specification(s) in the format selected by the user. If export was called for operations group from dashboard, then files in the resulting ZIP will have prefix with packageId of the package from which current file came from (\<packageId>_\<fileName>).
+The result of export:
+1. if format = html, then the resulting file is ZIP file with the following files:
+   - reduced sources OpenAPI specification files in HTML format.
+   - index.html file which shows table of contents.
+   - ls.html file with legal statement
+   - resources folder with corporatelogo.png and style.css
+2. if format = yaml, then the resulting file is ZIP file with the following files:
+   - reduced sources OpenAPI specification files in yaml format.
+3. if format = json, then the resulting file is ZIP file with the following files:
+   - reduced sources OpenAPI specification files in json format.
+4. if operations group is from dashboard, then each OAS files must have "packageId" prefix in file name, i.e. <packageId>_<filename>.html (related issue https://github.com/Netcracker/qubership-apihub/issues/22 ).
+5. if multiple files have the same name, a postfix " N" will be added, where N is 1, 2, 3, etc., for each duplicate file name.
 
 # Security
 The user must have read permission for the package to export operations group.
