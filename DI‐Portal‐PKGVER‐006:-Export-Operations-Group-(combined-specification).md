@@ -53,9 +53,8 @@ This file will consolidate operations from both Specification A and Specificatio
    - API to get allowed list of OAS extensions for tooltip: GET /api/v1/packages/{packageId}/exportConfig
 The system:
 5. User selects "Combined specification" option.
-6. The system disables "Interactive HTML" option in File format section.
-7. User selects required format and any OAS extensions option and clicks **Export**. 
-6. The system exports the operations. 
+6. User selects required format and any OAS extensions option and clicks **Export**. 
+7. The system exports the operations. 
    - API to export version:
      - start export process - POST /api/v1/export 
        - packageId = \<current package id>
@@ -68,6 +67,16 @@ The system:
          - format = \<format selected by the user>
      - get export status / resulting file - GET /api/v1/export/{exportId}/status:
        - exportId = \<export process id returned in POST /api/v1/export>
+
+The result of the export:
+1. if format = html, then the resulting file is ZIP file with the following files:
+   - merged OpenAPI specification file in HTML format
+   - index.html file which shows table of contents.
+   - ls.html file with legal statement
+   - resources folder with corporatelogo.png and style.css
+2. if format = yaml then the resulting file is merged OpenAPI specification file in yaml format.
+3. if format = json then the resulting file is merged OpenAPI specification file in json format.
+
 ***
 
 Operations group with REST API type can contain OpenAPI specification template. The OpenAPI specification template is the template that will be used when downloading the combined specification. The following information will be taken from the template, if specified, and applied to the combined specification:
@@ -344,4 +353,4 @@ externalDocs:
 The user must have read permission for the package to export operations group.
 
 # Mockups
-![export_group_combined](https://github.com/user-attachments/assets/28e2180b-c01d-4f28-a481-462a2f085e7a)
+![export_combined_spec](https://github.com/user-attachments/assets/655c0039-329e-4765-9046-984d23ab3918)
