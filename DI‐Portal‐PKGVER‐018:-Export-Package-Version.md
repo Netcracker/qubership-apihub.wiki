@@ -20,17 +20,18 @@ Start Point
 
 Execution
 1. User clicks **Export** button in the page subheader. 
-2. The system checks if current version has at least one OpenAPI document (documents with type types openapi-3-1, openapi-3-0, or openapi-2-0) and if so, go to step 3. If there is no OpenAPI document, the system immediately exports version, i.e. go directly to step 7.
-3. The system opens Export Settings popup with two options: Remove OAS extensions and Preserve all OAS extensions.
-4. User hovers over info icon near Remove OAS extensions option.
-5. The system shows tooltip: 
+2. The system checks if current version has at least one OpenAPI document (documents with type types openapi-3-1, openapi-3-0, or openapi-2-0) and if so, go to step 3. If there is no OpenAPI document, the system immediately exports version, i.e. go directly to step 8.
+3. The system opens Export Settings popup.
+4. User selects file format from "File format for OpenAPI specifications" parameter: YAML, JSON or Interactive HTML. 
+5. User hovers over info icon near Remove OAS extensions option.
+6. The system shows tooltip: 
    - if there is least one allowed OAS extension defined on the package: "All extensions will be removed from the specifications except for the following: \<ext 1>, \<ext 2>, ..., \<ext N>".
      - in tooltip the system shows only unique list of extensions.
    - if there is no OAS extension defined on the package "All extensions will be removed from the specifications because no allowed list of extensions is defined for the package."
    - ===
-   - API to get allowed list of OAS extensions for tooltip: GET /api/v1/packages/{packageId}/exportConfig
-6. User selects Remove OAS extensions or Preserve all OAS extensions option and clicks **Export** button.
-7. The system exports the version. 
+   - API to get allowed list of OAS extensions for tooltip: GET /api/v1/packages/{packageId}/exportConfig 
+7. User selects Remove OAS extensions or Preserve all OAS extensions option and clicks **Export** button.
+8. The system exports the version. 
    - API to export version:
      - start export process - POST /api/v1/export 
        - packageId = \<current package id>
@@ -46,15 +47,22 @@ The resulting file is ZIP file:
 1. if package version has no OpenAPI specification (i.e. documents with type types openapi-3-1, openapi-3-0, or openapi-2-0), then ZIP contains:
    - all files (in raw format) from package version
 2. if package version has OpenAPI specification(s), then ZIP contains:
-   - all files (in raw format) from package version, which are not OpenAPI specifications
-   - OpenAPI specification file(s) in HTML format
-   - index.html file which shows table of contents with all OpenAPI specifications
-   - ls.html file with legal statement
-   - resources folder with corporatelogo.png and style.css
+   - if format = html:
+     - all documents (in raw format) from package version, which are not OpenAPI specifications
+     - OpenAPI specification file(s) in HTML format
+     - index.html file which shows table of contents with all OpenAPI specifications
+     - ls.html file with legal statement
+     - resources folder with corporatelogo.png and style.css
+   - if format = yaml:
+     - all documents (in raw format) from package version, which are not OpenAPI specifications
+     - OpenAPI specification file(s) in yaml format
+   - if format = json:
+     - all documents (in raw format) from package version, which are not OpenAPI specifications
+     - OpenAPI specification file(s) in json format
 3. If multiple files have the same name, a postfix " N" will be added, where N is 1, 2, 3, etc., for each duplicate file name.
 
 # Security
 User must have "read" permission for the package to export package version.
 
 # Mockups
-![export_version_popup](https://github.com/user-attachments/assets/9aafc36c-1c8d-4e5a-b034-e1ccc27266b0)
+![export_version_popup](https://github.com/user-attachments/assets/8c4c1d33-877e-4f0c-a7eb-0a9fa9028338)
