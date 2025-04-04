@@ -1,7 +1,7 @@
 **Design Item ID**: DI-Portal-PKGVER-016  
 **Design Item Name**: OpenAPI Document Overview  
 **Related Design Items**:
-  - [List of Documents][https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90016:-List-of-Documents]
+  - [List of Documents](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90016:-List-of-Documents)
 
 **Related API**: 
   - Get document details (GET /api/v3/packages/{packageId}/versions/{version}/documents/{slug})
@@ -80,3 +80,9 @@ The functionality allows the user to see an overview information of OpenAPI spec
    - \<url field value> (with link to url field value)
      ![e2](https://github.com/user-attachments/assets/efe069eb-a2dd-41a7-a2f8-5dd5fcdde19f)
 3. if only 'name' field is specified - incorrect case, since url is required field in openapi. Ignore externalDocs object in this case.
+
+# Security
+OpenAPI document overview is available for all users, which have "read" permission for the appropriate package.
+
+# Screen View
+![overview](https://github.com/user-attachments/assets/2fa6186d-6555-40f6-8cf3-0ba2a7d3c4f9)
