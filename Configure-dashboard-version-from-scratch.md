@@ -1,5 +1,7 @@
 **Design Item ID**: DI-Portal-DSHVER-001
+
 **Design Item Name**: Configure dashboard version from scratch
+
 **Related Design Items**:
 
 - DI-Portal-DSHVER-002: Edit dashboard version
