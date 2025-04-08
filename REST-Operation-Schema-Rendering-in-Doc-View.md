@@ -1,11 +1,7 @@
-**Design Item ID**:
-
-**Design Item Name**: REST Operation Schema Rendering in Doc View
-
-**Related Design Items**:
-
-**Related API**: -
-
+**Design Item ID**:  
+**Design Item Name**: REST Operation Schema Rendering in Doc View  
+**Related Design Items**:  
+**Related API**: -  
 **Revision History:**
 
 | Date | Description |
@@ -14,72 +10,63 @@
 
 ---
 
-# Summary
-
 APIHUB doc view allows a user with the ability to view content of REST operation in user friendly and interactive way. Current page dedicated to the schema rendering of REST operations for OAS 3.0.
 
 # property name, title, type, format
 
+## name
 The property name is displayed in bold, followed by the type.
 
 ## type and format of scalar
-
-If property is reference to components.schemas, it will be displayed in the same way as if it were inline.
+- If property is reference to components.schemas, it will be displayed in the same way as if it were inline.
 If the referenced schema has title it is displayed in angle brackets.
+  ```yaml
+  properties:
+    inHouseManufacturer:
+      type: object
+      title: InHouse Manufacturer
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+  ```
+   <img width="629" alt="image-2025-1-28_16-43-30" src="https://github.com/user-attachments/assets/916e96c4-4439-4880-98a8-326e3e06500f" />
 
-```yaml
-properties:
-  inHouseManufacturer:
-    type: object
-    title: InHouse Manufacturer
-    properties:
-      id:
-        type: string
-      name:
-        type: string
-```
+- If the referenced schema does not have title, then referenced schema key is displayed in angle brackets.
+  ```yaml
+  properties:
+    price:
+      $ref: "#/components/schemas/Price"
+  components:
+    schemas:
+      Price:
+        type: number
+  ```
+  <img width="630" alt="image-2025-1-28_16-43-58" src="https://github.com/user-attachments/assets/9a7d6e44-5762-4029-932b-21004f9aecdf" />
 
-[Figma](https://www.figma.com/design/muVWe1kZXFoUbc13G6mJ3B/APIHUB-Portal?node-id=67013-340004&t=fqOVnDJcefz9IBLH-1)
+- If a scalar property has defined format, it is displayed in angle brackets next to the type. In this case neither schema title nor schema key is displayed if property is reference to components.schemas
+  ```yaml
+  properties:
+    price:
+      $ref: "#/components/schemas/Price"
+  components:
+    schemas:
+      Price:
+        type: number
+      format: float
+  ```
+  <img width="632" alt="image-2025-1-28_16-43-2" src="https://github.com/user-attachments/assets/dd5c327a-e8d9-46e2-b819-165e6a87e4aa" />  
 
-If the referenced schema does not have title, then referenced schema key is displayed in angle brackets.
+  ===
 
-```yaml
-properties:
-  price:
-    $ref: "#/components/schemas/Price"
-
-components:
-  schemas:
-    Price:
-      type: number
-```
-
-[Figma](https://www.figma.com/design/muVWe1kZXFoUbc13G6mJ3B/APIHUB-Portal?node-id=67013-340004&t=fqOVnDJcefz9IBLH-1)
-
-If a scalar property has defined format, it is displayed in angle brackets next to the type. In this case neither schema title nor schema key is displayed if property is reference to components.schemas
-
-```yaml
-properties:
-  price:
-    $ref: "#/components/schemas/Price"
-
-components:
-  schemas:
-    Price:
+  ```yaml
+  properties:
+    price:
       type: number
       format: float
-```
-
-[Figma](https://www.figma.com/design/muVWe1kZXFoUbc13G6mJ3B/APIHUB-Portal?node-id=67013-340004&t=fqOVnDJcefz9IBLH-1)
-
-```yaml
-properties:
-  price:
-    type: number
-    format: float
-```
-
-[Figma](https://www.figma.com/design/muVWe1kZXFoUbc13G6mJ3B/APIHUB-Portal?node-id=63226-101358&t=6xNzhdycy2rZe8w1-1)
+  ```
+  <img width="632" alt="image-2025-1-28_16-43-2" src="https://github.com/user-attachments/assets/d2f020b3-87c5-4a4a-bf76-f50ecf995d83" />
 
 ---
 
