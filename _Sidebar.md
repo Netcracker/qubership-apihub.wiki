@@ -62,7 +62,7 @@
   - [Manage System Tokens](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90GS%E2%80%90002:-Manage-System-Tokens)
   - [Roles Hierarchy](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90GS%E2%80%90003:-Roles-Hierarchy)
   - [Business Metrics](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90GS%E2%80%90004:-Business-Metrics)
-
+  - [Validation Ruleset Management](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90GS%E2%80%90004:-Validation-Ruleset-Management)
 ## Portal User Settings
    - [Manage Personal Access Tokens](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90US%E2%80%90001:-Manage-Personal-Access-Tokens)
 
