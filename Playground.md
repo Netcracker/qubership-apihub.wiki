@@ -50,7 +50,7 @@ Playground functioality allows user send a REST request to a server, so user can
        - The server is added at the end of the server list.
        - If user specified the value for Description field then the system shows it as server caption; otherwise the system shows dash in the caption.  
        - The system saves the server in the local storage.  
-8. Add custom server URL via Use Agent Proxy flow:  
+8. Use Agent Proxy flow:  
    - this flow is only available if the current package has a service name.
    - User clicks the server field and clicks the Add Custom Server button.  
    - The system opens a Custom Server popup.  
