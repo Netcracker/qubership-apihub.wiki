@@ -22,10 +22,10 @@ Playground functioality allows user send a REST request to a server, so user can
 4. The system opens a right sidebar displaying server field. By default, server field is prefilled with the first server from the servers list.  
    - If the server field is empty then the system disables the Send button and shows a tooltip on hover: "Please add a server.  
    - In the server field the system shows selected url concatenated with the current operation path.   
-5. When the user clicks the dropdown in the server field, the system displays a list of servers collected from the currently opened operation:  
+5. When the user clicks on the server field, the system displays a list of servers collected from the currently opened operation. The system collects servers from:  
    - operation object
-   - If no servers object is specified in the operation object, the system collects servers from the path item object  
-   - If no servers object is specified in either the operation object or the path item object, the system collects servers from the document level
+   - If no servers object is specified in the operation object, then from the path item object  
+   - If no servers object is specified in either the operation object or the path item object, then from the document level
    - For each server in the list the system shows caption:  
      - caption for the server from currently opened operation is value from appropriate servers description field if any.  
      - if the server's description is not specified in the specification, then the system shows dash as caption.  
