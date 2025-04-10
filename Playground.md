@@ -21,7 +21,9 @@ Playground functioality allows user send a REST request to a server, so user can
 3. User clicks Playground button.  
 4. The system opens a right sidebar displaying server field. By default, server field is prefilled with the first server from the servers list.  
    - If the server field is empty then the system disables the Send button and shows a tooltip on hover: "Please add a server.  
-   - In the server field the system shows selected url concatenated with the current operation path.   
+   - In the server field the system shows selected url concatenated with the current operation path.  
+     - If the full URL and path are too long to fit in the field, the system shows a truncated version from the start.  
+     - When the user hovers over the truncated URL, a tooltip displays the full server URL along with the operation path."
 5. When the user clicks on the server field, the system displays a list of servers collected from the currently opened operation. The system collects servers from:  
    - operation object
    - If no servers object is specified in the operation object, then from the path item object  
