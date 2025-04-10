@@ -85,8 +85,8 @@ properties:
       name:
         type: string
 ```
+<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/object1.png" width="632" />
 
-[Figma](https://www.figma.com/design/muVWe1kZXFoUbc13G6mJ3B/APIHUB-Portal?node-id=63226-101358&t=6xNzhdycy2rZe8w1-1)
 
 If property is reference to components.schemas, it will be displayed in the same way as if it were inline. If the referenced schema has title it will be displayed in angle brackets.
 
@@ -110,7 +110,7 @@ components:
               type: string
 ```
 
-[Figma](https://www.figma.com/design/muVWe1kZXFoUbc13G6mJ3B/APIHUB-Portal?node-id=63226-101358&t=6xNzhdycy2rZe8w1-1)
+<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/object2.png" width="632" />
 
 However, If the referenced schema does not have title, then referenced schema key will be displayed in angle brackets.
 
@@ -132,7 +132,7 @@ components:
               type: string
 ```
 
-[Figma](https://www.figma.com/design/muVWe1kZXFoUbc13G6mJ3B/APIHUB-Portal?node-id=63226-101358&t=6xNzhdycy2rZe8w1-1)
+<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/object3.png" width="632" />
 
 ---
 
@@ -148,7 +148,7 @@ properties:
       type: string
 ```
 
-[Figma](https://www.figma.com/design/muVWe1kZXFoUbc13G6mJ3B/APIHUB-Portal?node-id=63654-220101&t=iORijZGq9lGCCa77-1)
+<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/array1.png" width="632" />
 
 ---
 
@@ -169,7 +169,7 @@ properties:
     exclusiveMaximum: true
 ```
 
-[Figma](https://www.figma.com/design/muVWe1kZXFoUbc13G6mJ3B/APIHUB-Portal?node-id=63226-100152&t=1FZeL7jqcmEp956o-1)
+<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/minmax.png" width="632" />
 
 If exclusiveMinimum/exclusiveMaximum is true, appropriate chips with minimum/maximum values will show "<" or ">" signs.
 
@@ -186,7 +186,7 @@ properties:
     exclusiveMaximum: true
 ```
 
-[Figma](https://www.figma.com/design/muVWe1kZXFoUbc13G6mJ3B/APIHUB-Portal?node-id=63226-100152&t=1FZeL7jqcmEp956o-1)
+<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/exclusiveminmax.png" width="632" />
 
 ---
 
@@ -201,7 +201,7 @@ properties:
     multipleOf: 2
 ```
 
-[Figma](https://www.figma.com/design/muVWe1kZXFoUbc13G6mJ3B/APIHUB-Portal?node-id=63226-100205&t=1FZeL7jqcmEp956o-1)
+<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/multipleof.png" width="632" />
 
 ---
 
@@ -216,7 +216,7 @@ properties:
     pattern: ^[A-Za-z0-9_]+$
 ```
 
-[Figma](https://www.figma.com/design/muVWe1kZXFoUbc13G6mJ3B/APIHUB-Portal?node-id=63226-100265&t=1FZeL7jqcmEp956o-1)
+<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/pattern.png" width="632" />
 
 ---
 
@@ -232,7 +232,7 @@ properties:
     maxLength: 20
 ```
 
-[Figma](https://www.figma.com/design/muVWe1kZXFoUbc13G6mJ3B/APIHUB-Portal?node-id=63226-100602&t=1FZeL7jqcmEp956o-1)
+<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/minlength.png" width="632" />
 
 ---
 
@@ -254,7 +254,7 @@ properties:
         nullable: true
 ```
 
-[Figma](https://www.figma.com/design/muVWe1kZXFoUbc13G6mJ3B/APIHUB-Portal?node-id=63631-190028&t=g4dQjK3WUYebN7A3-1)
+<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/nullable.png" width="632" />
 
 If there is oneOf/anyOf combiner and one of the subschema is nullable, then only when selecting such subschema "or null will be displayed"
 
@@ -280,7 +280,9 @@ schemas:
         type: string
 ```
 
-[Figma](https://www.figma.com/design/muVWe1kZXFoUbc13G6mJ3B/APIHUB-Portal?node-id=63631-190028&t=g4dQjK3WUYebN7A3-1)
+<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/oneof1.png" width="632" />
+<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/oneof2.png" width="632" />
+
 
 ---
 
@@ -296,7 +298,7 @@ properties:
     description: The unique identifier of the user.
 ```
 
-[Figma](https://www.figma.com/design/muVWe1kZXFoUbc13G6mJ3B/APIHUB-Portal?node-id=63226-101359&t=wxXZ8iXCMHsNRiPB-1)
+<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/description.png" width="632" />
 
 ---
 
@@ -316,7 +318,7 @@ properties:
       - red
 ```
 
-[Figma](https://www.figma.com/design/muVWe1kZXFoUbc13G6mJ3B/APIHUB-Portal?node-id=62975-316973&t=u1tWQCTeUETNXfvi-1)
+<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/enum.png" width="632" />
 
 ---
 
@@ -334,7 +336,7 @@ properties:
       - red
 ```
 
-[Figma](https://www.figma.com/design/muVWe1kZXFoUbc13G6mJ3B/APIHUB-Portal?node-id=63555-776873&t=6xNzhdycy2rZe8w1-1)
+<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/default.png" width="632" />
 
 # example
 
@@ -349,7 +351,7 @@ properties:
     example: abc123
 ```
 
-[Figma](https://www.figma.com/design/muVWe1kZXFoUbc13G6mJ3B/APIHUB-Portal?node-id=63555-776935&t=6xNzhdycy2rZe8w1-1)
+<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/example1.png" width="632" />
 
 **Example 2:**
 
@@ -362,7 +364,7 @@ properties:
       example: ["tag1", "tag2", "tag3"]
 ```
 
-[Figma](https://www.figma.com/design/muVWe1kZXFoUbc13G6mJ3B/APIHUB-Portal?node-id=63555-783516&t=6xNzhdycy2rZe8w1-1)
+<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/example2.png" width="632" />
 
 ---
 
@@ -383,7 +385,7 @@ properties:
       - id
 ```
 
-[Figma](https://www.figma.com/design/muVWe1kZXFoUbc13G6mJ3B/APIHUB-Portal?node-id=63555-783517&t=6xNzhdycy2rZe8w1-1)
+<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/required.png" width="632" />
 
 ---
 
@@ -409,7 +411,7 @@ properties:
       - id
 ```
 
-[Figma](https://www.figma.com/design/muVWe1kZXFoUbc13G6mJ3B/APIHUB-Portal?node-id=63555-788031&t=6xNzhdycy2rZe8w1-1)
+<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/deprecated1.png" width="632" />
 
 **Example 2:**
 
@@ -422,7 +424,7 @@ properties:
       type: string
 ```
 
-[Figma](https://www.figma.com/design/muVWe1kZXFoUbc13G6mJ3B/APIHUB-Portal?node-id=63555-788031&t=6xNzhdycy2rZe8w1-1)
+<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/deprecated2.png" width="632" />
 
 ---
 
@@ -449,7 +451,9 @@ components:
           description: Subcategory under this category
 ```
 
-[Figma](https://www.figma.com/design/muVWe1kZXFoUbc13G6mJ3B/APIHUB-Portal?node-id=63639-190898&t=g4dQjK3WUYebN7A3-1)
+<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/circularref1.png" width="632" />
+<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/circularref2.png" width="632" />
+
 
 ---
 
@@ -499,7 +503,7 @@ properties:
       type: string
 ```
 
-[Figma](https://www.figma.com/design/muVWe1kZXFoUbc13G6mJ3B/APIHUB-Portal?node-id=63654-220101&t=iORijZGq9lGCCa77-1)
+<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/arrayattr1.png" width="632" />
 
 **Example 2:**
 
@@ -519,7 +523,7 @@ components:
         type: string
 ```
 
-[Figma](https://www.figma.com/design/muVWe1kZXFoUbc13G6mJ3B/APIHUB-Portal?node-id=63654-220101&t=iORijZGq9lGCCa77-1)
+<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/arrayattr2.png" width="632" />
 
 ===
 
@@ -539,7 +543,7 @@ properties:
     maxItems: 5
 ```
 
-[Figma](https://www.figma.com/design/muVWe1kZXFoUbc13G6mJ3B/APIHUB-Portal?node-id=63639-218052&t=g4dQjK3WUYebN7A3-1)
+<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/minitems.png" width="632" />
 
 ---
 
@@ -558,7 +562,7 @@ properties:
     uniqueItems: true
 ```
 
-[Figma](https://www.figma.com/design/muVWe1kZXFoUbc13G6mJ3B/APIHUB-Portal?node-id=63639-217791&t=g4dQjK3WUYebN7A3-1)
+<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/uniqueitems.png" width="632" />
 
 ---
 
@@ -636,7 +640,7 @@ properties:
     maxProperties: 5
 ```
 
-[Figma](https://www.figma.com/design/muVWe1kZXFoUbc13G6mJ3B/APIHUB-Portal?node-id=63639-218053&t=g4dQjK3WUYebN7A3-1)
+<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/minproperties.png" width="632" />
 
 ---
 
@@ -659,6 +663,7 @@ properties:
     type: object
     additionalProperties: {}
 ```
+<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/additionalproperties1.png" width="632" />
 
 If additionalProperty is false, then "no additional properties" badge will be displayed after all properties of current object.
 
@@ -671,7 +676,7 @@ properties:
     additionalProperties: false
 ```
 
-[Figma](https://www.figma.com/design/muVWe1kZXFoUbc13G6mJ3B/APIHUB-Portal?node-id=62975-316787&t=g4dQjK3WUYebN7A3-1)
+<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/additionalproperties2.png" width="632" />
 
 If additionalProperty is non-boolean schema, then it will be displayed as all other schemas with addition badge "additionalProperty" in the beginning.
 
@@ -690,7 +695,7 @@ properties:
       type: string
 ```
 
-[Figma](https://www.figma.com/design/muVWe1kZXFoUbc13G6mJ3B/APIHUB-Portal?node-id=62975-316787&t=g4dQjK3WUYebN7A3-1)
+<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/additionalproperties3.png" width="632" />
 
 **Example 4:**
 
@@ -711,4 +716,4 @@ properties:
         type: string
 ```
 
-[Figma](https://www.figma.com/design/muVWe1kZXFoUbc13G6mJ3B/APIHUB-Portal?node-id=62975-316787&t=u1tWQCTeUETNXfvi-1)
+<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/additionalproperties4.png" width="632" />
