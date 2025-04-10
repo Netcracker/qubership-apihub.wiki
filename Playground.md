@@ -31,10 +31,10 @@ Playground functioality allows user send a REST request to a server, so user can
      - if the server's description is not specified in the specification, then the system shows dash as caption.  
    - If the server URL contains variables (e.g., https://{abc}.example.com), the system generates all possible combinations of the URL using the available variables. If a description is provided for these combinations in specification, it will be displayed in the dropdown. If no description is provided, then the system shows dash as caption.  
    - If the server url is relative url, then the system skips such a server.
-6. User can also add manually custom server by Add custom server URL or Add custom server URL via Agent Proxy flows.  
+6. Users can also manually add a custom server via the 'Add custom server URL' or 'Use Agent Proxy' flows.  
 7. Add custom server URL flow:
    - User clicks the server field and clicks the Add Custom Server button.  
-   - The system opens Custom Server popup:  
+   - The system opens Add Custom Server popup:  
      - If current package has service name, then the system shows combobox with two options:  
        - Add Custom Server URL - selected by default.  
        - Use Agent Proxy  
@@ -53,7 +53,7 @@ Playground functioality allows user send a REST request to a server, so user can
 8. Use Agent Proxy flow:  
    - this flow is only available if the current package has a service name.
    - User clicks the server field and clicks the Add Custom Server button.  
-   - The system opens a Custom Server popup.  
+   - The system opens a Add Custom Server popup.  
    - User selects the Use Agent Proxy option.  
    - The system shows the following fields:  
      - Cloud  
