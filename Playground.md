@@ -57,7 +57,7 @@ Playground functioality allows user send a REST request to a server, so user can
    - User clicks the server field and clicks the Add Custom Server button.  
    - The system opens a Add Custom Server popup.  
    - User selects the Use Agent Proxy option.  
-   - The system shows the following fields:  
+   - The system shows the following input fields:  
      - Cloud  
      - Namespace - field is disabled if Cloud field is empty.  
      - Service - field is disabled and predefined with the service name of the current package.  
