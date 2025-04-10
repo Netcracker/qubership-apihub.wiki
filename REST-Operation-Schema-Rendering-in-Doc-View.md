@@ -85,7 +85,7 @@ properties:
       name:
         type: string
 ```
-<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/object1.png" width="632" />
+<img width="1088" alt="object1" src="https://github.com/user-attachments/assets/da663059-40eb-4e7f-a552-b407ee33dc26" />
 
 
 If property is reference to components.schemas, it will be displayed in the same way as if it were inline. If the referenced schema has title it will be displayed in angle brackets.
@@ -110,7 +110,7 @@ components:
               type: string
 ```
 
-<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/object2.png" width="632" />
+<img width="872" alt="object2" src="https://github.com/user-attachments/assets/7d105487-e4fe-460b-8247-dbd684d27a55" />
 
 However, If the referenced schema does not have title, then referenced schema key will be displayed in angle brackets.
 
@@ -132,7 +132,7 @@ components:
               type: string
 ```
 
-<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/object3.png" width="632" />
+<img width="1087" alt="object3" src="https://github.com/user-attachments/assets/11c1e1b9-8ce5-43b6-8b2c-73b62f2df96c" />
 
 ---
 
@@ -148,7 +148,7 @@ properties:
       type: string
 ```
 
-<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/array1.png" width="632" />
+<img width="659" alt="array1" src="https://github.com/user-attachments/assets/69167ad4-ddd1-40ea-b9d7-e01460b45c3e" />
 
 ---
 
@@ -169,7 +169,7 @@ properties:
     exclusiveMaximum: true
 ```
 
-<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/minmax.png" width="632" />
+<img width="1042" alt="minmax" src="https://github.com/user-attachments/assets/050bdded-05ba-4007-8ef6-5ea967a42999" />
 
 If exclusiveMinimum/exclusiveMaximum is true, appropriate chips with minimum/maximum values will show "<" or ">" signs.
 
@@ -186,7 +186,7 @@ properties:
     exclusiveMaximum: true
 ```
 
-<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/exclusiveminmax.png" width="632" />
+<img width="1018" alt="exclusiveminmax" src="https://github.com/user-attachments/assets/5df0d78e-9b3c-43b3-97f9-fbb5a5c8ef65" />
 
 ---
 
@@ -201,7 +201,7 @@ properties:
     multipleOf: 2
 ```
 
-<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/multipleof.png" width="632" />
+<img width="1017" alt="multipleof" src="https://github.com/user-attachments/assets/cb4917fe-edcd-4a45-83f0-6982b905636b" />
 
 ---
 
@@ -216,7 +216,7 @@ properties:
     pattern: ^[A-Za-z0-9_]+$
 ```
 
-<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/pattern.png" width="632" />
+<img width="1173" alt="pattern" src="https://github.com/user-attachments/assets/b76719a7-5b40-44b3-944a-6cb97e4be330" />
 
 ---
 
@@ -232,7 +232,7 @@ properties:
     maxLength: 20
 ```
 
-<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/minlength.png" width="632" />
+<img width="995" alt="minlength" src="https://github.com/user-attachments/assets/a3627df4-c819-4389-9c36-4b0eb30bd667" />
 
 ---
 
@@ -254,7 +254,7 @@ properties:
         nullable: true
 ```
 
-<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/nullable.png" width="632" />
+<img width="1199" alt="nullable" src="https://github.com/user-attachments/assets/4a9d36b8-cc0d-4458-ac54-ce16041ffb92" />
 
 If there is oneOf/anyOf combiner and one of the subschema is nullable, then only when selecting such subschema "or null will be displayed"
 
@@ -280,8 +280,8 @@ schemas:
         type: string
 ```
 
-<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/oneof1.png" width="632" />
-<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/oneof2.png" width="632" />
+<img width="778" alt="oneof1" src="https://github.com/user-attachments/assets/7ac9a009-42c8-4069-b728-b962b56952bf" />
+<img width="777" alt="oneof2" src="https://github.com/user-attachments/assets/ac678f2e-5658-4bf8-8e76-c02c55899954" />
 
 
 ---
@@ -298,7 +298,7 @@ properties:
     description: The unique identifier of the user.
 ```
 
-<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/description.png" width="632" />
+<img width="1171" alt="description" src="https://github.com/user-attachments/assets/d0ab7452-e8a5-4089-83bf-3e71c81a1023" />
 
 ---
 
@@ -318,7 +318,7 @@ properties:
       - red
 ```
 
-<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/enum.png" width="632" />
+<img width="747" alt="enum" src="https://github.com/user-attachments/assets/caffc186-5025-4070-801c-70e8074df581" />
 
 ---
 
@@ -336,7 +336,7 @@ properties:
       - red
 ```
 
-<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/default.png" width="632" />
+<img width="990" alt="default" src="https://github.com/user-attachments/assets/19ebd8b1-6700-4db1-bb8f-b9a7502468c6" />
 
 # example
 
@@ -351,7 +351,7 @@ properties:
     example: abc123
 ```
 
-<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/example1.png" width="632" />
+<img width="1079" alt="example1" src="https://github.com/user-attachments/assets/ae82e49e-301e-4b4d-9c0c-74481d2f69e0" />
 
 **Example 2:**
 
@@ -364,7 +364,7 @@ properties:
       example: ["tag1", "tag2", "tag3"]
 ```
 
-<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/example2.png" width="632" />
+<img width="941" alt="example2" src="https://github.com/user-attachments/assets/c2450e3b-5fdb-4bcb-a38d-0f4bd30c3842" />
 
 ---
 
@@ -385,7 +385,7 @@ properties:
       - id
 ```
 
-<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/required.png" width="632" />
+<img width="826" alt="required" src="https://github.com/user-attachments/assets/8935b661-b336-4a9e-b5d7-4d078db6cb8e" />
 
 ---
 
@@ -411,7 +411,7 @@ properties:
       - id
 ```
 
-<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/deprecated1.png" width="632" />
+<img width="776" alt="deprecated1" src="https://github.com/user-attachments/assets/0fe48ae1-247f-454c-b52c-0a2645faa9d2" />
 
 **Example 2:**
 
@@ -424,7 +424,7 @@ properties:
       type: string
 ```
 
-<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/deprecated2.png" width="632" />
+<img width="936" alt="deprecated2" src="https://github.com/user-attachments/assets/1105d0c9-0a0e-438f-9839-5fa429477173" />
 
 ---
 
@@ -451,8 +451,8 @@ components:
           description: Subcategory under this category
 ```
 
-<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/circularref1.png" width="632" />
-<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/circularref2.png" width="632" />
+<img width="653" alt="circularref1" src="https://github.com/user-attachments/assets/9911d57b-dee3-4e71-b56f-7eca0a5f0d2a" />
+<img width="606" alt="circularref2" src="https://github.com/user-attachments/assets/102f0037-cecb-4063-84f9-136e315caf6d" />
 
 
 ---
@@ -503,7 +503,7 @@ properties:
       type: string
 ```
 
-<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/arrayattr1.png" width="632" />
+<img width="954" alt="arrayattr1" src="https://github.com/user-attachments/assets/f866c39a-a44c-442c-956b-7002de965eac" />
 
 **Example 2:**
 
@@ -523,7 +523,7 @@ components:
         type: string
 ```
 
-<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/arrayattr2.png" width="632" />
+<img width="954" alt="arrayattr2" src="https://github.com/user-attachments/assets/a87c17b4-13a7-4a4e-9464-cac8c92da70e" />
 
 ===
 
@@ -543,7 +543,7 @@ properties:
     maxItems: 5
 ```
 
-<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/minitems.png" width="632" />
+<img width="1015" alt="minitems" src="https://github.com/user-attachments/assets/9cbaca1c-4bb3-4e40-83bb-0803d39131d8" />
 
 ---
 
@@ -562,7 +562,7 @@ properties:
     uniqueItems: true
 ```
 
-<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/uniqueitems.png" width="632" />
+<img width="1011" alt="uniqueitems" src="https://github.com/user-attachments/assets/8c7b92e7-5bed-4646-9f0c-557b4594cb4a" />
 
 ---
 
@@ -570,7 +570,60 @@ properties:
 
 ## allOf
 
-The UI combines schemas with allOf by displaying all the properties from the combined schemas together.
+The UI combines schemas with allOf by displaying all the attributes and/or properties from the subschemas together.
+
+```yaml
+properties:
+  error:
+    allOf:
+    - type: object
+      description: Basic error model
+      required:
+      - message
+      - code
+      properties:
+        message:
+          type: string
+        code:
+          type: integer
+          minimum: 100
+          maximum: 600
+    - type: object
+      required:
+      - rootCause
+      properties:
+        rootCause:
+          type: string
+```
+<img width="452" alt="objectallof1" src="https://github.com/user-attachments/assets/c927746a-defc-4a37-ba05-b445f63d7f42" />
+
+If subschemas contain the same attributes with different values, the resulting (combined) schema will contain the attribute with the value of the schema specified last. In the example below 1st subschema has description with value "descr1" and 2nd subschema - with value "descr2", so the result schema will contain description with value "descr2".
+
+```yaml
+properties:
+  error:
+    allOf:
+    - type: object
+      description: descr1
+      required:
+      - message
+      - code
+      properties:
+        message:
+          type: string
+        code:
+          type: integer
+          minimum: 100
+          maximum: 600
+    - type: object
+      description: descr2
+      required:
+      - rootCause
+      properties:
+        rootCause:
+          type: string
+```
+<img width="470" alt="objectallof2" src="https://github.com/user-attachments/assets/d6bd65d2-c7a6-4fc5-8c53-e69948a46739" />
 
 ---
 
@@ -640,7 +693,7 @@ properties:
     maxProperties: 5
 ```
 
-<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/minproperties.png" width="632" />
+<img width="701" alt="minproperties" src="https://github.com/user-attachments/assets/562b20cf-6778-4887-87f8-f4879a2bb4f3" />
 
 ---
 
@@ -663,7 +716,7 @@ properties:
     type: object
     additionalProperties: {}
 ```
-<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/additionalproperties1.png" width="632" />
+<img width="630" alt="additionalproperties1" src="https://github.com/user-attachments/assets/d3d5c747-c507-4e1d-8a44-d63b12e6cc97" />
 
 If additionalProperty is false, then "no additional properties" badge will be displayed after all properties of current object.
 
@@ -676,7 +729,7 @@ properties:
     additionalProperties: false
 ```
 
-<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/additionalproperties2.png" width="632" />
+<img width="723" alt="additionalproperties2" src="https://github.com/user-attachments/assets/932b9790-9911-4f9f-ab08-5e7631459ad3" />
 
 If additionalProperty is non-boolean schema, then it will be displayed as all other schemas with addition badge "additionalProperty" in the beginning.
 
@@ -695,7 +748,7 @@ properties:
       type: string
 ```
 
-<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/additionalproperties3.png" width="632" />
+<img width="704" alt="additionalproperties3" src="https://github.com/user-attachments/assets/67ba0307-006d-48b6-8a37-3c4ae2e703e0" />
 
 **Example 4:**
 
@@ -716,4 +769,4 @@ properties:
         type: string
 ```
 
-<img src="https://github.com/nilesh25890/gitrepo-26Jun2021/blob/master/additionalproperties4.png" width="632" />
+<img width="972" alt="additionalproperties4" src="https://github.com/user-attachments/assets/bc7b8184-5433-4cbb-bd20-3dbb30de1711" />
