@@ -40,7 +40,7 @@ Playground functioality allows user send a REST request to a server, so user can
      - If current package has service name, then the system shows combobox with two options:  
        - Add Custom Server URL - selected by default.  
        - Use Agent Proxy  
-     - If the current package does not have a service name, then only below fields are displayed in popup:  
+     - If the current package does not have a service name, then only below input fields are displayed in popup:  
        - Server URL - required field
        - Description
      - If user specifies the value in the Description field only and clicks Add.  
