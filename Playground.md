@@ -83,12 +83,12 @@ The Playground functionality allows users to send REST requests to a server, mak
       - Uses the Description (if provided) as the server caption, or a dash (-) if no description is provided.  
       - The system saves the server in the local storage. 
 10.  Removing Custom Servers:  
-    - The system allows the removal of custom servers from the list of servers in the dropdown.  
-    - If the server originates from the specification, the system prevents its removal and displays a tooltip “Server from API specification cannot be deleted.”  
+     - The system allows the removal of custom servers from the list of servers in the dropdown.  
+     - If the server originates from the specification, the system prevents its removal and displays a tooltip “Server from API specification cannot be deleted.”  
 11. Sending the Request:  
     - The user selects a server from the list or manually adds a custom server, which is then set in the Server field.  
     - The user fills in the required request parameters, if any.  
-    - The user clicks the Send button.
+    - The user clicks the Send button.  
     - The system displays the response in the same right sidebar of the Playground.
 
 
