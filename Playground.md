@@ -19,7 +19,7 @@ The Playground functionality allows users to send REST requests to a server, mak
 1. The user clicks on operation.
 2. The system opens the Doc view.  
 3. User clicks Playground button.  
-4. The system opens a right sidebar displaying server field. By default, Server field is pre-filled with the first server from the available list.  
+4. The system opens a right sidebar displaying server field. By default, Server field is pre-filled with the first server from the servers list.  
    - If the Server field is empty, the Send button is disabled, and a tooltip appears on hover: "Please add a server."  
    - In the server field the system shows selected url concatenated with the operation path.  
      - If the full URL and path are too long to fit in the field, the system shows a truncated version from the start.  
