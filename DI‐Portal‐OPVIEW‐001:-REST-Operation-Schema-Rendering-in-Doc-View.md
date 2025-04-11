@@ -1,4 +1,4 @@
-**Design Item ID**: DI‐Portal‐OPVIEW‐001
+**Design Item ID**: DI‐Portal‐OPVIEW‐001  
 **Design Item Name**: REST Operation Schema Rendering in Doc View  
 **Related Design Items**:  
 **Related API**: -  
