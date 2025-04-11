@@ -72,7 +72,7 @@ The Playground functionality allows users to send REST requests to a server, mak
         - Initially, the \<cloud> and \<namespace> placeholders are in bold, indicating no values have been selected yet.    
         - As values are selected:  
           - The \<cloud> placeholder is replaced with the selected Cloud value.  
-          - The <namespace> placeholder is replaced with the selected Namespace value.  
+          - The \<namespace> placeholder is replaced with the selected Namespace value.  
           - Once both are selected, the URL is fully resolved with no bold placeholders.     
       - Cloud (dropdown)    
       - Namespace (dropdown, disabled until a Cloud is selected)  
