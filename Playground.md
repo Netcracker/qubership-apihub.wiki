@@ -28,7 +28,7 @@ The Playground functionality allows users to send REST requests to a server, mak
    - operation object
    - If no servers object is specified in the operation object, then from the path item object  
    - If no servers object is specified in either the operation object or the path item object, then from the document level
-   - For each server in the list, the system displays a caption based on the server object in the specification:    
+   - For each server in the list, the system displays a caption based on the server's description in the specification:    
      - If the description field is present, its value is used as the caption.      
      - If the description field is missing, a dash (-) is displayed as the caption.  
    - If a server URL contains variables (e.g., https://{abc}.example.com), the system generates all possible combinations using the available variable values. If a description is provided for these combinations in specification, it will be displayed in the dropdown. If no description is provided, then the system shows dash as caption.  
