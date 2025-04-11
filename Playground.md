@@ -32,7 +32,7 @@ The Playground functionality allows users to send REST requests to a server, mak
      - If the description field is present, its value is used as the caption.      
      - If the description field is missing, a dash (-) is displayed as the caption.  
    - If a server URL contains variables (e.g., https://{abc}.example.com), the system generates all possible combinations using the available variable values. If a description is provided for these combinations in specification, it will be displayed in the dropdown. If no description is provided, then the system shows dash as caption.  
-   - If the server url is relative url, then the system skips such a server.
+   - If the server URL specified in the specification is a relative URL, the system ignores that server and does not display it in the list.
 6. Users can manually add a custom server through two available flows:
    - Add Custom Server URL  
    - Use Agent Proxy (only available if the current package has a service name)  
