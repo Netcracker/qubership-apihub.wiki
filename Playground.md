@@ -52,7 +52,7 @@ The Playground functionality allows users to send REST requests to a server, mak
         - Description 
 8. Add custom server URL flow:
    - This flow is available in both popup variations.  
-   - If the user selects "Add Custom Server URL" (or is using the simplified "Add Custom Server" popup withut combo boxes):
+   - It is used when the user selects "Add Custom Server URL" from the combo box, or when using the simplified "Add Custom Server" popup that does not include a combo box:
      - If the user fills only the Description field and clicks Add.  
      - The system displays an error for the Server URL field: “The field must be filed”.  
      - If the user enters a relative URL in the Server URL field and clicks Add button.  
