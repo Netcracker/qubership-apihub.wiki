@@ -36,7 +36,8 @@ The Playground functionality allows users to send REST requests to a server, mak
 6. Users can manually add a custom server through two available flows:
    - Add Custom Server URL  
    - Use Agent Proxy (only available if the current package has a service name)  
-7. Add Server – Popup Behavior: When the user clicks the Server field and then selects "Add Custom Server", the system displays a popup. The behavior of the popup depends on whether the current package has a service name:      
+7. Add Custom Server – Popup Behavior:  
+   - When the user clicks the Server field and then clicks "Add Custom Server" button, the system displays a popup. The behavior of the popup depends on whether the current package has a service name.        
    - If the package has a service name:  
      - The system opens the "Add Custom Server" popup.  
      - A combo box is displayed with the following options:  
