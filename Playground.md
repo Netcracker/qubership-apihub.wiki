@@ -10,7 +10,7 @@
 
 ***
 # Description
-Playground functioality allows user send a REST request to a server, so user can easily test APIs on his/her real data. To send a request, user do not need to configure the parameters manually, all the request parameters will be taken directly from the API specification. Therefore, user only need to specify the parameter values. The server URL will also be automatically selected from the specification, if any. However, if the specification does not contain any server information, then user can manually specify any URL in the playground. Since request parameters are taken from specification, user cannot add or remove parameters in the playground itself. 
+The Playground functionality allows users to send REST requests to a server, making it easy to test APIs with real data. Users don’t need to manually configure request parameters, as all parameters are automatically derived from the API specification. This means users only need to provide the parameter values. If the specification includes a server URL, it will be selected automatically. However, if no server information is provided in the specification, users can manually enter a custom URL. Since request parameters are defined by the specification, users cannot add or remove parameters directly within the Playground. 
 
 # Start Point  
 1. User navigates to APIHUB Portal → specific workspace→ specific group→ specific package version → API Operations/ Deprecated Operation tab
