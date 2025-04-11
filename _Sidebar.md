@@ -52,7 +52,7 @@
 ## Operation Content View
   - [REST Operation Schema Rendering in Doc View](https://github.com/Netcracker/qubership-apihub/wiki/REST-Operation-Schema-Rendering-in-Doc-View)
   - [Examples panel](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90OPVIEW%E2%80%9000X:-Examples-panel)
-  - [Playground](https://github.com/Netcracker/qubership-apihub/wiki/Playground)
+  - [Playground](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90OPVIEW%E2%80%90001:-Playground)
 
 ## Comparison
   - [Semi-breaking severity of changes](https://github.com/Netcracker/qubership-apihub/wiki/Semi%E2%80%90breaking-severity-of-changes)
