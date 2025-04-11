@@ -59,7 +59,7 @@ The Playground functionality allows users to send REST requests to a server, mak
      - The system shows an error message for Server URL field: “The value must be an absolute URL”.  
      - If user specifies the absolute URL in the Server URL field and clicks the Add button.  
      - The system adds the server, shows notification “Server has been added” and selects this server in the server field.  
-       - The server is added at the end of the server list.
+       - The server is added at the start of the server list.
        - Uses the Description (if provided) as the server caption, or a dash (-) if not.  
        - The system saves the server in the local storage.  
 9.  Use Agent Proxy flow:  
@@ -80,18 +80,12 @@ The Playground functionality allows users to send REST requests to a server, mak
       - Description (optional)  
     - After the user fills all required fields and clicks the Add button:  
       - The system adds server, shows notification “Server has been added” and selects this server in the server field.  
-      - The server is added at the end of the server list.  
+      - The server is added at the start of the server list.  
       - Uses the Description (if provided) as the server caption, or a dash (-) if no description is provided.  
       - The system saves the server in the local storage. 
 10.  Removing Custom Servers:  
      - The system allows the removal of custom servers from the list of servers in the dropdown.  
      - If the server originates from the specification, the system prevents its removal and displays a tooltip “Server from API specification cannot be deleted.”  
-11. Sending the Request:  
-    - The user selects a server from the list or manually adds a custom server, which is then set in the Server field.  
-    - The user fills in the required request parameters, if any.  
-    - The user clicks the Send button.  
-    - The system displays the response in the same right sidebar of the Playground.
-
 
 
 # Screen View
