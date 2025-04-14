@@ -65,4 +65,4 @@ The resulting file is ZIP file:
 User must have "read" permission for the package to export package version.
 
 # Mockups
-![export_version_popup](https://github.com/user-attachments/assets/8c4c1d33-877e-4f0c-a7eb-0a9fa9028338)
+![export_version](https://github.com/user-attachments/assets/8d561d5c-41e4-4717-ba54-9aa6c125cbea)
