@@ -71,5 +71,5 @@ The result of export:
 # Security
 The user must have read permission for the package to export operations group.
 
-# Mockups
-![export_group_reduced 2](https://github.com/user-attachments/assets/bfe88f2b-9106-4660-a61f-794b53b6e582)
+# Mockup
+![export_group_reduced](https://github.com/user-attachments/assets/c77933f9-9c6d-4fa9-ba85-c69051940376)
