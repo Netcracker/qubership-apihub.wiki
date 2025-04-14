@@ -4,11 +4,11 @@
 **Related API**:  
   - Proxy endpoint for try it in case of non-cloud environments (GET /playground/proxy)
   - Proxy endpoint to service (GET /agents/{agentId}/namespaces/{name}/services/{serviceId}/proxy/{path})
-**Revision History:**  
   - Get list of all Agent instances (GET /api/v2/agents)
   - Get Namespace list (GET /api/v2/agents/{agentId}/namespaces)
   - Get list of service names (GET /api/v2/agents/{agentId}/namespaces/{name}/serviceNames)
 
+**Revision History:**  
 | Date           | Description                         |
 | -------------- | ----------------------------------- |
 |14.04.2025      | Improvements of working with custom servers in https://github.com/Netcracker/qubership-apihub/issues/127 |
