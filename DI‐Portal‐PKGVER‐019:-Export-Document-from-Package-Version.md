@@ -60,4 +60,4 @@ The functionality provides a user to export any document from package version.
 User must have "read" permission for the package to export document from the package version.
 
 # Mockups
-![export_document](https://github.com/user-attachments/assets/d0c422d0-9eaf-4891-8ddb-b549937606bf)
+![export_document](https://github.com/user-attachments/assets/d0624095-2ef9-4feb-ab36-e34897c9b30a)
