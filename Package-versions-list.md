@@ -1,17 +1,14 @@
-**Design Item ID**: DI-Portal-PS-002
-
-**Design Item Name**: Package versions list
-
-**Related Design Items**: -  
-
-**Related API**:
+**Design Item ID**: DI-Portal-PS-002    
+**Design Item Name**: Package versions list     
+**Related Design Items**: -     
+**Related API**:    
 
 
 - Get package versions list (GET /api/v2/packages/{packageId}/versions)
 - Update package version (PATCH /api/v2/packages/{packageId}/versions/{version})
 - Delete package version (DELETE /api/v2/packages/{packageId}/versions/{version})
 
-**Revision History:**
+**Revision History:**   
 
 | Date | Description |
 | ---- | ----------- |
