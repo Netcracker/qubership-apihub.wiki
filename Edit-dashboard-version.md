@@ -1,19 +1,16 @@
-**Design Item ID**: DI-Portal-DSHVER-002
-
-**Design Item Name**: Edit dashboard version
-
-**Related Design Items**:
-
-**Related API**:
+**Design Item ID**: DI-Portal-DSHVER-002   
+**Design Item Name**: Edit dashboard version   
+**Related Design Items**:   
+**Related API**:   
 
 - Get package by id (GET /api/v2/packages/{packageId})
 - Get version references (GET /api/v3/packages/{packageId}/versions/{version}/references)
 - Get packages list (GET /api/v2/packages)
 - Get packages versions list (GET /api/v2/packages/{packageId}/versions)
 
-| Date        | Person                  | Design Task                                         |
-| ----------- | ----------------------- | --------------------------------------------------- |
-| 19 Jul 2024 | @Nilesh Ashokrao Shinde | APIHUB-9041 - [BA][Doc debt] Edit dashboard version |
+| Date | Description |
+| ---- | ----------- |
+|      |             |
 
 ---
 
