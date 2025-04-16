@@ -1,14 +1,14 @@
-**Design Item ID**: DI-Portal-GS-004
-**Design Item Name**: Validation Ruleset Management
+**Design Item ID**: DI-Portal-GS-004   
+**Design Item Name**: Validation Ruleset Management   
 **Related Design Items**:
 **Related API**: 
 **Revision History:**  
 
-| Date           | Description                         |
-| -------------- | ----------------------------------- |
-|||
+| Date | Description |
+| ---- | ----------- |
+|      |             |
 
-***
+---
 
 # Description
 This functionality is only applicable if the Linter Service is enabled in the system. When the Linter Service is disabled, the Ruleset Management tab does not appear in the UI, and none of the features described here are accessible.
