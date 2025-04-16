@@ -1,16 +1,15 @@
-**Design Item ID**: DI-Portal-DSHVER-001
-
-**Design Item Name**: Configure dashboard version from scratch
-
-**Related Design Items**:
+**Design Item ID**: DI-Portal-DSHVER-001   
+**Design Item Name**: Configure dashboard version from scratch   
+**Related Design Items**:   
 
 - DI-Portal-DSHVER-002: Edit dashboard version
 
-**Related API**:
+**Related API**:   
 
 - Get packages list (GET /api/v2/packages)
 - Get packages versions list (GET /api/v2/packages/{packageId}/versions)
-  **Revision History:**
+
+**Revision History:**   
 
 | Date | Description |
 | ---- | ----------- |
