@@ -1,11 +1,7 @@
 **Design Item ID**: DI-Portal-GS-004
-  
 **Design Item Name**: Validation Ruleset Management
-
 **Related Design Items**:
-
 **Related API**: 
-
 **Revision History:**  
 
 | Date           | Description                         |
