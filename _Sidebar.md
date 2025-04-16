@@ -50,7 +50,7 @@
   - [Configure List of OAS Extensions Preserved on Export](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PS%E2%80%90007:-Configure-List-of-OAS-Extensions-Preserved-on-Export)
 
 ## Operation Content View
-  - [REST Operation Schema Rendering in Doc View](https://github.com/Netcracker/qubership-apihub/wiki/REST-Operation-Schema-Rendering-in-Doc-View)
+  - [REST Operation Schema Rendering in Doc View](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90OPVIEW%E2%80%90001:-REST-Operation-Schema-Rendering-in-Doc-View)
   - [Examples panel](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90OPVIEW%E2%80%9000X:-Examples-panel)
   - [Playground](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90OPVIEW%E2%80%90001:-Playground)
 
