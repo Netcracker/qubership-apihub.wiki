@@ -1,18 +1,16 @@
-**Design Item ID**: DI-Portal-PS-001
-
-**Design Item Name**: General Settings
-
-**Related Design Items**: -  
-
-**Related API**:
+**Design Item ID**: DI-Portal-PS-001   
+**Design Item Name**: General Settings    
+**Related Design Items**: -     
+**Related API**:   
 
 
 - Get package by ID (GET /api/v2/packages/{packageId})
 - Change package's parameters (PATCH /api/v2/packages/{packageId})
 
-| Date        | Person                  | Design Task                                                  |
-| ----------- | ----------------------- | ------------------------------------------------------------ |
-| 03 Apr 2024 | @Nilesh Ashokrao Shinde | APIHUB-9041 - [BA][Doc debt] General tab in package settings |
+
+| Date | Description |
+| ---- | ----------- |
+|      |             |
 
 ---
 
