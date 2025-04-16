@@ -1,15 +1,12 @@
-**Design Item ID**: DI-Portal-PS-006
-
-**Design Item Name**: Define Release Version Pattern
-
-**Related Design Items**: DI-Portal-PS-001: General Settings
-
-**Related API**:
+**Design Item ID**: DI-Portal-PS-006   
+**Design Item Name**: Define Release Version Pattern    
+**Related Design Items**: DI-Portal-PS-001: General Settings   
+**Related API**:   
 
 - Get package by Id (GET /api/v2/packages/{packageId})
 - Change the package's parameters (PATCH /api/v2/packages/{packageId})
 
-**Revision History:**
+**Revision History:**   
 
 | Date | Description |
 | ---- | ----------- |
