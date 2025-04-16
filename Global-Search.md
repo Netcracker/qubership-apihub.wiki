@@ -1,14 +1,11 @@
-**Design Item ID**: DI-Portal-GF-003
-
-**Design Item Name**: Global Search
-
-**Related Design Items**:
-
-**Related API**:
+**Design Item ID**: DI-Portal-GF-003   
+**Design Item Name**: Global Search   
+**Related Design Items**:   
+**Related API**:   
 
 - Global search (POST /api/v3/search/{searchLevel})
 
-**Revision History:**
+**Revision History:**   
 
 | Date | Description |
 | ---- | ----------- |
