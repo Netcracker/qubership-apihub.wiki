@@ -1,12 +1,8 @@
-**Design Item ID**: DI-Portal-GS-001
-
-**Design Item Name**: Search Scope for REST Operations
-
-**Related Design Items**: [Global Search](https://github.com/Netcracker/qubership-apihub/wiki/Global-Search)
-
-**Related API**:
-
-**Revision History:**
+**Design Item ID**: DI-Portal-GS-001   
+**Design Item Name**: Search Scope for REST Operations   
+**Related Design Items**: [Global Search](https://github.com/Netcracker/qubership-apihub/wiki/Global-Search)   
+**Related API**:   
+**Revision History:**   
 
 | Date | Description |
 | ---- | ----------- |
