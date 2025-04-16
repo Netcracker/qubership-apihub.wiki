@@ -7,6 +7,7 @@
 - Get package by ID (GET /api/v2/packages/{packageId})
 - Change package's parameters (PATCH /api/v2/packages/{packageId})
 
+**Revision History:**    
 
 | Date | Description |
 | ---- | ----------- |
