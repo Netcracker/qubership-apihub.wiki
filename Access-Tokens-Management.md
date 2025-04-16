@@ -1,10 +1,7 @@
-**Design Item ID**: DI-Portal-PS-003
-
-**Design Item Name**: Access Tokens Management
-
-**Related Design Items**:
-
-**Related API**:
+**Design Item ID**: DI-Portal-PS-003    
+**Design Item Name**: Access Tokens Management    
+**Related Design Items**:    
+**Related API**:   
 
 - Package API keys list retrieve (GET /api/v4/packages/{packageId}/apiKeys)
 - Get list of available roles for package (GET /api/v2/packages/{packageId}/availableRoles)
@@ -12,7 +9,7 @@
 - Create a package API Key (POST /api/v4/packages/{packageId}/apiKeys)
 - Delete package API Key (DELETE /api/v2/packages/{packageId}/apiKeys/{id})
 
-**Revision History:**
+**Revision History:**   
 
 | Date | Description |
 | ---- | ----------- |
