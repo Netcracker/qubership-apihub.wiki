@@ -1,16 +1,12 @@
-**Design Item ID**: DI-Portal-COMP-00X
+**Design Item ID**: DI-Portal-COMP-00X   
+**Design Item Name**: Examples panel   
+**Related Design Items**:   
+**Related API**: -   
+**Revision History:**   
 
-**Design Item Name**: Examples panel
-
-**Related Design Items**:
-
-**Related API**: -
-
-**Revision History:**
-
-| Date        | Person                  | Design Task |
-| ----------- | ----------------------- | ----------- |
-| 26 Nov 2024 | @Nilesh Ashokrao Shinde |             |
+| Date | Description |
+| ---- | ----------- |
+|      |             |
 
 ---
 
