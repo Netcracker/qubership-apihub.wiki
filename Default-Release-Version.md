@@ -9,9 +9,9 @@
 
 **Revision History:**   
 
-| Date        | Person          | Design Task     |
-| ----------- | --------------- | --------------- |
-| 04 Nov 2024 | @Sandeep Eedara | Initial Version |
+| Date | Description |
+| ---- | ----------- |
+|      |             |
 
 ---
 
