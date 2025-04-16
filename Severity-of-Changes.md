@@ -1,14 +1,11 @@
-**Design Item ID**: DI-Portal-COMP-002
-
-**Design Item Name**: Severity of Changes
-
-**Related Design Items**:
+**Design Item ID**: DI-Portal-COMP-002   
+**Design Item Name**: Severity of Changes   
+**Related Design Items**:   
 
 - DI-Portal-COMP-001: Semi-breaking severity of changes
 
-**Related API**: -
-
-**Revision History:**
+**Related API**: -   
+**Revision History:**   
 
 | Date | Description |
 | ---- | ----------- |
