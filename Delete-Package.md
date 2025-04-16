@@ -1,14 +1,11 @@
-**Design Item ID**: DI-Portal-PS-004
-
-**Design Item Name**: Delete Package
-
-**Related Design Items**:
-
-**Related API**:
+**Design Item ID**: DI-Portal-PS-004    
+**Design Item Name**: Delete Package    
+**Related Design Items**:   
+**Related API**:   
 
 - Delete package (DELETE /api/v2/packages/{packageId})
 
-**Revision History:**
+**Revision History:**   
 
 | Date        | Person          | Design Task |
 | ----------- | --------------- | ----------- |
