@@ -1,16 +1,13 @@
-**Design Item ID**: DI-Portal-PS-005
-
-**Design Item Name**: Default Release Version
-
-**Related Design Items**: DI-Portal-PS-001: General Settings
-
-**Related API**:
+**Design Item ID**: DI-Portal-PS-005    
+**Design Item Name**: Default Release Version    
+**Related Design Items**: DI-Portal-PS-001: General Settings    
+**Related API**:    
 
 - Get package by Id (GET /api/v2/packages/{packageId})
 - Get package versions list (GET /api/v3/packages/{packageId}/versions)
 - Change the package's parameters (PATCH /api/v2/packages/{packageId})
 
-**Revision History:**
+**Revision History:**   
 
 | Date        | Person          | Design Task     |
 | ----------- | --------------- | --------------- |
