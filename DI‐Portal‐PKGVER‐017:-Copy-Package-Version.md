@@ -18,7 +18,7 @@
 This functionality allows users to copy package version (source files) to the same or another package version.
 It is also possible to copy dashboard version: in this the system copies not source files (because in fact the dashboard does not have own files), but all references to packages/dashboards. 
 
-Note: Further on this page, the term "package" will mean both package and dashboard.
+Note: Further on this page, the term "package" will refer to both package and dashboard unless otherwise noted.
 
 # Start Point  
 1. User navigates to APIHUB Portal → workspace → group → package→ version
@@ -32,17 +32,25 @@ Note: There is no case when Copy button is disabled. Whether a user has permissi
        - API to get workspaces - GET /api/v2/packages:  
        - kind = workspace  
        - textFilter = \<use input> in case of search  
-     - Package (Dashboard - in case of dashboard) - required field. Field allows selecting a package/dashboard from the selected workspace. The field is disabled if target workspace field is empty.  
+     - Package (Dashboard - in case of dashboard) - required field. Field allows selecting a package/dashboard from the selected workspace. The field is disabled if target workspace field is empty. If the user selects a package and then changes the workspace, the value in the Package field will be reset.
        - API to get packages - GET /api/v2/packages:  
          - kind = package (or dashboard - in case of dashboard)
          - parentId = \<workspace id from Workspace field>  
          - showAllDescendants = true  
          - textFilter = \<use input> in case of search  
    - Target Version Info section:  
-     - Version - target package version, predefined with current package version.  
+     - Version - target package version, predefined with current package version.
+       - API to get list of versions for suggestions - GET /api/v3/packages/{packageId}/versions. 
+         - packageId = \<id of the package selected in the Package field>
+         - statul = release
+         - textFilter = \<use input> in case of search  
      - Status - target package version status, predefined with status of current package version.  
      - Labels - target package version labels, predefined with label(s) of current package version.  
-     - Previous release version - previous release version from target package.  
+     - Previous release version - list of release versions from target package (list should not include the version with the value specified in the Version field). The field is disabled if Package field is empty. If user selects previous release version and then user changes packages, the value in the Previous release version field will be reset to "No previous release version" value.
+       - API to get list of previous release versions - GET /api/v3/packages/{packageId}/versions
+         - packageId = \<id of the package selected in the Package field>
+         - statul = release
+         - textFilter = \<use input> in case of search.     
 3. User fills the required fields and clicks **Copy**.  
 4. The system displays loading wheel in Copy button and popup remains opened until new version is published in the target package.  
 5. The system gets sources of package and publishes (server-side building) them in the target package version.  
