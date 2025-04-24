@@ -12,10 +12,9 @@
 
 # Description
 The functionality provides system administrator with the ability to manage rulesets.  
-APIHUB provide the ability to validate (lint) OpenAPI specifications and show the result (for more information see TBD). Linting is performed by [qubership-api-linter-service](https://github.com/Netcracker/qubership-api-linter-service). The system administrator can manage rulesets against which the system will validate OpenAPI specifications.
 
-qubership-api-linter-service provide one OOB ruleset which is active by default.
-
+APIHUB provide the ability to validate (lint) OpenAPI specifications and show the result (for more information see TBD). Linting is performed by [qubership-api-linter-service](https://github.com/Netcracker/qubership-api-linter-service). The system administrator can manage rulesets against which the system will validate OpenAPI specifications.  
+qubership-api-linter-service provide one OOB ruleset which is active by default.  
 This functionality is only applicable if qubership-api-linter-service is enabled.
 
 # Start Point
@@ -23,20 +22,18 @@ This functionality is only applicable if qubership-api-linter-service is enabled
 
 # Execution
 1. User clicks Ruleset Management tab in Portal settings.
-2. The system opens Ruleset Management page, displaying a sorted list of rulesets in the table.
-   - Active ruleset is shown at the top.
-   - Newly created Inactive rulesets with no activation history are next, sorted by creation date/time (the most recently created appears first).
-   - Inactive rulesets that have been activated before (i.e., they have an activation history) follow, sorted by their last activation date/time in descending order (the most recently deactivated on top).
-   - API to show list of all rulesets - GET /api/v1/rulesets
-   - For each ruleset the system shows the following information in the table:
-     - Ruleset Name - A unique name for the ruleset.
-     - Activation History - Historical active periods displayed as date ranges
-     - Status  - Current state of the ruleset:
-       - Active — Currently used for validating newly published APIs.
-       - Inactive — Not currently in use; available for activation.
+2. The system opens Ruleset Management page and shows the following information in the table:
+   - Ruleset Name - A unique name for the ruleset.
+   - Activation History - Historical active periods displayed as date ranges
+   - Status - Current state of the ruleset:
+   - Active — Currently used for validating newly published OpenAPI specifications.
+   - Inactive — Not currently in use; available for activation.
+   - ==
+   - API to show list of all rulesets - GET /api/v1/rulesets. Rulesets in the response are sorted as follows:
+     - First, rulesets with no activation history, sorted by creation date/time in descending order.
+     - Then, rulesets with activation history, sorted by last activation date/time in descending order.
 
-
-To create new ruleset:
+**To create new ruleset:**
 1. User clicks **[Add New Ruleset]** button.
 2. System opens Create Ruleset popup:
    - Ruleset Name (required)
@@ -48,7 +45,7 @@ To create new ruleset:
      - API call to save the validated ruleset - POST /api/v1/rulesets
 5. System adds the newly created ruleset to the Ruleset Management table.
 
-To activate a ruleset:
+**To activate a ruleset:**
 1. User hover over an "Inactive" ruleset from the Ruleset Management table and clicks **[Activate]** icon.
    - If the ruleset is already Active, then the system disables or hides the Activate icon, preventing any action.
 2. System displays a confirmation dialog with the message: "Activating this ruleset will automatically deactivate the currently active one. Do you want to proceed?"
@@ -58,7 +55,7 @@ To activate a ruleset:
 5. System updates the activation history and refreshes the first page of the ruleset list to reflect the new active status.
    - The newly activated ruleset appears at the top of the list and used to validate all newly published API specifications.
 
-To delete a ruleset:
+**To delete a ruleset:**
 1. User hover over an "Inactive" ruleset from the ruleset list.
 2. User clicks **[Delete]** icon.
 3. System checks ruleset usage: 
