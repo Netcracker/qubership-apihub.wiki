@@ -11,7 +11,12 @@
 ---
 
 # Description
-This functionality is only applicable if the Linter Service is enabled in the system. When the Linter Service is disabled, the Ruleset Management tab does not appear in the UI, and none of the features described here are accessible. In enabled mode, a system administrator can manage global Spectral-based rulesets that apply to all OpenAPI documents. Each ruleset can be manually activated, and the system validates newly published APIs against the active ruleset.
+The functionality provides system administrator with the ability to manage rulesets.  
+APIHUB provide the ability to validate (lint) OpenAPI specifications and show the result (for more information see TBD). Linting is performed by [qubership-api-linter-service](https://github.com/Netcracker/qubership-api-linter-service). The system administrator can manage rulesets against which the system will validate OpenAPI specifications.
+
+qubership-api-linter-service provide one OOB ruleset which is active by default.
+
+This functionality is only applicable if qubership-api-linter-service is enabled.
 
 # Start Point
 1. User navigates to APIHUB Portal Settings → Ruleset Management tab.
