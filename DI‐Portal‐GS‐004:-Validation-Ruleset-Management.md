@@ -10,17 +10,20 @@
 
 ---
 
-# Description
-The functionality provides system administrator with the ability to manage rulesets.  
 
-APIHUB provide the ability to validate (lint) OpenAPI specifications and show the result (for more information see TBD). Linting is performed by [qubership-api-linter-service](https://github.com/Netcracker/qubership-api-linter-service). The system administrator can manage rulesets against which the system will validate OpenAPI specifications.  
-qubership-api-linter-service provide one OOB ruleset which is active by default.  
-This functionality is only applicable if qubership-api-linter-service is enabled.
+# Description
+This functionality enables system administrators to manage Spectral rulesets used to lint OpenAPI specifications and show the result (for more information see TBD) in APIHUB. Linting is performed by the [qubership-api-linter-service](https://github.com/Netcracker/qubership-api-linter-service). The system administrator can manage rulesets against which the system will validate OpenAPI specifications. When the Linter Service is enabled, a new system user visiting the Ruleset Management tab for the first time will see one default out-of-the-box (OOB) ruleset already active. This default ruleset is used automatically to validate all newly published OpenAPI documents unless the administrator activates a different one.
+
+# Assumption
+The public ruleset URL must end with the .yaml extension to be correctly recognized by Spectral CLI and VSCode extension. If the URL does not end with .yaml, users may encounter an error such as: "Unexpected token".
 
 # Start Point
 1. User navigates to APIHUB Portal Settings → Ruleset Management tab.
 
 # Execution
+**Precondition:** The Linter Service must be enabled.
+The system verifies if the [qubership-api-linter-service](https://github.com/Netcracker/qubership-api-linter-service) is enabled. If the service is disabled, the corresponding tab is not shown, and the functionality is effectively disabled.
+
 1. User clicks Ruleset Management tab in Portal settings.
 2. The system opens Ruleset Management page and shows the following information in the table:
    - Ruleset Name - A unique name for the ruleset.
@@ -28,7 +31,6 @@ This functionality is only applicable if qubership-api-linter-service is enabled
    - Status - Current state of the ruleset:
    - Active — Currently used for validating newly published OpenAPI specifications.
    - Inactive — Not currently in use; available for activation.
-   - ==
    - API to show list of all rulesets - GET /api/v1/rulesets. Rulesets in the response are sorted as follows:
      - First, rulesets with no activation history, sorted by creation date/time in descending order.
      - Then, rulesets with activation history, sorted by last activation date/time in descending order.
@@ -69,17 +71,15 @@ To download a ruleset original file:
 1. User hover over a ruleset from the Ruleset Management table.
 2. User clicks **[Download]** icon.
    - API call to retrieve the original ruleset file - GET /api/v1/rulesets/{id}/downloadFile
+     - inlineContent = false
 3. System retrieves and downloads the original YAML ruleset file to the user's local machine.
 
 To use a ruleset in Spectral CLI / VSCode Extension:
 1. User hover over a ruleset from the Ruleset Management table.
 2. User clicks **[Copy Public URL]** icon.
-3. The system generates a public URL that does not require authentication and follows a known format: "https://apihub.com/api/v1/rulesets/{id}/download"
+3. The system generates a public URL that does not require authentication and follows a known format: "https://<current_server>/api/v1/rulesets/{id}/download"
    - Public API to access ruleset file content - GET /api/v1/rulesets/{id}/download
+     - inlineContent = true
 4. The system displays a confirmation message: "Success, link copied."
    - If the user pastes the copied URL into a browser, the system displays the ruleset content as raw plain text.
    - If the user uses the copied URL in the Spectral CLI or VSCode Spectral extension, the system applies the selected ruleset to validate OpenAPI specifications.
-
-
-
-
