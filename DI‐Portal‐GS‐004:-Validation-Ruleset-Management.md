@@ -29,8 +29,8 @@ The system verifies if the [qubership-api-linter-service](https://github.com/Net
    - Ruleset Name - A unique name for the ruleset.
    - Activation History - Historical active periods displayed as date ranges
    - Status - Current state of the ruleset:
-   - Active — Currently used for validating newly published OpenAPI specifications.
-   - Inactive — Not currently in use; available for activation.
+     - Active — Currently used for validating newly published OpenAPI specifications.
+     - Inactive — Not currently in use; available for activation.
    - API to show list of all rulesets - GET /api/v1/rulesets. Rulesets in the response are sorted as follows:
      - First, rulesets with no activation history, sorted by creation date/time in descending order.
      - Then, rulesets with activation history, sorted by last activation date/time in descending order.
@@ -59,22 +59,23 @@ The system verifies if the [qubership-api-linter-service](https://github.com/Net
 
 **To delete a ruleset:**
 1. User hover over an "Inactive" ruleset from the ruleset list.
-2. User clicks **[Delete]** icon.
-3. System checks ruleset usage: 
-   - API call that attempts to delete the ruleset - DELETE /api/v1/rulesets/{id}
-   - If the ruleset is linked to a published package version, then the system blocks deletion and displays an error message: "Some existing package versions have been validated against this ruleset. This ruleset cannot be removed until all such package versions are deleted.".
-4. If the ruleset is not linked to any package, then the system displays a confirmation prompt: "Delete <ruleset name> ruleset?".
-5. User clicks the **[Delete]** button in the confirmation dialog to confirm the deletion.
-6. System deletes the selected ruleset.
+2. The system uses the canBeDeleted flag (returned from GET /api/v1/rulesets) to determine whether the delete icon should be enabled:
+   - If canBeDeleted is false, the delete icon is disabled and a tooltip is shown with the message:
+"Cannot be deleted because some package versions have been validated against this ruleset."
+   - If canBeDeleted is true, the delete icon is active. In this case:
+     - User clicks the **[Delete]** icon.
+     - System displays a confirmation prompt: "Delete ruleset?"
+     - User clicks the **[Delete]** button in the confirmation dialog to confirm the deletion.
+     - System deletes the selected ruleset.
 
-To download a ruleset original file:
+**To download a ruleset original file:**
 1. User hover over a ruleset from the Ruleset Management table.
 2. User clicks **[Download]** icon.
    - API call to retrieve the original ruleset file - GET /api/v1/rulesets/{id}/downloadFile
      - inlineContent = false
 3. System retrieves and downloads the original YAML ruleset file to the user's local machine.
 
-To use a ruleset in Spectral CLI / VSCode Extension:
+**To use a ruleset in Spectral CLI / VSCode Extension:**
 1. User hover over a ruleset from the Ruleset Management table.
 2. User clicks **[Copy Public URL]** icon.
 3. The system generates a public URL that does not require authentication and follows a known format: "https://<current_server>/api/v1/rulesets/{id}/download"
