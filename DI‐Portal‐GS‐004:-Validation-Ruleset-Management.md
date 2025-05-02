@@ -28,6 +28,7 @@ The system verifies if the [qubership-api-linter-service](https://github.com/Net
 2. The system opens Ruleset Management page and shows the following information in the table:
    - Ruleset Name - A unique name for the ruleset.
    - Activation History - Historical active periods displayed as date ranges
+     - The system shows only the latest 100 activation records
    - Status - Current state of the ruleset:
      - Active — Currently used for validating newly published OpenAPI specifications.
      - Inactive — Not currently in use; available for activation.
