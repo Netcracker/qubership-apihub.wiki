@@ -2,36 +2,36 @@
 <summary>Design Items</summary>
 
 ## General Functionality
-  - [Navigation to APIHUB (log in / log out)](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90GF%E2%80%90001:-Navigation-to-APIHUB-(log-in---log-out))
-  - [Create Workspace](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90GF%E2%80%90002:-Create-Workspace)
-  - [Create Group](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90GF%E2%80%90003:--Create-Group)
-  - [Create Package](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90GF%E2%80%90004:-Create-Package)
-  - [Favorite packages, dashboards, groups, workspaces](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90GF%E2%80%90005:-Favorite-packages,-dashboards,-groups,-workspaces)
-  - [Shared Packages](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90GF%E2%80%90006:-Shared-Packages)
-  - [Activity History in Main Page](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90GF%E2%80%90007-:-Activity-History-in-Main-Page)
+  - [Navigation to APIHUB (log in / log out)](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90GF%E2%80%90001-Navigation-to-APIHUB-(log-in---log-out))
+  - [Create Workspace](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90GF%E2%80%90002-Create-Workspace)
+  - [Create Group](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90GF%E2%80%90003--Create-Group)
+  - [Create Package](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90GF%E2%80%90004-Create-Package)
+  - [Favorite packages, dashboards, groups, workspaces](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90GF%E2%80%90005-Favorite-packages,-dashboards,-groups,-workspaces)
+  - [Shared Packages](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90GF%E2%80%90006-Shared-Packages)
+  - [Activity History in Main Page](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90GF%E2%80%90007--Activity-History-in-Main-Page)
   - [Personal private workspace](https://github.com/Netcracker/qubership-apihub/wiki/Personal-private-workspace)
 
 ## Package Version
-  - [Version summary](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90001:-Version-summary)
+  - [Version summary](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90001-Version-summary)
   - [Revision History](https://github.com/Netcracker/qubership-apihub/wiki/Revision-History)
-  - [Package Activity History](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90003:-Package-Activity-History)
-  - [Manage Manual Operations Group](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90004:-Manage-Manual-Operations-Group)
-  - [Export Operations Group (reduced source specifications)](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90005:-Export-Operations-Group-(reduced-source-specifications))
-  - [Export Operations Group (combined specification)](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90006:-Export-Operations-Group-(combined-specification))
-  - [Export List of Operations in Excel](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90008:-Export-List-of-Operations-in-Excel)
-  - [Search and Filter Operations](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90007:-Search-and-Filter-Operations)
-  - [List of Operations](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90011:-List-of-Operations)
-  - [List of Operations Groups](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90009:-List-of-Operations-Groups)
-  - [Manage REST Path Prefix Group](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90010:-Manage-REST-Path-Prefix-Group)
-  - [Activity History](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90012:-Activity-History)
-  - [List of Deprecated Operations](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90014:-List-of-Deprecated-Operations)
+  - [Package Activity History](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90003-Package-Activity-History)
+  - [Manage Manual Operations Group](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90004-Manage-Manual-Operations-Group)
+  - [Export Operations Group (reduced source specifications)](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90005-Export-Operations-Group-(reduced-source-specifications))
+  - [Export Operations Group (combined specification)](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90006-Export-Operations-Group-(combined-specification))
+  - [Export List of Operations in Excel](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90008-Export-List-of-Operations-in-Excel)
+  - [Search and Filter Operations](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90007-Search-and-Filter-Operations)
+  - [List of Operations](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90011-List-of-Operations)
+  - [List of Operations Groups](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90009-List-of-Operations-Groups)
+  - [Manage REST Path Prefix Group](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90010-Manage-REST-Path-Prefix-Group)
+  - [Activity History](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90012-Activity-History)
+  - [List of Deprecated Operations](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90014-List-of-Deprecated-Operations)
   - [Export List of Changes in Excel](https://github.com/Netcracker/qubership-apihub/wiki/Export-List-of-Changes-in-Excel)
-  - [Human‐readable description for deprecated items for OpenAPI 3.0](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90015:-Human%E2%80%90readable-description-for-deprecated-items-for-OpenAPI-3.0)
-  - [List of Documents](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90016:-List-of-Documents)
+  - [Human‐readable description for deprecated items for OpenAPI 3.0](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90015-Human%E2%80%90readable-description-for-deprecated-items-for-OpenAPI-3.0)
+  - [List of Documents](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90016-List-of-Documents)
   - [OpenAPI Document Overview](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90020:-OpenAPI-Document-Overview)
-  - [Copy Package Version](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90017:-Copy-Package-Version)
-  - [Export Package Version](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90018:-Export-Package-Version)
-  - [Export Document from Package Version](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90019:-Export-Document-from-Package-Version)
+  - [Copy Package Version](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90017-Copy-Package-Version)
+  - [Export Package Version](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90018-Export-Package-Version)
+  - [Export Document from Package Version](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90019-Export-Document-from-Package-Version)
   - [Export List of Deprecated Operations in Excel](https://github.com/Netcracker/qubership-apihub/wiki/Export-List-of-Deprecated-Operations-in-Excel)
 
 ## Dashboard version editing/creation
@@ -47,28 +47,28 @@
   - [Define Release Version Pattern](https://github.com/Netcracker/qubership-apihub/wiki/Define-Release-Version-Pattern)
 
 ## Package Settings
-  - [Configure List of OAS Extensions Preserved on Export](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PS%E2%80%90007:-Configure-List-of-OAS-Extensions-Preserved-on-Export)
+  - [Configure List of OAS Extensions Preserved on Export](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PS%E2%80%90007-Configure-List-of-OAS-Extensions-Preserved-on-Export)
 
 ## Operation Content View
-  - [REST Operation Schema Rendering in Doc View](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90OPVIEW%E2%80%90001:-REST-Operation-Schema-Rendering-in-Doc-View)
-  - [Examples panel](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90OPVIEW%E2%80%9000X:-Examples-panel)
-  - [Playground](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90OPVIEW%E2%80%90001:-Playground)
+  - [REST Operation Schema Rendering in Doc View](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90OPVIEW%E2%80%90001-REST-Operation-Schema-Rendering-in-Doc-View)
+  - [Examples panel](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90OPVIEW%E2%80%9000X-Examples-panel)
+  - [Playground](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90OPVIEW%E2%80%90001-Playground)
 
 ## Comparison
   - [Semi-breaking severity of changes](https://github.com/Netcracker/qubership-apihub/wiki/Semi%E2%80%90breaking-severity-of-changes)
   - [Severity of Changes](https://github.com/Netcracker/qubership-apihub/wiki/Severity-of-Changes)
 
 ## Portal Global Settings
-  - [Manage Roles](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90GS%E2%80%90001:-Manage-Roles)
-  - [Manage System Tokens](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90GS%E2%80%90002:-Manage-System-Tokens)
-  - [Roles Hierarchy](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90GS%E2%80%90003:-Roles-Hierarchy)
-  - [Business Metrics](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90GS%E2%80%90004:-Business-Metrics)
-  - [Validation Ruleset Management](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90GS%E2%80%90004:-Validation-Ruleset-Management)
+  - [Manage Roles](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90GS%E2%80%90001-Manage-Roles)
+  - [Manage System Tokens](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90GS%E2%80%90002-Manage-System-Tokens)
+  - [Roles Hierarchy](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90GS%E2%80%90003-Roles-Hierarchy)
+  - [Business Metrics](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90GS%E2%80%90004-Business-Metrics)
+  - [Validation Ruleset Management](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90GS%E2%80%90004-Validation-Ruleset-Management)
 ## Portal User Settings
-   - [Manage Personal Access Tokens](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90US%E2%80%90001:-Manage-Personal-Access-Tokens)
+   - [Manage Personal Access Tokens](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90US%E2%80%90001-Manage-Personal-Access-Tokens)
 
 ## Custom OpenAPI Extensions
-   - [API Audience (x‐api‐audience)](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90COE%E2%80%90001:-API-Audience-(x%E2%80%90api%E2%80%90audience))
+   - [API Audience (x‐api‐audience)](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90COE%E2%80%90001-API-Audience-(x%E2%80%90api%E2%80%90audience))
 
 ## Global Search
   - [Global Search](https://github.com/Netcracker/qubership-apihub/wiki/Global-Search)
