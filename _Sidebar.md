@@ -80,6 +80,6 @@
 
 ## UI Regression
   - [15.1 My Profile: Personal Access Tokens](https://github.com/Netcracker/qubership-apihub/wiki/%5BPortal%5D-15.1-My-Profile-(Personal-Access-Tokens))
-  - [15.2 VSCode plugin "Publish to APIHUB"](https://github.com/Netcracker/qubership-apihub/wiki/%5BPortal%5D-15.2-VSCode-plugin-%22Publish-to-APIHUB%22)
+  - [15.2 VSCode plugin - Publish to APIHUB](https://github.com/Netcracker/qubership-apihub/wiki/%5BPortal%5D-15.2-VSCode-plugin-‐-Publish-to-APIHUB)
   - [15.3 UI for managing list of OAS extensions preserved on Export](https://github.com/Netcracker/qubership-apihub/wiki/15.3-UI-for-managing-list-of-OAS-extensions-preserved-on-Export)
 </details>
