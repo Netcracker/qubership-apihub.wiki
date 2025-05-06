@@ -1,7 +1,7 @@
 **Design Item ID**: DI-Portal-PKGVER-016  
 **Design Item Name**: OpenAPI Document Overview  
 **Related Design Items**:
-  - [List of Documents](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90016:-List-of-Documents)
+  - [List of Documents](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90016-List-of-Documents)
 
 **Related API**: 
   - Get document details (GET /api/v3/packages/{packageId}/versions/{version}/documents/{slug})
