@@ -13,7 +13,26 @@
 ***
 
 # Description
-The functionality provides a user with the ability to view aggregated information of the package version, which includes below details:
+The functionality provides a user with the ability to view aggregated information of the package version.
+
+# Start Point
+1. User navigates to APIHUB Portal → workspace → group → package version → Overview tab
+
+# Execution
+1. User clicks Summary menu in package version.
+2. The system opens version summary page, that contains aggregated information on the contents of the selected package version 
+   - API to show summary info - GET /api/v3/packages/{packageId}/versions/{version}
+     - packageId = \<current package Id\>
+     - version = \<current package version>
+     - includeSummary = true
+3. User hovers over any change type in Number of changes field.
+4. The system shows tooltip with description of the change type.  
+<img width="1046" alt="Frame 1321315445" src="https://github.com/user-attachments/assets/269ff4a5-a6c8-4594-bf94-145440b9bbec" />  
+
+5. User hovers over any change type in Number of affected operations field.
+6. The system shows tooltip with description of the change type.
+
+**The following information is displayed on version summary page:**
 
 Version summary:
 - Current version - name of the current version
@@ -33,22 +52,6 @@ Version summary:
 - Changes - number of changes of each severity type
 - Number of affected operations - shows for each API type how many operations have breaking changes, semi-breaking changes, deprecated changes, non-breaking changes, and annotation changes.
 
-# Start Point
-1. User navigates to APIHUB Portal → workspace → group → package version → Overview tab
-
-# Execution
-1. User clicks Summary menu in package version.
-2. The system opens version summary page, that contains aggregated information on the contents of the selected package version 
-   - API to show summary info - GET /api/v3/packages/{packageId}/versions/{version}
-     - packageId = \<current package Id\>
-     - version = \<current package version'>
-     - includeSummary = true
-3. User hovers over any change type in Number of changes field.
-4. The system shows tooltip with description of the change type.  
-<img width="1046" alt="Frame 1321315445" src="https://github.com/user-attachments/assets/269ff4a5-a6c8-4594-bf94-145440b9bbec" />  
-
-5. User hovers over any change type in Number of affected operations field.
-6. The system shows tooltip with description of the change type.
 
 # Mockups
 ![Version Summary for Package Version](https://github.com/user-attachments/assets/5b606db5-3401-42d3-9ffc-b560964d9415)
