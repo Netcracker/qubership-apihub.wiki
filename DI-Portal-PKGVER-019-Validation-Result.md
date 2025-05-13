@@ -18,6 +18,7 @@ This functionality provides users with the ability to view the results of API qu
 
 # Execution
 **Precondition:** qubership-api-linter-service must be enabled.
+
 The system verifies whether the qubership-api-linter-service is enabled:
 1. API to check of linter service is enabled - GET /system/info
     - The API response includes the linterEnabled flag inside the SystemInfo object.
