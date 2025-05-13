@@ -33,6 +33,7 @@
   - [Export Package Version](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90018-Export-Package-Version)
   - [Export Document from Package Version](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90019-Export-Document-from-Package-Version)
   - [Export List of Deprecated Operations in Excel](https://github.com/Netcracker/qubership-apihub/wiki/Export-List-of-Deprecated-Operations-in-Excel)
+  - [Validation Result](https://github.com/Netcracker/qubership-apihub/wiki/DI-Portal-PKGVER-019-Validation-Result)
 
 ## Dashboard version editing/creation
   - [Configure dashboard version from scratch](https://github.com/Netcracker/qubership-apihub/wiki/Configure-dashboard-version-from-scratch)
