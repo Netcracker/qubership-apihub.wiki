@@ -89,9 +89,14 @@ qubership-api-linter-service provides OOB ruleset which is active by default.
 **To get public link to ruleset (inline content):**
 1. User hover over a ruleset from the Ruleset Management table.
 2. User clicks **[Copy Public URL]** icon.
-3. The system (client) generates a public URL that does not require authentication and follows a format: "https://<current_server>/api/v1/rulesets/{id}/download"
-4. The system displays a confirmation message: "Success, link copied."
-5. The user pastes the copied URL into a browser, the system displays the ruleset content as raw plain text: 
-    - API to access ruleset file content - GET /api/v1/rulesets/{id}/download
-       - inlineContent = true
-       - \<id> - id of the selected ruleset
+3. The system (client) generates a public URL according to the following format: "https://<current_server>/api/v1/rulesets/{id}/download", where \<id> is id of current ruleset.
+     - API to access ruleset file content - GET /api/v1/rulesets/{id}/download
+         - inlineContent = true
+         - \<id> - id of the selected ruleset
+
+# Security
+1. UI for ruleset management is available only for system administrator user.
+2. API for ruleset creation, activation, deletion are available only for system administrator user.
+3. API to download ruleset / get public link to ruleset is public API without any authorization.
+
+# Mockups
