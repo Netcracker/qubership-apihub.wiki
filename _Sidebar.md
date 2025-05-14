@@ -33,7 +33,7 @@
   - [Export Package Version](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90018-Export-Package-Version)
   - [Export Document from Package Version](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90019-Export-Document-from-Package-Version)
   - [Export List of Deprecated Operations in Excel](https://github.com/Netcracker/qubership-apihub/wiki/Export-List-of-Deprecated-Operations-in-Excel)
-  - [Validation Result](https://github.com/Netcracker/qubership-apihub/wiki/DI-Portal-PKGVER-019-Validation-Result)
+  - [API Quality Validation Result](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90019-API-Quality-Validation-Result)
 
 ## Dashboard version editing/creation
   - [Configure dashboard version from scratch](https://github.com/Netcracker/qubership-apihub/wiki/Configure-dashboard-version-from-scratch)
@@ -64,7 +64,7 @@
   - [Manage System Tokens](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90GS%E2%80%90002-Manage-System-Tokens)
   - [Roles Hierarchy](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90GS%E2%80%90003-Roles-Hierarchy)
   - [Business Metrics](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90GS%E2%80%90004-Business-Metrics)
-  - [Validation Ruleset Management](https://github.com/Netcracker/qubership-apihub/wiki/DI-Portal-GS-004-Validation-Ruleset-Management)
+  - [Ruleset Management for API Quality Check](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90GS%E2%80%90005-Ruleset-Management-for-API-Quality-Check)
 ## Portal User Settings
    - [Manage Personal Access Tokens](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90US%E2%80%90001-Manage-Personal-Access-Tokens)
 
