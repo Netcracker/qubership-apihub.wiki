@@ -10,12 +10,11 @@
 
 ---
 
-
 # Description
 This functionality enables system administrators to manage Spectral rulesets used to lint OpenAPI specifications and show the result (for more information see TBD) in APIHUB. Linting is performed by the [qubership-api-linter-service](https://github.com/Netcracker/qubership-api-linter-service). The system administrator can manage rulesets against which the system will validate OpenAPI specifications. When the Linter Service is enabled, a new system user visiting the Ruleset Management tab for the first time will see one default out-of-the-box (OOB) ruleset already active. This default ruleset is used automatically to validate all newly published OpenAPI documents unless the administrator activates a different one.
 
 # Assumption
-1. The public ruleset URL must end with the .yaml extension to be correctly recognized by Spectral CLI and VSCode extension. If the URL does not end with .yaml, users may encounter an error such as: "Unexpected token".
+1. The public ruleset URL must end with the .yaml extension to be correctly recognized by Spectral CLI and VSCode extension. If the URL does not end with .yaml, users may encounter an error.
 2. qubership-api-linter-service always has at least one ruleset and exactly one active ruleset; i.e. there is no state of the service where no rulesets exist or all existing rulesets are inactive.
 
 # Start Point
@@ -24,8 +23,8 @@ This functionality enables system administrators to manage Spectral rulesets use
 # Execution
 **Precondition**: qubership-api-linter-service must be enabled.
 The system verifies if the [qubership-api-linter-service](https://github.com/Netcracker/qubership-api-linter-service) is enabled:
-1. API to check of linter service is enabled - GET /system/info
-    - The API response includes the linterEnabled flag inside the SystemInfo object.
+1. API to check of linter service is enabled - GET /system/info:
+    - if linterEnabled = true, then it means linter service is enabled.
 2. If the service is disabled, the Ruleset Management tab is not shown, and the functionality is effectively disabled.
 
 **To view list of existing rulesets:**
@@ -33,7 +32,7 @@ The system verifies if the [qubership-api-linter-service](https://github.com/Net
 2. The system opens Ruleset Management page and shows the following information in the table:
     - Ruleset Name - A unique name for the ruleset.
     - Activation History - Historical active periods displayed as date ranges
-       - The system shows only the latest 100 activation records
+       - The system shows only the latest 100 activation records.
     - Status - Current state of the ruleset:
        - Active — Currently used for validating newly published OpenAPI specifications.
        - Inactive — Not currently in use; available for activation.
@@ -41,43 +40,43 @@ The system verifies if the [qubership-api-linter-service](https://github.com/Net
        - First, rulesets with no activation history, sorted by creation date/time in descending order.
        - Then, rulesets with activation history, sorted by last activation date/time in descending order.
 
-qubership-api-linter-service provides OOB ruleset which is Active by default. 
+qubership-api-linter-service provides OOB ruleset which is active by default.
 
 **To create new ruleset:**
 1. User clicks **[Add New Ruleset]** button.
 2. System opens Create Ruleset popup:
-    - Ruleset Name (required)
-    - Ruleset File (YAML format required)
-3. User inputs the required fields and uploads a YAML file and clicks **[Create]** button.
-4. System validates the uploaded file format:
-    - If the file format is incorrect, then the system rejects the upload, displaying a parsing error message.
-    - If the file format is correct, then the system saves the ruleset and sets its status to "Inactive".
-       - API to create new ruleset - POST /api/v1/rulesets
-5. System shows the newly created ruleset to the Ruleset Management table.
+    - Ruleset Name (required field)
+    - Ruleset File (required field, the field allows the user to select YAML file from local filesystem)
+3. User fills the required fields and clicks **Create** button.
+4. System creates new ruleset. New ruleset has Inactive status.
+     - API to create new ruleset - POST /api/v1/rulesets
+5. System shows the newly created ruleset in the Ruleset Management table.
 
 **To activate a ruleset:**
-1. User hover over an "Inactive" ruleset from the Ruleset Management table and clicks **[Activate]** icon.
-    - If the ruleset is already Active, then the system disables the Activate icon, preventing any action.
+1. User hovers over ruleset in Active status.
+2. The system shows disabled **Activate** button and shows tooltip on button hover: "The ruleset is already active".
+3. User hovers over ruleset in Inactive status and clicks **Activate** button.
 2. System displays a confirmation dialog with the message: "Activating this ruleset will automatically deactivate the currently active one. Do you want to proceed?"
 3. User clicks the **[Proceed]** button in the confirmation dialog to confirm.
 4. System sets the chosen ruleset status to "Active", automatically changing the status of the previously active ruleset to "Inactive".
     - API to activate the selected ruleset - POST /api/v1/rulesets/{id}/activate.
-5. System refreshes the page and shows updated status of rulesets.
+5. System refreshes the page and shows updated state of rulesets.
 
 **To delete a ruleset:**
-1. User hovers over an Inactive ruleset from the ruleset list.
-2. The system uses the canBeDeleted flag (returned from GET /api/v1/rulesets) to determine whether the delete icon should be enabled.
-    - The canBeDeleted flag returned from the API already takes into account both the ruleset’s current status and whether any existing package versions in the system have been validated using this ruleset. If the ruleset is currently active or has been used to validate any package versions, canBeDeleted is set to false.
-        - If canBeDeleted is false, the delete icon is disabled and a tooltip is shown with the message:
-"Cannot be deleted because some package versions have been validated against this ruleset."
-        - If canBeDeleted is true, the delete icon is active. In this case:
-           - User clicks the **[Delete]** icon.
-           - The system displays a confirmation prompt: “Delete ruleset?”
-           - User clicks the **[Delete]** button in the confirmation dialog to confirm the deletion.
-           - The system deletes the selected ruleset.
-              - API: DELETE /api/v1/rulesets/{id}
-3. User hovers over an Active ruleset from the ruleset list:
-    - The delete icon is disabled regardless of the canBeDeleted flag, and a tooltip is shown with the message: "Active ruleset cannot be deleted."
+1. User hovers over an ruleset from the ruleset list.
+2. The system checks if the ruleset can be deleted:
+   - API to check if the ruleset can be deleted - GET /api/v1/rulesets:
+       - if canBeDeleted = false, then it cannot be deleted. There are two criteria that must be met delete ruleset:
+         - ruleset is in inactive status **AND**
+         - currently no package version revision exists that was validated against this ruleset
+3. If the ruleset cannot be deleted and its current status is active, the system disables **Delete** button and show the following tooltip on button hover: "Active ruleset cannot be deleted"
+4. If the ruleset cannot be deleted and its current status is inactive, the system disables **Delete** button and show the following tooltip on button hover: "The ruleset cannot be deleted due to existing versions that have been validated against this ruleset".
+5. If the ruleset can be deleted, then user clicks the **[Delete]** button.
+6. The system displays a confirmation prompt: “Delete ruleset?”
+     - User clicks the **[Delete]** button in the confirmation dialog to confirm the deletion.
+7. The system deletes the selected ruleset.
+     - API to delete ruleset - DELETE /api/v1/rulesets/{id}:
+       - \<id> - id of the selected ruleset.
 
 **To download a ruleset original file:**
 1. User hover over a ruleset from the Ruleset Management table.
@@ -85,8 +84,9 @@ qubership-api-linter-service provides OOB ruleset which is Active by default.
 3. System downloads the original YAML ruleset file to the user's local machine.
     - API call to retrieve the original ruleset file - GET /api/v1/rulesets/{id}/downloadFile
        - inlineContent = false
+       - \<id> - id of the selected ruleset
 
-**To get inline content of ruleset:**
+**To get public link to ruleset (inline content):**
 1. User hover over a ruleset from the Ruleset Management table.
 2. User clicks **[Copy Public URL]** icon.
 3. The system (client) generates a public URL that does not require authentication and follows a format: "https://<current_server>/api/v1/rulesets/{id}/download"
@@ -94,23 +94,4 @@ qubership-api-linter-service provides OOB ruleset which is Active by default.
 5. The user pastes the copied URL into a browser, the system displays the ruleset content as raw plain text: 
     - API to access ruleset file content - GET /api/v1/rulesets/{id}/download
        - inlineContent = true
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+       - \<id> - id of the selected ruleset
