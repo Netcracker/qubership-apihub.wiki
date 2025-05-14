@@ -1,6 +1,8 @@
 **Design Item ID**: DI-Portal-PKGVER-019  
 **Design Item Name**: REST API Quality Validation Result
-**Related Design Items**: -  
+**Related Design Items**:
+  - [Ruleset Management for API Quality Check](https://github.com/Netcracker/qubership-apihub/wiki/DI-Portal-GS-004-Ruleset-Management-for-API-Quality-Check)
+
 **Related API**:    
 **Revision History:**     
 
