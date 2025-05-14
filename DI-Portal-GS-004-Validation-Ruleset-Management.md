@@ -100,3 +100,4 @@ qubership-api-linter-service provides OOB ruleset which is active by default.
 3. API to download ruleset / get public link to ruleset is public API without any authorization.
 
 # Mockups
+![OpenAPI Ruleset Management for API Linter](https://github.com/user-attachments/assets/26ed4dfa-4371-40e6-811d-f9a7cf19e282)
