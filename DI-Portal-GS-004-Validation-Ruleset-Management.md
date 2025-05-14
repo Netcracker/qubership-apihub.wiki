@@ -82,7 +82,7 @@ qubership-api-linter-service provides OOB ruleset which is active by default.
 1. User hover over a ruleset from the Ruleset Management table.
 2. User clicks **[Download]** icon.
 3. System downloads the original YAML ruleset file to the user's local machine.
-    - API call to retrieve the original ruleset file - GET /api/v1/rulesets/{id}/downloadFile
+    - API call to retrieve the original ruleset file - GET /api/v1/rulesets/{id}/download
        - inlineContent = false
        - \<id> - id of the selected ruleset
 
