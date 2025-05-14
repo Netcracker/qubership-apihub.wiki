@@ -1,5 +1,5 @@
 **Design Item ID**: DI-Portal-PKGVER-019  
-**Design Item Name**: Validation Result
+**Design Item Name**: REST API Quality Validation Result
 **Related Design Items**: -  
 **Related API**:    
 **Revision History:**     
@@ -67,23 +67,3 @@ To view validation results:
     - A clickable link to download the ruleset YAML file.
     - The activation history for that ruleset, listed as date ranges.
     - API: GET /api/v1/rulesets/{id}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
