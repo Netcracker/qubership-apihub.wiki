@@ -40,7 +40,8 @@ The system verifies if the [qubership-api-linter-service](https://github.com/Net
        - Active — Currently used for validating newly published OpenAPI specifications.
        - Inactive — Not currently in use; available for activation.
     - API to show list of all rulesets - GET /api/v1/rulesets. Rulesets in the response are sorted as follows:
-       - First, rulesets with no activation history, sorted by creation date/time in descending order.
+       - First, active ruleset.
+       - Second, rulesets with no activation history, sorted by creation date/time in descending order.
        - Then, rulesets with activation history, sorted by last activation date/time in descending order.
 
 qubership-api-linter-service provides OOB ruleset which is active by default.
