@@ -74,6 +74,8 @@
 ## Global Search
   - [Global Search](https://github.com/Netcracker/qubership-apihub/wiki/Global-Search)
   - [Search Scope for REST API](https://github.com/Netcracker/qubership-apihub/wiki/Search-Scope-for-REST-API)
+
+## VS Code Extension
 </details>
 
 <details>
