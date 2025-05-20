@@ -2,14 +2,15 @@
 **Design Item Name**: Publish to Portal from VS Code  
 **Related Design Items**: -  
 **Related API**: 
-  * Publish package version via upload ([POST /api/v2/packages/{packageId}/publish](https://github.com/Netcracker/qubership-apihub-backend/blob/main/docs/api/Public%20Registry%20API.yaml#L3265))  
-  * Get publish process status ([/api/v2/packages/{packageId}/publish/{publishId}/status](https://github.com/Netcracker/qubership-apihub-backend/blob/main/docs/api/Public%20Registry%20API.yaml#L3515)) 
+  * Publish package version via upload (POST /api/v2/packages/{packageId}/publish)  
+  * Get publish process status (GET /api/v2/packages/{packageId}/publish/{publishId}/status) 
 
-**Revision History:**  
+**Revision History**
 
-| Date           | Description                         |
-| -------------- | ----------------------------------- |
-|||
+| Date       | Description     | Issue                                                                 |
+|------------|-----------------|------------------------------------------------------------------------|
+| 2025-05-20 | Initial version | [#1](https://github.com/Netcracker/qubership-apihub-vscode/issues/1) |
+
 
 ***
 # Requirements
@@ -52,7 +53,7 @@
                1.  required field
                2.  field is free text input field without search feature (because of vs code limitations)
                3.  when user specifies the package id, the system shall validate that such package exist
-               4.  API to get list of available packages - [GET /api/v2/packages:](https://github.com/Netcracker/qubership-apihub-backend/blob/main/docs/api/Public%20Registry%20API.yaml#L1075)
+               4.  API to get list of available packages - GET /api/v2/packages:
                    1.  kind = packages
                5. package id shall be persisted in the config file (see req#4).
                6. if the config file has information about package id, Package field shall be predefined with this value.
@@ -71,7 +72,7 @@
                2. if a user specified version in the version field that already exists, then the system shall pre-fill the field with labels from the latest revision of this version.
             5. Previous Release Version
                1. required field with dropdown and with the ability to search version
-               2. API to get list of available release versions - [GET /api/v3/packages/{packageId}/versions:](https://github.com/Netcracker/qubership-apihub-backend/blob/main/docs/api/Public%20Registry%20API.yaml#L4122)
+               2. API to get list of available release versions - GET /api/v3/packages/{packageId}/versions:
                   1. status = release
                   2. textFilter = user’s input to search required version
          1. Values of version, status, labels and previous release version fields shall be persisted within the current work session with VS Code.
@@ -86,7 +87,7 @@
       3. files - array of string; i.e. list of files (paths) that will be published to Portal.
    4. user can specify in the config file path to the file (other than listed in points 1-3 of requirement 3.ii.c.) to include this file into publication.
       1. if the user specifies such a file in the config, and then makes a publication without this file; then after publication this file will not be available neither in the config file nor in UI (because of req 4.iii.c.).
-5. If user clicks Publish button, but at least one of the following fields are not filled, the system shall not publish version (see views for error notifications - https://docs.google.com/spreadsheets/d/1hHwwCMffoKgSwPnC-C7k4ywLi9-aJ1lZ/edit?gid=1250618982#gid=1250618982 ):
+5. If user clicks Publish button, but at least one of the following fields are not filled, the system shall not publish version:
    1. APIHUB URL
    2. Authentication Token
    3. Package
@@ -99,7 +100,6 @@
 7. The system shall disable the Publish button while the publication process is in progress.
    1. The system shall enable the Publish button once publication status is complete or error.
 8. While the publish process is in progress, the extension shall show the Status Bar item with the loading icon (with spin animation) with the following text: Publication to APIHUB Portal.
-   1. note: consider https://code.visualstudio.com/api/ux-guidelines/status-bar#progress-status-bar-item 
 9. If a version is successfully published, the extension shall show information notification with the following text: "Package version was successfully published in APIHUB Portal”. Notification shall have a "Check it out" button that shall be a link to the published package version.
 10. If during publication there is at least one OpenAPI specification with an invalid reference (defined via $ref), then publication will be failed.
 11. If version publication failed, the extension shall show error notification with the error message.
@@ -114,3 +114,6 @@ files:
  - /src/docs/api/some_file_2.md
 
 ```
+
+# Screen View
+
