@@ -76,6 +76,8 @@
   - [Search Scope for REST API](https://github.com/Netcracker/qubership-apihub/wiki/Search-Scope-for-REST-API)
 
 ## VS Code Extension
+  - [Publish to Portal from VS Code](https://github.com/Netcracker/qubership-apihub/wiki/Publish-to-Portal-from-VS-Code)
+
 </details>
 
 <details>
