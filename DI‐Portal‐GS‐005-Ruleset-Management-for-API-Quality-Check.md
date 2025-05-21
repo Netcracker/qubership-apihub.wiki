@@ -5,6 +5,12 @@
   - [Version Summary](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90001-Version-summary)   
 
 **Related API**:   
+  - Get a list of rulesets (GET api/v1/rulesets)
+  - Create a new ruleset (POST api/v1/rulesets)
+  - Delete a ruleset (DELETE /api/v1/rulesets/{id})
+  - Activate a ruleset (POST /api/v1/rulesets/{id}/activate)
+  - Download Spectral ruleset file (GET /api/v1/rulesets/{id}/download)
+
 **Revision History:**    
 
 | Date       | Description |
