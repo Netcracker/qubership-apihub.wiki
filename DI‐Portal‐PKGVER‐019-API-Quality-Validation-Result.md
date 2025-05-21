@@ -8,7 +8,7 @@
 
 | Date           | Description                         |
 | -------------- | ----------------------------------- |
-|||
+|21.05.2025      | Initial version for https://github.com/Netcracker/qubership-apihub/issues/120 / https://github.com/Netcracker/qubership-apihub/issues/119|
 
 ***
 # Description
