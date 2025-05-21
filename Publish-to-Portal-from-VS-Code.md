@@ -61,7 +61,7 @@
                1. required field
                2. if status from status field is “release”, then the system shall validate the version matches regular expression of current package
                   1. API to get regular expression - GET /api/v2/packages/{packageId} (releaseVersionPattern)
-               3. only the following characters are allowed in the version field: A-Za-z0-9_.~-
+               3. only the following characters are allowed in the version field: A-Za-z0-9_.~- and space.
                   1. If the user enters a prohibited character, the system shall highlight an error in this field.
             3. Status. Dropdown field with the following values:
                1. draft
