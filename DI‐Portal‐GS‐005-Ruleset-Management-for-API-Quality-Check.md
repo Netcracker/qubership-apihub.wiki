@@ -1,15 +1,15 @@
 **Design Item ID**: DI-Portal-GS-004   
 **Design Item Name**: Ruleset Management for API Quality Check
 **Related Design Items**: 
-  - [API Quality Validation Result](https://github.com/Netcracker/qubership-apihub/wiki/DI-Portal-PKGVER-019-REST-API-Quality-Validation-Result/)
+  - [API Quality Validation Result](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90019-API-Quality-Validation-Result)
   - [Version Summary](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90001-Version-summary)   
 
 **Related API**:   
 **Revision History:**    
 
-| Date | Description |
-| ---- | ----------- |
-|      |             |
+| Date       | Description |
+| ---------- | ----------- |
+| 12.05.2025 | initial version for https://github.com/Netcracker/qubership-apihub/issues/118 / https://github.com/Netcracker/qubership-apihub/issues/117 |
 
 ---
 
