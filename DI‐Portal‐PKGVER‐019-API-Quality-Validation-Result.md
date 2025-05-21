@@ -16,23 +16,23 @@
 
 ***
 # Description
-This functionality provides users with the ability to view the results of API quality validation (Spectral-based) for each published API version. Results are visualized through summary dashboards and detailed violation views. Validation is performed automatically upon publishing or republishing an package version, and the results are shown in the Summary and API Quality tabs.
+This functionality provides users with the ability to view the results of API quality validation by qubership-api-linter-service.
+
 
 # Start Point
-1. User navigates to APIHUB Portal → specific workspace→ specific group→ specific package version → Summary tab 
-2. User navigates to APIHUB Portal → specific workspace→ specific group→ specific package version → API Quality tab
+1. User navigates to APIHUB Portal → specific workspace → specific group→ specific package version → Summary tab 
+2. User navigates to APIHUB Portal → specific workspace → specific group→ specific package version → API Quality tab
 
 # Execution
-**Precondition:** qubership-api-linter-service must be enabled.
 
-The system verifies whether the qubership-api-linter-service is enabled:
-1. API to check of linter service is enabled - GET /system/info
-    - The API response includes the linterEnabled flag inside the SystemInfo object.
-2. If the service is disabled, the API Quality tab and Quality Validation section in the Summary tab is not displayed in the UI and validation functionality is disabled for the user.
+1. The system verifies whether the qubership-api-linter-service is enabled:
+     - API to check of linter service is enabled - GET /system/info
+       - if linterEnabled = true, then it means linter service is enabled.
+2. If linter service is disabled, the API Quality tab is not displayed in the UI and validation functionality is disabled for the user.
 
-To view validation summary:
 
-1. User clicks **[Summary]** tab. 
+**To view validation summary:**
+1. User clicks **Summary** tab. 
     - API: GET /api/v1/packages/{packageId}/versions/{versionId}/validation/summary
 2. The system displays the "Quality Validation" section under the "REST API Validation" with the following information:
     - If API quality check results are available:
@@ -50,26 +50,39 @@ To view validation summary:
        - Activation history: A list of activation periods for the ruleset, displayed as date ranges.
        - API: GET /api/v1/rulesets/{id}
 
-To view validation results:
-
-1. User clicks on the **[API Quality]** tab.
-    - If the validation status is inProgress or noResults, the **[API Quality]** tab is disabled. A tooltip is shown when hovering over the disabled tab with the message: "Validation results are not yet available. Please wait until validation is complete or republish the version."
-2. The system automatically selects and displays the first document from the current package version and shows its validation results.
-    - API: GET /api/v1/packages/{packageId}/versions/{versionId}/validation/documents
-3. User selects a different document from the dropdown list to view its validation results.
-    - **Note:** The document dropdown includes a search field that allows users to search documents by name. This search is fully handled on the frontend; the backend always returns the full list of documents in the response.
-    - API: GET /api/v1/packages/{packageId}/versions/{versionId}/validation/documents/{fileId}/details
-4. The system displays a split screen layout with the following content:
-    - Left panel: Displays a table of validation results with the following columns:
-       - Type: Indicates the severity level (Error, Warning, Info).
-       - Message: Describes the validation issue.
-    - Each validation result includes a message text explaining the issue.
-5. User clicks on a validation message on the left panel.
-6. The system highlights the corresponding line in the API spec on the right panel, allowing navigation and automatically scrolls to it, helping the user quickly locate the issue in the code.
-7. The system also shows the validation ruleset name and status above the left panel, under the "Validated by" label.
-8. User clicks the ruleset name:
-9. The system opens a popup containing:
-    - The full name of the ruleset
+**To view validation results:**
+1. User clicks on the **API Quality** tab.
+    - If the validation status is inProgress, then the system disables API Quality tab and shows tooltip on hover: "API quality check in progress"
+    - If the validation status is noResults, then the system disables API Quality tab and shows tooltip on hover: "No API quality check result"
+2. The system opens Quality Validation page and shows validation results of the selected document. By default the first document is preselected. 
+     - The system displays the following information:
+       - table with issues found in the selected document:
+           - Type column: Indicates the severity level (Error, Warning, Info).
+           - Message column: Describes the validation issue.
+       - content of the validated document.
+       - ruleset against which version was validated.
+     - API to show validation result - GET /api/v1/packages/{packageId}/versions/{versionId}/validation/documents/{fileId}/details:
+       - packageId - current package id
+       - versionId - current version id
+       - fileId - currently selected document.
+3. User clicks on dropdown field with documents.
+4. The system show list of OpenAPI documents that were validated by linter service.
+    - API to get list of documents: GET /api/v1/packages/{packageId}/versions/{versionId}/validation/documents
+        - packageId - current package id
+        - versionId - current version id
+5. User types some value in search field in documents dropdown field.
+6. The system searches (client side) documents by title and shows only appropriate documents.
+7. User selects document.
+8. The system shows validation result for the selected document (the same as in step 2).
+9. User clicks on a validation message on the left panel.
+10. The system scrolls document content to the place with the selected issue and highlights the corresponding line.
+11. User clicks JSON or YAML in format switcher (by default YAML is selected).
+12. The system shows document's content in the selected format.
+13. User clicks the ruleset name near "Validated by". 
+14. The system opens a popup containing:
+    - The name of the ruleset and its status.
     - A clickable link to download the ruleset YAML file.
     - The activation history for that ruleset, listed as date ranges.
-    - API: GET /api/v1/rulesets/{id}
+15. In the popup the system clicks on the file.
+16. The system downloads the ruleset file.
+      - API to download file: GET /api/v1/rulesets/{id}
