@@ -4,7 +4,6 @@
   - [Ruleset Management for API Quality Check](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90GS%E2%80%90005-Ruleset-Management-for-API-Quality-Check)
 
 **Related API**:    
-  - Get ruleset metadata (GET /api/v1/rulesets/{id})
   - Get validation summary for a package version (GET /api/v1/packages/{packageId}/versions/{version}/validation/summary)
   - Get validated documents for a package version (GET /api/v1/packages/{packageId}/versions/{version}/validation/documents)
   - Get validation result details for a specific document (GET /api/v1/packages/{packageId}/versions/{version}/validation/documents/{fileId}/details)
