@@ -1,12 +1,16 @@
 **Design Item ID**: DI-Portal-GF-009  
 **Design Item Name**: Relevance of API-Processor Versions  
 **Related Design Items**:  
-**Related API**:  
+**Related API**: 
+  - Get system info (GET /api/v1/system/info)
+  - Get package version content (GET /api/v3/packages/{packageId}/versions/{version})
+  - Get package versions list (GET /api/v3/packages/{packageId}/versions)
+
 **Revision History:**  
 
 | Date           | Description                         |
 | -------------- | ----------------------------------- |
-|                |                                     |
+| 22.05.2025     | Initial version for https://github.com/Netcracker/qubership-apihub/issues/229, https://github.com/Netcracker/qubership-apihub/issues/230|
 
 # Assumptions:
 1. The requirements are applicable to both packages and dashboards; further using the word package will mean both packages and dashboards.
@@ -16,10 +20,16 @@
 5. The requirements are applicable only to the state when migration is **not** running.
 
 # Requirements
-1. The system shall show warning message for version (revision), if the versions of the api-processor on the client, on the backend and the one with which the current version was builded do not match.
-2. The system shall prohibit publication of the new version (revision) and show an appropriate error message if the versions of the api-processor on the client, on the backend and the one with which the current version was builded do not match.
-3. Appropriate locations where warning messages shall be displayed see in section "Locations where warning messages are displayed".
-4. Сases of api-processor versions mismatch see in "Cases with api-processor versions mismatch" section.
+1. The system shall be able compare api-processor version on the client, on the backend and the one with which the current version was builded  and warn a user about problem in package version data if api-processor versions do not match.
+     - The system shall compare api-processor versions for equality only if migration is not in progress. 
+         - API to check if migration is in progress - GET /api/v1/system/info:
+           - if migrationInProgress = false, then migration is not currently in progress.
+     - Appropriate locations where warning messages shall be displayed see in section "Locations where warning messages are displayed".
+     - Сases of api-processor versions mismatch see in "Cases with api-processor versions mismatch" section.
+     - API to get api-processor version on backend - GET /api/v1/system/info.
+     - API to get api-processor version with which package version was builded:
+       - in specific version - GET /api/v3/packages/{packageId}/versions/{version}.
+       - in package versions list - GET /api/v3/packages/{packageId}/versions.
 
 ## Cases with api-processor versions mismatch:
 1. **Case 1:** "client builder version = be builder version" **&** "revision api-processor version < client api-processor version" **&** "client api-processor version = be api-processor version".
