@@ -89,7 +89,7 @@
      ![Frame 1321315455](https://github.com/user-attachments/assets/3fb41de4-92f1-4c8b-bd81-e91fd415fea7)
 
 6. "Add package popup" popup (available for dashboards only)
-   - If selected previous release version has one of the problems from the section "Cases with api-processor versions", the system shall show warning message and disable "Add" button:
+     - If selected previous release version has one of the problems from the section "Cases with api-processor versions", the system shall show warning message and disable "Add" button:
          - message for case 1: "The data in the version \<'version'> may be incorrect, as the data has not been processed according to the latest system rules. Please republish the version and if this does not help, contact the system administrators."
          - message for case 2: "The data in the version \<'version'> may be incorrect, please contact the system administrators."
          - message for cases 3 & 4: "The data in the version may be incorrect, as the data has not been processed according to the latest system rules. Please clear your browser caches and if this does not help, contact the system administrators."
