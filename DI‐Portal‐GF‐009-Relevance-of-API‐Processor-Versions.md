@@ -42,8 +42,8 @@
      | ------------------------------ | ---------------------------- | ------------------------ |  
      | 2                              | 1                            | 1                        |
 
-4. **Case 3:** client builder version < be builder version.
-5. **Case 4:** client builder version > be builder version.
+4. **Case 3:** client api-processor version < be api-processor version.
+5. **Case 4:** client api-processor version > be api-processor version.
 
 ## Locations where warning messages are displayed:
 1. Package version page including all tabs (overview, operations, etc.) and menu items (summary, activity history, etc.)
