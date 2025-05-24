@@ -32,66 +32,73 @@
        - in package versions list - GET /api/v3/packages/{packageId}/versions.
 
 ## Cases with api-processor versions mismatch:
-1. **Case 1:** "client api-processor version = be api-processor version" **&** "revision api-processor version < client api-processor version".
+1. **Case 1 - up-to date frontend/backend, outdated build**:   
+     "client api-processor version = be api-processor version" **&** "revision api-processor version < client api-processor version".
      | revision api-processor version | client api-processor version | be api-processor version |
      | ------------------------------ | ---------------------------- | ------------------------ |  
      | 1                              | 2                            | 2                        |
 
-2. **Case 2:** "client api-processor version = be api-processor version" **&** "revision api-processor version > client api-processor version".
+     <ins>Warning message for version:</ins> "The data in the version \<version> may be incorrect, as the data has not been processed according to the latest system rules. Please republish the version and if this does not help, contact the system administrators."
+
+2. **Case 2 - case 2: downgraded frontend/backend, build from the future:**   
+     "client api-processor version = be api-processor version" **&** "revision api-processor version > client api-processor version".
      | revision api-processor version | client api-processor version | be api-processor version |
-     | ------------------------------ | ---------------------------- | ------------------------ |  
+     | ------------------------------ | ---------------------------- | ------------------------ |
      | 2                              | 1                            | 1                        |
 
-4. **Case 3:** client api-processor version < be api-processor version.
-5. **Case 4:** client api-processor version > be api-processor version.
+     <ins>Warning message for version<ins>:</ins> "The data in the version \<version> may be incorrect, please contact the system administrators."
+
+4. **Case 3 - outdated frontend:**  
+     client api-processor version < "be api-processor version.
+
+     <ins>Warning message for version</ins>: "The data in the version \<version> may be incorrect, as the data has not been processed according to the latest system rules. Please clear your browser caches and if this does not help, contact the system administrators."
+     
+5. **Case 4 -  outdated backend:**   
+     client api-processor version > be api-processor version.
+
+     <ins>Warning message for version</ins>: "The data in the version \<version> may be incorrect, as the data has not been processed according to the latest system rules. Please clear your browser caches and if this does not help, contact the system administrators."
 
 ## Locations where warning messages are displayed:
 1. Package version page including all tabs (overview, operations, etc.) and menu items (summary, activity history, etc.)
-     - If current package version (revision) has one of the problems from the section "Cases with api-processor versions", the system shall show warning icon with tooltip on hover:
-         - tooltip for case 1: "The data in the version may be incorrect, as the data has not been processed according to the latest system rules. Please republish the version and if this does not help, contact the system administrators."
-         - tooltip for case 2: "The data in the version may be incorrect, please contact the system administrators."
-         - tooltip for cases 4 & 5: "The data in the version may be incorrect, as the data has not been processed according to the latest system rules. Please clear your browser caches and if this does not help, contact the system administrators."
+     - If current package version (revision) has one of the problems from the section "Cases with api-processor versions", the system shall show warning icon with tooltip on hover.
+         - Appropriate tooltip messages for each api-processor versions problem see in "Cases with api-processor versions".
+             - in warning messages, <version> = current version.
 
      ![Version Summary for Package Version](https://github.com/user-attachments/assets/75541fdb-41ba-4494-a70c-39ac041e2881)
 
 2. Operation's document view (for all available views - doc, simple, etc.)
-     - If current package version (revision) has one of the problems from the section "Cases with api-processor versions", the system shall show warning icon with tooltip on hover:
-         - tooltip for case 1: "The data in the version may be incorrect, as the data has not been processed according to the latest system rules. Please republish the version and if this does not help, contact the system administrators."
-         - tooltip for case 2: "The data in the version may be incorrect, please contact the system administrators."
-         - tooltip for cases 3 & 4: "The data in the version may be incorrect, as the data has not been processed according to the latest system rules. Please clear your browser caches and if this does not help, contact the system administrators."
+     - If current package version (revision) has one of the problems from the section "Cases with api-processor versions", the system shall show warning icon with tooltip on hover.
+         - Appropriate tooltip messages for each api-processor versions problem see in "Cases with api-processor versions".
+             - in warning messages, <version> = current version.
 
      ![Doc View for Document](https://github.com/user-attachments/assets/edf16d46-f13e-4a63-a4e7-7e8f84a7f54d)
 
 3. "Select Versions to Compare" and "Select Revisions to Compare" popups:
-     - If one of the selected package/revision has one of the problems from the section "Cases with api-processor versions", the system shall show warning message and disable "Compare" button:
-         - message for case 1: "The data in the version \<'version'> may be incorrect, as the data has not been processed according to the latest system rules. Please republish the version and if this does not help, contact the system administrators."
-         - message for case 2: "The data in the version \<'version'> may be incorrect, please contact the system administrators."
-         - message for cases 3 & 4: "The data in the version may be incorrect, as the data has not been processed according to the latest system rules. Please clear your browser caches and if this does not help, contact the system administrators."
-     - for cases 1 & 2, if both versions/revisions have api-processor versions problem, then warning message shall be displayed for version/revision from the "current" field.
+     - If one of the selected package/revision has one of the problems from the section "Cases with api-processor versions", the system shall show warning message and disable "Compare" button.
+     - If both versions/revisions have api-processor versions problem, then warning message shall be displayed for version/revision from the "current" field.
+     - Appropriate tooltip messages for each api-processor versions problem see in "Cases with api-processor versions".
+         - in warning messages, <version> = appropriate version selected in the popup.
  
      ![Frame 1321315407](https://github.com/user-attachments/assets/47cf7ddd-d5fb-4b27-b28e-f4b0e0965373)
 
-4. "Compare Packages" (available in case of dashboards comparison only), "Compare Package API", "Compare <apiType> API" (with comparison of operations content) pages
-     - If one of the compared package/revision has one of the problems from the section "Cases with api-processor versions", the system shall show warning icon with tooltip on hover:
-         - tooltip for case 1: "The data in the version may be incorrect, as the data has not been processed according to the latest system rules. Please republish the version and if this does not help, contact the system administrators."
-         - tooltip for case 2: "The data in the version may be incorrect, please contact the system administrators."
-         - tooltip for cases 3 & 4: "The data in the version may be incorrect, as the data has not been processed according to the latest system rules. Please clear your browser caches and if this does not help, contact the system administrators."
+4. "Compare Packages" (available in case of dashboards comparison only), "Compare Package API", "Compare <apiType> API" (with comparison of operations content) pages:
+     - If one of the compared package/revision has one of the problems from the section "Cases with api-processor versions", the system shall show warning icon with tooltip on hover.
      - If both compared versions/revisions have the problem with api-processor versions, then the system shall show warning messages for each version/revision.
+     - Appropriate tooltip messages for each api-processor versions problem see in "Cases with api-processor versions".
+         - in warning messages, <version> = appropriate compered version.
 
      ![Frame 1321315456](https://github.com/user-attachments/assets/bcdc171c-a58f-45b0-9d21-6dd4355083dd)
 
 5. "Publish", "Copy Package Version", "Publish <group name> as Package Version" popups: 
-     - If selected previous release version has one of the problems from the section "Cases with api-processor versions", the system shall show warning message and disable "Publish"/"Copy" button:
-         - message for case 1: "The data in the version \<'version'> may be incorrect, as the data has not been processed according to the latest system rules. Please republish the version and if this does not help, contact the system administrators."
-         - message for case 2: "The data in the version \<'version'> may be incorrect, please contact the system administrators."
-         - message for cases 3 & 4: "The data in the version may be incorrect, as the data has not been processed according to the latest system rules. Please clear your browser caches and if this does not help, contact the system administrators."
+     - If selected previous release version has one of the problems from the section "Cases with api-processor versions", the system shall show warning message and disable "Publish"/"Copy" button.
+         - Appropriate tooltip messages for each api-processor versions problem see in "Cases with api-processor versions".
+             - in warning messages, <version> = previous release version selected in the popup.
      
      ![Frame 1321315455](https://github.com/user-attachments/assets/3fb41de4-92f1-4c8b-bd81-e91fd415fea7)
 
 6. "Add package popup" popup (available for dashboards only)
      - If selected previous release version has one of the problems from the section "Cases with api-processor versions", the system shall show warning message and disable "Add" button:
-         - message for case 1: "The data in the version \<'version'> may be incorrect, as the data has not been processed according to the latest system rules. Please republish the version and if this does not help, contact the system administrators."
-         - message for case 2: "The data in the version \<'version'> may be incorrect, please contact the system administrators."
-         - message for cases 3 & 4: "The data in the version may be incorrect, as the data has not been processed according to the latest system rules. Please clear your browser caches and if this does not help, contact the system administrators."
+         - Appropriate tooltip messages for each api-processor versions problem see in "Cases with api-processor versions".
+             - in warning messages, <version> = version selected in the popup.
 
      ![Group 57246](https://github.com/user-attachments/assets/abcea3d9-ffcc-44cb-b2f2-6fdaf767c95f)
