@@ -1,4 +1,10 @@
 <details>
+<summary>Processes description</summary>
+
+  - [APIHUB Development Process in GitHub](https://github.com/Netcracker/qubership-apihub/wiki/Development-Management-Guide)
+</details>
+
+<details>
 <summary>Design Items</summary>
 
 ## General Functionality
