@@ -77,7 +77,7 @@ Reference: [A Successful Git Branching Model](https://nvie.com/posts/a-successfu
 Long story short
 - `develop` is the the top-forward integration branch. Default branch.
 - `bugfix/X` and `feature/X` branched from `develop` and merged after dev testing, review in the branch.
-- `develop` must be stable evetually
+- `develop` must be stable eventually
 - Stable means all AT are green
 - In the end of a sprint `develop` is stable, `release` branch created from `develop`
 - artifacts built from `release` branch are release candidates (docker tag: `next`). Can be provided for any customer who ready to onboard release candidates
