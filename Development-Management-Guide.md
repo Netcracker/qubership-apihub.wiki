@@ -81,7 +81,7 @@ Long story short
 - Stable means all AT are green
 - In the end of a sprint `develop` is stable, `release` branch created from `develop`
 - artifacts built from `release` branch are release candidates (docker tag: `next`). Can be provided for any customer who ready to onboard release candidates
-- If any critical issues found during acceptacnce - bugfix taking place in `release` branch
+- If any critical issues found during acceptance - bugfix taking place in `release` branch
 - After acceptance, `release` branch merged into `develop` and `main`
 - A new `tag` is set on `main` branch. Build from this tag is our release.
 
