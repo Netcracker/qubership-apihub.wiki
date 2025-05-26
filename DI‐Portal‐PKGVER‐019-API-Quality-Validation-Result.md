@@ -60,6 +60,9 @@ This functionality provides users with the ability to view the results of API qu
        - table with issues found in the selected document:
            - Type column: Indicates the severity level (Error, Warning, Info).
            - Message column: Describes the validation issue.
+           - Sorting of validation issues:
+              - By severity: 'error' -> 'warning' -> 'info'.
+              - Within the same severity by document position from start to end.
        - content of the validated document.
           - API to get the published content object in a RAW format - GET /api/v2/packages/{packageId}/versions/{version}/files/{slug}/raw
        - ruleset against which version was validated.
