@@ -7,7 +7,7 @@
   - Get validation summary for a package version (GET /api/v1/packages/{packageId}/versions/{version}/validation/summary)
   - Get validated documents for a package version (GET /api/v1/packages/{packageId}/versions/{version}/validation/documents)
   - Get validation result details for a specific document (GET /api/v1/packages/{packageId}/versions/{version}/validation/documents/{fileId}/details)
-
+  - Get file data (GET /api/v2/packages/{packageId}/versions/{version}/files/{slug}/raw)
 **Revision History:**     
 
 | Date           | Description                         |
@@ -60,7 +60,7 @@ This functionality provides users with the ability to view the results of API qu
            - Type column: Indicates the severity level (Error, Warning, Info).
            - Message column: Describes the validation issue.
        - content of the validated document.
-          - API to fetch the raw document content - GET /api/v2/packages/{packageId}/versions/{version}/files/{documentId}/raw
+          - API to get the published content object in a RAW format - GET /api/v2/packages/{packageId}/versions/{version}/files/{slug}/raw
        - ruleset against which version was validated.
      - API to show validation result - GET /api/v1/packages/{packageId}/versions/{versionId}/validation/documents/{fileId}/details:
        - packageId - current package id
