@@ -15,7 +15,7 @@
 # Assumptions:
 1. The requirements are applicable to both packages and dashboards; further using the word package will mean both packages and dashboards.
 2. Actual api-processor version can be "unknown".
-3. Currently, there are cases when new api-processor version was released, but no migration was performed. So in this case api-processor version of builded revision will not the same as actual one. Therefore, it was decided to perform migration every time when new version of api-processor released.
+3. Currently, there are cases when new api-processor version was released, but no migration was performed. So in this case api-processor version of builded revision will not be the same as actual one. Therefore, it was decided to perform migration every time when new version of api-processor released.
 4. Current story consider cases when downgrade of api-processor version is possible.
 5. The requirements are applicable only to the state when migration is **not** running.
 
@@ -24,6 +24,7 @@
      - The system shall compare api-processor versions for equality only if migration is not in progress. 
          - API to check if migration is in progress - GET /api/v1/system/info:
            - if migrationInProgress = false, then migration is not currently in progress.
+     - The system shall compare api-processor versions for equality only if all these versions are release versions.
      - Appropriate locations where warning messages shall be displayed see in section "Locations where warning messages are displayed".
      - Сases of api-processor versions mismatch see in "Cases with api-processor versions mismatch" section.
      - API to get api-processor version on backend - GET /api/v1/system/info.
