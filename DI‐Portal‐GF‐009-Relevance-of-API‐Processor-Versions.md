@@ -21,12 +21,12 @@
 # Requirements
 1. The system shall be able to check api-processor version on the client for relevance and verify that the package version (revision) was builded by the current version of the api-processor.
      1. The system shall perform this check only if migration is not in progress
-       - API to check if migration is in progress - GET /api/v1/system/info:
-           - if migrationInProgress = false, then migration is not currently in progress.
+          - API to check if migration is in progress - GET /api/v1/system/info:
+              - if migrationInProgress = false, then migration is not currently in progress.
      2. Сases of api-processor versions mismatch see in "Cases with api-processor versions mismatch" section.
      3. API to get api-processor version with which package version was builded:
-         - in specific version - GET /api/v3/packages/{packageId}/versions/{version}.
-         - in package versions list - GET /api/v3/packages/{packageId}/versions.
+          - in specific version - GET /api/v3/packages/{packageId}/versions/{version}.
+          - in package versions list - GET /api/v3/packages/{packageId}/versions.
 2. The system shall warn the user about problems if the current version of the api-processor on the client is not up-to-date or if the current version of the package was builded by an out-of-date version of the api-processor.
      1. Appropriate locations where warning messages shall be displayed see in section "Locations where warning messages are displayed".
 
