@@ -44,14 +44,15 @@
 3. **Case 3 - outdated frontend:**  
      client api-processor version is not up-to-date.
 
-     <ins>Warning message</ins>: "Please reload the page to get the latest version; otherwise, the Portal may not function correctly."
+     <ins>Warning message</ins>: "Please reload the page to get the latest version; otherwise, the Portal may not function correctly. If this does not help, contact the system administrators."
 
 ## Locations where warning messages are displayed:
 1. Currently opened page.
-   - Every time when the system requests GET api/v1/system/info, the system shall check if there is problem from case 3 from the section "Cases with api-processor versions".
-       - If client api-processor version is not up-to-date, the system shall show popup on the currently opened page with the message specified in case 3 in "Cases with api-processor versions".
+     - Every time when the system requests GET api/v1/system/info, the system shall check if there is problem from case 3 from the section "Cases with api-processor versions".
+         - If client api-processor version is not up-to-date, the system shall show popup on the currently opened page with the message specified in case 3 in "Cases with api-processor versions".
 
-![API HUB_All projects (tree view)](https://github.com/user-attachments/assets/b5954b8a-6e94-45f2-97ca-64299e2a4cba)
+     ![API HUB_All projects (tree view)](https://github.com/user-attachments/assets/c8cc2736-b947-483a-90e5-6e8323351206)
+
 
 2. Package version page including all tabs (overview, operations, etc.) and menu items (summary, activity history, etc.)
      - If current package version (revision) has problem from case 1 or case 2 from the section "Cases with api-processor versions", the system shall show warning icon with tooltip on hover.
