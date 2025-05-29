@@ -19,21 +19,20 @@
 4. The requirements are applicable only to the state when migration is **not** running.
 
 # Requirements
-1. The system shall be able compare api-processor version on the client, on the backend and the one with which the current version was builded  and warn a user about problem in package version data if api-processor versions do not match.
-     - The system shall compare api-processor versions for equality only if migration is not in progress. 
-         - API to check if migration is in progress - GET /api/v1/system/info:
+1. The system shall be able to check api-processor version on the client for relevance and verify that the package version (revision) was builded by the current version of the api-processor.
+     1. The system shall perform this check only if migration is not in progress
+       - API to check if migration is in progress - GET /api/v1/system/info:
            - if migrationInProgress = false, then migration is not currently in progress.
-     - The system shall compare api-processor versions for equality only if all these versions are release versions.
-     - Appropriate locations where warning messages shall be displayed see in section "Locations where warning messages are displayed".
-     - Сases of api-processor versions mismatch see in "Cases with api-processor versions mismatch" section.
-     - API to get api-processor version on backend - GET /api/v1/system/info.
-     - API to get api-processor version with which package version was builded:
-       - in specific version - GET /api/v3/packages/{packageId}/versions/{version}.
-       - in package versions list - GET /api/v3/packages/{packageId}/versions.
+     2. Сases of api-processor versions mismatch see in "Cases with api-processor versions mismatch" section.
+     3. API to get api-processor version with which package version was builded:
+         - in specific version - GET /api/v3/packages/{packageId}/versions/{version}.
+         - in package versions list - GET /api/v3/packages/{packageId}/versions.
+2. The system shall warn the user about problems if the current version of the api-processor on the client is not up-to-date or if the current version of the package was builded by an out-of-date version of the api-processor.
+     1. Appropriate locations where warning messages shall be displayed see in section "Locations where warning messages are displayed".
 
 ## Cases with api-processor versions mismatch:
 1. **Case 1 - up-to date frontend/backend, outdated build**:   
-     "client api-processor version = be api-processor version" **&** "revision api-processor version < client api-processor version".
+     revision api-processor version < client api-processor version.
      | revision api-processor version | client api-processor version | be api-processor version |
      | ------------------------------ | ---------------------------- | ------------------------ |  
      | 1                              | 2                            | 2                        |
@@ -41,7 +40,7 @@
      <ins>Warning message for version:</ins> "The data in the version \<version> may be incorrect, as the data has not been processed according to the latest system rules. Please republish the version and if this does not help, contact the system administrators."
 
 2. **Case 2 - downgraded frontend/backend, build from the future:**   
-     "client api-processor version = be api-processor version" **&** "revision api-processor version > client api-processor version".
+     revision api-processor version > client api-processor version.
      | revision api-processor version | client api-processor version | be api-processor version |
      | ------------------------------ | ---------------------------- | ------------------------ |
      | 2                              | 1                            | 1                        |
