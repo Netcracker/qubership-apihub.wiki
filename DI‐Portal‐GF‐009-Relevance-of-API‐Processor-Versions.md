@@ -41,52 +41,58 @@
 
      <ins>Warning message for version:</ins> "The data in the version \<version> may be incorrect, please contact the system administrators."
 
-4. **Case 3 - outdated frontend:**  
+3. **Case 3 - outdated frontend:**  
      client api-processor version is not up-to-date.
 
-     <ins>Warning message for version</ins>: "The data in the version \<version> may be incorrect, as the data has not been processed according to the latest system rules. Please reload the page and if this does not help, contact the system administrators."
+     <ins>Warning message</ins>: "Please reload the page to get the latest version; otherwise, the Portal may not function correctly."
 
 ## Locations where warning messages are displayed:
-1. Package version page including all tabs (overview, operations, etc.) and menu items (summary, activity history, etc.)
-     - If current package version (revision) has one of the problems from the section "Cases with api-processor versions", the system shall show warning icon with tooltip on hover.
-         - Appropriate tooltip messages for each api-processor versions problem see in "Cases with api-processor versions".
+1. Currently opened page.
+   - Every time when the system requests GET api/v1/system/info, the system shall check if there is problem from case 3 from the section "Cases with api-processor versions".
+       - If client api-processor version is not up-to-date, the system shall show popup on the currently opened page with the message specified in case 3 in "Cases with api-processor versions".
+
+![API HUB_All projects (tree view)](https://github.com/user-attachments/assets/b5954b8a-6e94-45f2-97ca-64299e2a4cba)
+
+2. Package version page including all tabs (overview, operations, etc.) and menu items (summary, activity history, etc.)
+     - If current package version (revision) has problem from case 1 or case 2 from the section "Cases with api-processor versions", the system shall show warning icon with tooltip on hover.
+         - Appropriate tooltip messages for case 1 or case 2 see in "Cases with api-processor versions".
              - in warning messages, <version> = current version.
 
      ![Version Summary for Package Version](https://github.com/user-attachments/assets/75541fdb-41ba-4494-a70c-39ac041e2881)
 
 2. Operation's document view (for all available views - doc, simple, etc.)
-     - If current package version (revision) has one of the problems from the section "Cases with api-processor versions", the system shall show warning icon with tooltip on hover.
-         - Appropriate tooltip messages for each api-processor versions problem see in "Cases with api-processor versions".
+     - If current package version (revision) has problem from case 1 or case 2 from the section "Cases with api-processor versions", the system shall show warning icon with tooltip on hover.
+         - Appropriate tooltip messages for case 1 or case 2 see in "Cases with api-processor versions".
              - in warning messages, <version> = current version.
 
      ![Doc View for Document](https://github.com/user-attachments/assets/edf16d46-f13e-4a63-a4e7-7e8f84a7f54d)
 
 3. "Select Versions to Compare" and "Select Revisions to Compare" popups:
-     - If one of the selected version/revision has one of the problems from the section "Cases with api-processor versions", the system shall show warning message and disable "Compare" button.
+     - If one of the selected version/revision has problem from case 1 or case 2 from the section "Cases with api-processor versions", the system shall show warning message and disable "Compare" button.
      - If both versions/revisions have api-processor versions problem, then warning message shall be displayed for version/revision from the "current" field.
-     - Appropriate tooltip messages for each api-processor versions problem see in "Cases with api-processor versions".
+     - Appropriate tooltip messages for case 1 or case 2 see in "Cases with api-processor versions".
          - in warning messages, <version> = appropriate version selected in the popup.
  
      ![Frame 1321315407](https://github.com/user-attachments/assets/47cf7ddd-d5fb-4b27-b28e-f4b0e0965373)
 
 4. "Compare Packages" (available in case of dashboards comparison only), "Compare Package API", "Compare <apiType> API" (with comparison of operations content) pages:
-     - If one of the compared version/revision has one of the problems from the section "Cases with api-processor versions", the system shall show warning icon with tooltip on hover.
+     - If one of the compared version/revision has problem from case 1 or case 2 from the section "Cases with api-processor versions", the system shall show warning icon with tooltip on hover.
      - If both compared versions/revisions have the problem with api-processor versions, then the system shall show warning messages for each version/revision.
-     - Appropriate tooltip messages for each api-processor versions problem see in "Cases with api-processor versions".
-         - in warning messages, <version> = appropriate compered version.
+     - Appropriate tooltip messages for case 1 or case 2 see in "Cases with api-processor versions".
+         - in warning messages, <version> = appropriate compared version.
 
      ![Frame 1321315456](https://github.com/user-attachments/assets/bcdc171c-a58f-45b0-9d21-6dd4355083dd)
 
 5. "Publish", "Copy Package Version", "Publish <group name> as Package Version" popups: 
-     - If problem from case 3 occurred or if previous release version has problem from case 1 / case 2 (from the section "Cases with api-processor versions"), the system shall show warning message and disable "Publish"/"Copy" button.
-         - Appropriate tooltip messages for each api-processor versions problem see in "Cases with api-processor versions".
+     - If selected previous release version has problem from case 1 or case 2 from the section "Cases with api-processor versions", the system shall show warning message and disable "Publish"/"Copy" button.
+         - Appropriate tooltip messages for case 1 or case 2 see in "Cases with api-processor versions".
              - in warning messages, <version> = previous release version selected in the popup.
      
      ![Frame 1321315455](https://github.com/user-attachments/assets/3fb41de4-92f1-4c8b-bd81-e91fd415fea7)
 
 6. "Add package popup" popup (available for dashboards only)
-     - If selected package version has one of the problems from the section "Cases with api-processor versions", the system shall show warning message and disable "Add" button:
-         - Appropriate tooltip messages for each api-processor versions problem see in "Cases with api-processor versions".
+     - If selected package version has problem from from case 1 or case 2 from the section "Cases with api-processor versions", the system shall show warning message and disable "Add" button:
+         - Appropriate tooltip messages for case 1 or case 2 see in "Cases with api-processor versions".
              - in warning messages, <version> = version selected in the popup.
 
      ![Group 57246](https://github.com/user-attachments/assets/abcea3d9-ffcc-44cb-b2f2-6fdaf767c95f)
