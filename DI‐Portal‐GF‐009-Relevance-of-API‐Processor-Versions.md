@@ -14,10 +14,9 @@
 
 # Assumptions:
 1. The requirements are applicable to both packages and dashboards; further using the word package will mean both packages and dashboards.
-2. Actual api-processor version can be "unknown".
-3. Currently, there are cases when new api-processor version was released, but no migration was performed. So in this case api-processor version of builded revision will not be the same as actual one. Therefore, it was decided to perform migration every time when new version of api-processor released.
-4. Current story consider cases when downgrade of api-processor version is possible.
-5. The requirements are applicable only to the state when migration is **not** running.
+2. Currently, there are cases when new api-processor version was released, but no migration was performed. So in this case api-processor version of builded revision will not be the same as actual one. Therefore, it was decided to perform migration every time when new version of api-processor released.
+3. Current story consider cases when downgrade of api-processor version is possible.
+4. The requirements are applicable only to the state when migration is **not** running.
 
 # Requirements
 1. The system shall be able compare api-processor version on the client, on the backend and the one with which the current version was builded  and warn a user about problem in package version data if api-processor versions do not match.
@@ -50,12 +49,7 @@
      <ins>Warning message for version<ins>:</ins> "The data in the version \<version> may be incorrect, please contact the system administrators."
 
 4. **Case 3 - outdated frontend:**  
-     client api-processor version < be api-processor version.
-
-     <ins>Warning message for version</ins>: "The data in the version \<version> may be incorrect, as the data has not been processed according to the latest system rules. Please reload the page and if this does not help, contact the system administrators."
-     
-5. **Case 4 - outdated backend:**   
-     client api-processor version > be api-processor version.
+     client api-processor version is not actual.
 
      <ins>Warning message for version</ins>: "The data in the version \<version> may be incorrect, as the data has not been processed according to the latest system rules. Please reload the page and if this does not help, contact the system administrators."
 
@@ -91,7 +85,7 @@
      ![Frame 1321315456](https://github.com/user-attachments/assets/bcdc171c-a58f-45b0-9d21-6dd4355083dd)
 
 5. "Publish", "Copy Package Version", "Publish <group name> as Package Version" popups: 
-     - If problem from case 3 / case 4 occurred or if previous release version has problem from case 1 / case 3 (from the section "Cases with api-processor versions"), the system shall show warning message and disable "Publish"/"Copy" button.
+     - If problem from case 3 occurred or if previous release version has problem from case 1 / case 2 (from the section "Cases with api-processor versions"), the system shall show warning message and disable "Publish"/"Copy" button.
          - Appropriate tooltip messages for each api-processor versions problem see in "Cases with api-processor versions".
              - in warning messages, <version> = previous release version selected in the popup.
      
