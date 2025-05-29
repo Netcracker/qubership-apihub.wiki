@@ -32,18 +32,12 @@
 
 ## Cases with api-processor versions mismatch:
 1. **Case 1 - up-to date frontend/backend, outdated build**:   
-     revision api-processor version < client api-processor version.
-     | revision api-processor version | client api-processor version | be api-processor version |
-     | ------------------------------ | ---------------------------- | ------------------------ |  
-     | 1                              | 2                            | 2                        |
+     revision api-processor version < client api-processor version.  
 
      <ins>Warning message for version:</ins> "The data in the version \<version> may be incorrect, as the data has not been processed according to the latest system rules. Please republish the version and if this does not help, contact the system administrators."
 
 2. **Case 2 - downgraded frontend/backend, build from the future:**   
-     revision api-processor version > client api-processor version.
-     | revision api-processor version | client api-processor version | be api-processor version |
-     | ------------------------------ | ---------------------------- | ------------------------ |
-     | 2                              | 1                            | 1                        |
+     revision api-processor version > client api-processor version.  
 
      <ins>Warning message for version:</ins> "The data in the version \<version> may be incorrect, please contact the system administrators."
 
