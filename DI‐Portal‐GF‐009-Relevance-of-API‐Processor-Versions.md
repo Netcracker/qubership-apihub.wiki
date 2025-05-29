@@ -45,10 +45,10 @@
      | ------------------------------ | ---------------------------- | ------------------------ |
      | 2                              | 1                            | 1                        |
 
-     <ins>Warning message for version<ins>:</ins> "The data in the version \<version> may be incorrect, please contact the system administrators."
+     <ins>Warning message for version:</ins> "The data in the version \<version> may be incorrect, please contact the system administrators."
 
 4. **Case 3 - outdated frontend:**  
-     client api-processor version is not actual.
+     client api-processor version is not up-to-date.
 
      <ins>Warning message for version</ins>: "The data in the version \<version> may be incorrect, as the data has not been processed according to the latest system rules. Please reload the page and if this does not help, contact the system administrators."
 
