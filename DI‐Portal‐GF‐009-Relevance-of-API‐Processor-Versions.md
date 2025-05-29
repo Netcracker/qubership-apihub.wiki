@@ -56,14 +56,14 @@
 2. Package version page including all tabs (overview, operations, etc.) and menu items (summary, activity history, etc.)
      - If current package version (revision) has problem from case 1 or case 2 from the section "Cases with api-processor versions", the system shall show warning icon with tooltip on hover.
          - Appropriate tooltip messages for case 1 or case 2 see in "Cases with api-processor versions".
-             - in warning messages, <version> = current version.
+             - in warning messages, \<version> = current version.
 
      ![Version Summary for Package Version](https://github.com/user-attachments/assets/75541fdb-41ba-4494-a70c-39ac041e2881)
 
 2. Operation's document view (for all available views - doc, simple, etc.)
      - If current package version (revision) has problem from case 1 or case 2 from the section "Cases with api-processor versions", the system shall show warning icon with tooltip on hover.
          - Appropriate tooltip messages for case 1 or case 2 see in "Cases with api-processor versions".
-             - in warning messages, <version> = current version.
+             - in warning messages, \<version> = current version.
 
      ![Doc View for Document](https://github.com/user-attachments/assets/edf16d46-f13e-4a63-a4e7-7e8f84a7f54d)
 
@@ -71,7 +71,7 @@
      - If one of the selected version/revision has problem from case 1 or case 2 from the section "Cases with api-processor versions", the system shall show warning message and disable "Compare" button.
      - If both versions/revisions have api-processor versions problem, then warning message shall be displayed for version/revision from the "current" field.
      - Appropriate tooltip messages for case 1 or case 2 see in "Cases with api-processor versions".
-         - in warning messages, <version> = appropriate version selected in the popup.
+         - in warning messages, \<version> = appropriate version selected in the popup.
  
      ![Frame 1321315407](https://github.com/user-attachments/assets/47cf7ddd-d5fb-4b27-b28e-f4b0e0965373)
 
@@ -79,20 +79,20 @@
      - If one of the compared version/revision has problem from case 1 or case 2 from the section "Cases with api-processor versions", the system shall show warning icon with tooltip on hover.
      - If both compared versions/revisions have the problem with api-processor versions, then the system shall show warning messages for each version/revision.
      - Appropriate tooltip messages for case 1 or case 2 see in "Cases with api-processor versions".
-         - in warning messages, <version> = appropriate compared version.
+         - in warning messages, \<version> = appropriate compared version.
 
      ![Frame 1321315456](https://github.com/user-attachments/assets/bcdc171c-a58f-45b0-9d21-6dd4355083dd)
 
 5. "Publish", "Copy Package Version", "Publish <group name> as Package Version" popups: 
      - If selected previous release version has problem from case 1 or case 2 from the section "Cases with api-processor versions", the system shall show warning message and disable "Publish"/"Copy" button.
          - Appropriate tooltip messages for case 1 or case 2 see in "Cases with api-processor versions".
-             - in warning messages, <version> = previous release version selected in the popup.
+             - in warning messages, \<version> = previous release version selected in the popup.
      
      ![Frame 1321315455](https://github.com/user-attachments/assets/3fb41de4-92f1-4c8b-bd81-e91fd415fea7)
 
 6. "Add package popup" popup (available for dashboards only)
      - If selected package version has problem from from case 1 or case 2 from the section "Cases with api-processor versions", the system shall show warning message and disable "Add" button:
          - Appropriate tooltip messages for case 1 or case 2 see in "Cases with api-processor versions".
-             - in warning messages, <version> = version selected in the popup.
+             - in warning messages, \<version> = version selected in the popup.
 
      ![Group 57246](https://github.com/user-attachments/assets/abcea3d9-ffcc-44cb-b2f2-6fdaf767c95f)
