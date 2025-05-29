@@ -20,7 +20,7 @@
 
 # Requirements
 1. The system shall be able to check api-processor version on the client for relevance and shall be able to verify that the package version (revision) was builded by the current version of the api-processor.
-     1. The system shall perform this check only if migration is not in progress
+     1. The system shall perform these checks only if migration is not in progress.
           - API to check if migration is in progress - GET /api/v1/system/info:
               - if migrationInProgress = false, then migration is not currently in progress.
      2. Сases of api-processor versions mismatch see in "Cases with api-processor versions mismatch" section.
