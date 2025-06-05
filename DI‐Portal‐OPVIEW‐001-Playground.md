@@ -70,7 +70,7 @@ The Playground functionality allows users to send REST requests to a server, mak
 6. The system shows an error message for Server URL field: “The value must be an absolute URL”.  
 7. User specifies the absolute URL in the Server URL field.  
    When user enters absolute URL, the system validates if the URL contains subdirectory in the URL (e.g. https://example.com/path). If not, then the system checks, if servers specified in the API specification of the current operation contain absolute URL with subdirectory (e.g. servers.url = https://test.com/api/v1) or relative URL (server.url = /api/v1). 
-If user specifies URL without subdirectory **AND** there is at least one server URL from specification with subsirectory/relative path, then the system shows warning message: "Servers specified directly in the OpenAPI specification contain a path to a specific resource. Make sure the URL you enter is correct and does not contain an additional path (e.g. \<path>)"; where <path> is first subdirectory/relative path from API specification.
+If user specifies URL without subdirectory **AND** there is at least one server URL from specification with subsirectory/relative path, then the system shows warning message: "Servers specified directly in the OpenAPI specification contain a path to a specific resource. Make sure the URL you enter is correct and does not contain an additional path (e.g. \<path>)"; where \<path> is first subdirectory/relative path from API specification.
 8. User clicks **Add** button.
 8. The system adds the server, and shows notification “Server has been added”, and selects this server in the server field.  
    - The server is added at the end of the server list.
