@@ -45,4 +45,13 @@ When a user creates a package version, the system validates the version against 
 Only users with the System Administrator role are authorized to configure and update the global version pattern (versionPattern).
 
 
-# Screen View
+# Mockups
+
+<img src="https://github.com/user-attachments/assets/928cc665-ceba-425d-a7af-6016430e8f54" width="250" />
+<img src="https://github.com/user-attachments/assets/689b3dbe-c438-4da4-9343-5eaef72f7081" width="250" />
+<img src="https://github.com/user-attachments/assets/8697cf30-3ad7-4a1b-aaa8-6716cf91202f" width="250" />
+<img src="https://github.com/user-attachments/assets/4adf0224-2683-452e-9c47-def92a506b61" width="250" />
+<img src="https://github.com/user-attachments/assets/292e70cb-3cba-40bb-982b-a5ff96adc6db" width="250" />
+<img src="https://github.com/user-attachments/assets/e0c3f8d9-8f98-4f4f-a754-02afb39d012e" width="250" />
+<img src="https://github.com/user-attachments/assets/735de7ed-2616-41c4-b1a0-54424a2f7228" width="200" />
+
