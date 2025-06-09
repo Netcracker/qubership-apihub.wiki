@@ -14,7 +14,7 @@
 ***
 
 # Description
-This feature allows a system administrator to configure a global regular expression (regex) pattern (versionPattern) that enforces naming conventions for all package versions across the system, regardless of their status (draft, release, or archived). The configured global pattern applies system-wide and serves as a baseline for validating all versions.
+This feature allows a system administrator to configure a global regular expression (regex) pattern (versionPattern) that enforces naming conventions for all package versions across the system, regardless of their status (draft, release, or archived). The configured global pattern applies system-wide and serves as a baseline for validating all package versions.
 
 When a user creates a package version, the system validates the version against the global version pattern to ensure compliance. For versions in release status, the system additionally enforces package-level regex pattern (releaseVersionPattern) if defined, which can only further restrict the global pattern but cannot override or relax it.
 
@@ -38,6 +38,11 @@ When a user creates a package version, the system validates the version against 
    1. API to update version pattern – PATCH /api/v1/system/configuration
       1. VersionPattern = value from Version Pattern field
    2. Note: The new pattern only affects the validation logic for future version names during the release process; it does not impact existing version names or other stored data.
+
+
+# Security
+
+Only users with the System Administrator role are authorized to configure and update the global version pattern (versionPattern).
 
 
 # Screen View
