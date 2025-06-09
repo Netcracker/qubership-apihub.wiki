@@ -23,7 +23,7 @@ When a user creates a package version, the system validates the version against 
 
 # Execution
 1. User clicks Edit button.
-2. The system displays the current global version pattern in the Version Pattern field. If no pattern is configured, the system applies and displays the following default version pattern rules:  
+2. The system displays the current global version pattern in the Version Pattern field. If no pattern is configured, the system applies and displays the default version pattern based on the following rules:  
    1. Allowed characters: uppercase letters A–Z, lowercase letters a–z, digits 0–9, underscore (_), period (.), tilde (~), hyphen (-), and space.
    2. The version name must not start or end with a space character.
    3. The version name must include at least one non-space character.
