@@ -64,6 +64,7 @@ The Playground functionality allows users to send REST requests to a server, mak
    2. If the current package does not have a service name, then only below input fields are displayed in popup:  
        - Server URL - required field
        - Description
+       - An info icon appears near the ‘Add Custom Server’ heading. Hovering over the icon displays an informational message: "Only adding a custom server is available. To use the Agent proxy, specify the service name for the current \<package type>".
 3. User specifies the value in the Description field only and clicks **Add**.
 4. The system shows an error message for Server URL field: “The field must be filed”.  
 5. User specifies relative URL in Server URL field and clicks **Add** button.  
