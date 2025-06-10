@@ -22,22 +22,24 @@ When a user creates a package version, the system validates the version against 
 1. APIHUB → Global Setting → Configuration Parameters tab.
 
 # Execution
-1. User clicks Edit button.
-2. The system displays the current global version pattern in the Version Pattern field. If no pattern is configured, the system applies and displays the default version pattern based on the following rules:  
+1. User clicks **Edit** button.
+2. User hovers over the info icon near the Version Pattern field.
+3. The system displays a tooltip with the following message: "Define a regular expression that all version names (draft, release, archived) must match. Do not include “@” — it’s reserved by the system."
+4. The system displays the current global version pattern in the **Version Pattern** field. If no pattern is configured, the system applies and displays the default version pattern based on the following rules:  
    1. Allowed characters: uppercase letters A–Z, lowercase letters a–z, digits 0–9, underscore (_), period (.), tilde (~), hyphen (-), and space.
    2. The version name must not start or end with a space character.
    3. The version name must include at least one non-space character.
    4. The version pattern cannot be empty.
-3. API to show System configuration – GET /api/v1/system/configuration
-4. User enters a custom regex pattern into the "Version Pattern" field and clicks Save button.
-5. The system validates the entered regex pattern by attempting to compile it.
-   1. If the regex pattern is invalid (fails to compile), the system rejects the input and displays the following error message: "Version Pattern '<pattern>' has invalid pattern format"
+5. API to show System configuration – GET /api/v1/system/configuration
+6. User enters a custom regex pattern into the **Version Pattern** field and clicks **Save** button.
+7. The system validates the entered regex pattern by attempting to compile it.
+   1. If the regex pattern is invalid (fails to compile), the system rejects the input and displays the following error message: "Version Pattern \<pattern> has invalid pattern format"
    2. The invalid pattern is not saved.
-   3. If the regex pattern is valid, the system proceeds to step 6.
-6. The system updates the value of Version Pattern field.
+   3. If the regex pattern is valid, the system proceeds to step 8.
+8. The system updates the value of **Version Pattern** field, and shows notification “Version Pattern has been updated”
    1. API to update version pattern – PATCH /api/v1/system/configuration
       1. VersionPattern = value from Version Pattern field
-   2. Note: The new pattern only affects the validation logic for future version names during the release process; it does not impact existing version names or other stored data.
+   2. **Note**: The new pattern only affects the validation logic for future version names during the release process; it does not impact existing version names or other stored data.
 
 
 # Security
