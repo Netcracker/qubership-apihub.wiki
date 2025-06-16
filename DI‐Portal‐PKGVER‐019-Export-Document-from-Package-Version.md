@@ -22,7 +22,7 @@ The functionality provides a user to export any document from package version.
 
 # Execution
 1. For OpenAPI specification document (document type = openapi-3-1, openapi-3-0, or openapi-2-0)
-   1. User clicks action icon near document and selects Export OR user selects document, clicks More button and selects Export.
+   1. User clicks action icon near document and selects Export OR user selects document, clicks More button and selects Export under Preview.
    2. The system opens Export Settings popup.
    3. User hovers over info icon for "Remove OAS extensions" option.
    4. The system shall show tooltip:
