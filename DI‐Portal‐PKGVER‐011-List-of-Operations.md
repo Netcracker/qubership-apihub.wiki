@@ -39,6 +39,8 @@ If package version has 2 OpenAPI specifications:
   paths:
     /pet:
       put:
+        x-deprecation-reason: >-
+        New version of API is created
         tags:
           - pet
         summary: Update an existing pet
@@ -62,6 +64,8 @@ If package version has 2 OpenAPI specifications:
             description: Invalid ID supplied
           '404':
       post:
+        x-deprecation-reason: >-
+        New version of API is created
         tags:
           - pet
         summary: Add a new pet to the store
@@ -288,7 +292,7 @@ The system shows the following information in the table for REST operations:
   - Endpoint - shows operation summary, path and method from OpenAPI specification.  
   - Tag - shows list of tags specified for the operation in OpenAPI specification.  
   - Kind - backward-compatibility kind of operation. See Publish no-BWC API.  
-  - Custom Metadata - list of OpenAPI extensions (x-...) defined in specification for operation.  
+  - Custom Metadata - list of OpenAPI extensions (x-...) defined at the operation level in the specification.  
 
 The system shows the following information in the table for GraphQL operations:  
 - Endpoint - shows operation title, method name and operation type (query/mutation/subscription). Operation title is generated automatically (since GraphQL does not have appropriate info) by adding spaces in method name before capitalized words.  
