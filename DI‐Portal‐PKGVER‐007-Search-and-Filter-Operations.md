@@ -61,7 +61,12 @@ User can filter operations using the left filtering panel. If at least one filte
      - emptyTag = true`, if 'Filters by Tag' = default (i.e., operation without a tag).
      - tag = <selected tag name in 'Filters by Tag'>
 
-User can search operations using the Search Operations field. The system is able to search REST operations by title, path, and method; and GraphQL operations by title and method.
+User can search operations using the Search Operations field. The system is able to search: 
+  - REST operations
+      - by title, path, method
+      - custom metadata - OAS extension specified on operation level only. Search is applicable for extension with scalar value only. Search us performed by exact match of "key: value"
+  - GraphQL operations by title, method and type.
+
 1. User types the search criterion in the Search Operations panel.  
 2. The system displays a list of the matching operations.
    - API to show the list of operations based on the search on API Operations tab - GET /api/v2/packages/{packageId}/versions/{version}/{apiType}/operations:  
