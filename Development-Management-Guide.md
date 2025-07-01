@@ -351,9 +351,10 @@ Release candidate is built from `release` branches. FE team has special process 
 5. Tag version follows semver approach.
 6. After all sub-components tags has been created - it's time to create overall tag in umbrella repository and write Release Notes.
 7. Release notes example: https://github.com/Netcracker/qubership-apihub/releases/tag/1.3.0
+9. The last step is to merge `develop -> main` in auto tests repositories and create tags with the same name as the tag in the umbrella repository
 
 TODOs:
-- Automate Release Notes creation
+- Automate Release Notes creation (partially automated by python scripts by @alagishev. Scripts are shared with Team Leads)
 - Automate release creation process e2e
 
 # AUX
