@@ -34,6 +34,7 @@ delete_version | \<User name> deleted \<version name> version in \<status> statu
 create_package | \<User name> created \<package name> \<kind> | Package management
 delete_package | \<User name> deleted \<package name> \<kind> | Package management
 patch_package_meta | \<User name> updated <array [parameter]> of \<package name> package. <br><br>enum for parameter:<br>-name<br>-description<br>-serviceName<br>-imageUrl<br>-defaultRole | Package management
+delete_revision | Deleted \<@revision> revision of \<version name> version in \<status name> status in the \<package name> \<kind> | Package version
 
 
 The system allows the users to search events by user name or package name.
