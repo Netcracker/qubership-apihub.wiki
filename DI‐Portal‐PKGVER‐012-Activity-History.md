@@ -22,18 +22,18 @@ Each event type is related with event groups; user can filter events by event gr
 
 eventType              | eventMessage                                   | eventGroup              |
 ---------------------- | ---------------------------------------------- | ----------------------- |
-grant_role | <User name> added <member name> with <array [role]> role(s) to the <package name> <kind> | Package members
-update_role | <User name> updated role(s) of <member name> in the <package name> <kind> | Package members
-delete_role | <User name> deleted <member name> with <array [role]> role(s) from the <package name> <kind> | Package members
-generate_api_key | <User name> generated access token in the <package name> <kind> | Package security
-revoke_api_key | <User name> revoked access token in the <package name> <kind> | Package security
-publish_new_version | <User name> published <version name> version in <status name> status in the <package name> package - for the first publication | New version
-publish_new_revision | <User name> published <@revision> revision of <version name> version in <status name> status in the <package name> package - for revisions starting from the second revision | Package version
-patch_version_meta | <User name> changed <array [parameter]> for <versions name> version of <package name> packageenum for parameter:statuslabels | Package version
-delete_version | <User name> deleted <version name> version in <status> status in <package name> package | Package version
-create_package | <User name> created <package name> <kind> | Package management
-delete_package | <User name> deleted <package name> <kind> | Package management
-patch_package_meta | <User name> updated <array [parameter]> of <package name> packageenum for parameter:namedescriptionserviceNameimageUrldefaultRole | Package management
+grant_role | \<User name> added \<member name> with <array [role]> role(s) to the \<package name> \<kind> | Package members
+update_role | \<User name> updated role(s) of \<member name> in the \<package name> \<kind> | Package members
+delete_role | \<User name> deleted \<member name> with <array [role]> role(s) from the \<package name> \<kind> | Package members
+generate_api_key | \<User name> generated access token in the \<package name> \<kind> | Package security
+revoke_api_key | \<User name> revoked access token in the \<package name> \<kind> | Package security
+publish_new_version | \<User name> published \<version name> version in \<status name> status in the \<package name> package - for the first publication | New version
+publish_new_revision | \<User name> published \<@revision> revision of \<version name> version in \<status name> status in the \<package name> package - for revisions starting from the second revision | Package version
+patch_version_meta | \<User name> changed <array [parameter]> for \<versions name> version of \<package name> package. <br><br>enum for parameter:<br>- status<br>- labels | Package version
+delete_version | \<User name> deleted \<version name> version in \<status> status in \<package name> package | Package version
+create_package | \<User name> created \<package name> \<kind> | Package management
+delete_package | \<User name> deleted \<package name> \<kind> | Package management
+patch_package_meta | \<User name> updated <array [parameter]> of \<package name> package. <br><br>enum for parameter:<br>-name<br>-description<br>-serviceName<br>-imageUrl<br>-defaultRole | Package management
 
 
 The system allows the users to search events by user name or package name.
