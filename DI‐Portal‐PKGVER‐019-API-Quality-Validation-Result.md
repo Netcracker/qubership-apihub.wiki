@@ -54,7 +54,7 @@ This functionality provides users with the ability to view the results of API qu
 **To view validation results:**
 1. User clicks on the **API Quality** tab.
     - If the validation status is inProgress, then the system disables API Quality tab and shows tooltip on hover: "API quality check in progress"
-    - If the validation status is noResults, then the system disables API Quality tab and shows tooltip on hover: "No API quality check result"
+    - If the validation status is notValidated, then the system disables API Quality tab and shows tooltip on hover: "No API quality check result"
 2. The system opens Quality Validation page and shows validation results of the selected document. By default the first document is preselected. 
      - The system displays the following information:
        - table with issues found in the selected document:
