@@ -12,8 +12,7 @@
 
 ***
 # Description  
-The functionality provides a user with the ability to export a list of all REST/GraphQL operations that have changed between different versions—either within the same package or across different packages.
-
+This functionality allows users to export a list of all REST/GraphQL operations that have changed between different versions or revisions within the same package.
 
 
 # Start Point  
