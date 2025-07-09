@@ -17,8 +17,8 @@ The functionality provides a user with the ability to export a list of all REST/
 
 
 # Start Point  
-1. User navigates to APIHUB Portal → workspace → package version
-2. User navigates to APIHUB Portal → workspace → group → package version
+1. User navigates to APIHUB Portal → workspace → package version→ compare versions
+2. User navigates to APIHUB Portal → workspace → group → package version→ compare versions
 
 # Execution
 1. User clicks **[Export]** button.  
