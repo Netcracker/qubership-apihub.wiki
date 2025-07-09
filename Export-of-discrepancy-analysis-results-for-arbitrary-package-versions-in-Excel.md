@@ -32,7 +32,7 @@ The functionality provides a user with the ability to export a list of all REST/
      - If exporting filtered changes, then query parameters and their usage are the same as in change filtering.  
 
 # Security
-User must have "read" permission for the package to exports the list of changed operations to an Excel file.
+User must have "read" permission for the package to export the list of changed operations to an Excel file.
 
 # Mockups
 <img src="https://github.com/user-attachments/assets/f4ab3c7b-2472-4577-b3ab-c6de9f60f7ad" alt="Package revisions" width="400"/>
