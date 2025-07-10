@@ -2,9 +2,9 @@
 **Design Item Name**: Manage Personal Access Tokens  
 **Related Design Items**: -   
 **Related API**:  
-- Create a personal access token ([POST /api/v1/personalAccessToken](https://github.com/Netcracker/qubership-apihub-backend/blob/28_personal_access_token/docs/api/Public%20Registry%20API.yaml#L2991))
-- Personal access token list retrieve ([GET /api/v1/personalAccessToken](https://github.com/Netcracker/qubership-apihub-backend/blob/28_personal_access_token/docs/api/Public%20Registry%20API.yaml#L3071))  
-- Delete personal access token ([DELETE /api/v1/personalAccessToken/{id}](https://github.com/Netcracker/qubership-apihub-backend/blob/28_personal_access_token/docs/api/Public%20Registry%20API.yaml#L3122))  
+- Create a personal access token (POST /api/v1/personalAccessToken)
+- Personal access token list retrieve (GET /api/v1/personalAccessToken)  
+- Delete personal access token (DELETE /api/v1/personalAccessToken/{id})  
 
 **Revision History:**  
 | Date           | Description                         |
@@ -29,7 +29,7 @@ To see the list of existing personal access tokens:
      - Name - short name of the token.
      - Expiration Date - date after which token is no longer active.
      - Status - current status of the token: active - if current date is less than expiration date, expired if current date is equal to or greater than expiration date. Expired token cannot be used to authenticate to APIHUB.
-   - API to show list of tokens - [GET /api/v1/personalAccessToken](https://github.com/Netcracker/qubership-apihub-backend/blob/28_personal_access_token/docs/api/Public%20Registry%20API.yaml#L3071)
+   - API to show list of tokens - GET /api/v1/personalAccessToken
 
 To create new personal access token:
 1. User opens Personal Access Tokens page.
@@ -49,7 +49,7 @@ To create new personal access token:
      - No expiration date.
 4. User correctly filled all fields and clicks **Generate** button.
 5. The system generates the token, shows the token value and shows the token in the table with the existing tokens.
-   - API to generate the token - [POST /api/v1/personalAccessToken](https://github.com/Netcracker/qubership-apihub-backend/blob/28_personal_access_token/docs/api/Public%20Registry%20API.yaml#L2991):
+   - API to generate the token - POST /api/v1/personalAccessToken:
      - name - \<user input from Name field\>
      - daysUntilExpiry - \<user input from Expiration field\>
 6. User clicks Copy **button**.
@@ -65,7 +65,7 @@ To delete existing token:
 5. The system shows confirmation message "Delete token <token name>? Once a token is deleted, it can no longer be used to authenticate to APIHUB.".
 6. User clicks **Delete**.
 7. The system deletes the token. The deleted token can no no longer be used to authenticate to APIHUB.
-   - API to delete token - [DELETE /api/v1/personalAccessToken/{id}](https://github.com/Netcracker/qubership-apihub-backend/blob/28_personal_access_token/docs/api/Public%20Registry%20API.yaml#L3122):
+   - API to delete token - DELETE /api/v1/personalAccessToken/{id}:
      - id - Id of the token that shall be deleted.
 
 # Mockups
