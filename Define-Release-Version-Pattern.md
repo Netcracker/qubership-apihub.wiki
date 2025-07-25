@@ -37,6 +37,6 @@ This feature allows the user to define a regular expression (regex) pattern that
      - packageId = current package Id
      - releaseVersionPattern = value from Release Version Pattern field
 
-# Screen View
+# Mockups
 
-Refer to the following screen view, illustrating the **General** tab with the **Release Version Pattern** field under **Configuration**.
+<img width="700" height="350" alt="Settings (1)" src="https://github.com/user-attachments/assets/26582997-2157-47ea-b0d5-6f65fda28d05" />
