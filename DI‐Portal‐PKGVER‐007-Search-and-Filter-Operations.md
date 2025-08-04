@@ -38,7 +38,7 @@ User can filter operations using the left filtering panel. If at least one filte
       - All - selected by default, shows all operations  
       - BWC  
       - No-BWC  
-      - Experimental  
+      - Unknown
     - Filters by Tag - section shows list of all tags from all operations. If there is at least one operation without tag, then tag list will contain "default" value. The system allows searching tag by its name ('contains' criterion, case insensitive).  
 6. User selects required filtering options.  
 7. The system provides list of filtered operations based on selected parameters.  
