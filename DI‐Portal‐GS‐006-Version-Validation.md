@@ -41,6 +41,48 @@ When a user creates a package version, the system validates the version against 
       1. VersionPattern = value from Version Pattern field
    2. **Note**: The new pattern only affects the validation logic for future version names during the release process; it does not impact existing version names or other stored data.
 
+## UI Fields and Error Handling for Version Pattern Validation
+
+This section outlines where the **Version Pattern** validation is enforced in the UI and how error messaging is handled.
+
+### Affected UI Fields
+
+The global version pattern is validated against the following UI input fields:
+
+| UI Location                                  | Field                                |
+|---------------------------------------------|--------------------------------------|
+| Copy Package Version Popup                  | Version field                        |
+| Copy Dashboard Version Popup                | Version field                        |
+| Publish Popup (Package & Dashboard)         | Version field                        |
+| Publish Group as Package Version            | Target Version Info section → Version field |
+| Agent → Create Snapshot Step                | Snapshot Name field                  |
+| Agent → Promote Version Step                | Version field                        |
+| Agent → Automation Tab                      | Snapshot Name field                  |
+| VS Code Plugin (Qubership APIHUB Extension) | PUBLISH TO APIHUB section → Version field    |
+
+---
+
+### Error Message
+
+If user input does not match the applicable regex pattern, the following error message is displayed:
+
+> **Your version must match the following pattern: `<pattern>`**
+
+The `<pattern>` placeholder is dynamically substituted based on the validation logic.
+
+---
+
+### Error Message Logic
+
+#### For **Release** Status Versions:
+- If **Global Version Pattern** validation fails:
+  - `<pattern>` = Global Version Pattern from Global Settings.
+- If Global validation passes, but **Package-level Release Version Pattern** validation fails:
+  - `<pattern>` = Package-level Release Version Pattern.
+
+#### For **Draft** and **Archived** Status Versions:
+- `<pattern>` = Global Version Pattern from Global Settings.
+
 
 # Security
 
