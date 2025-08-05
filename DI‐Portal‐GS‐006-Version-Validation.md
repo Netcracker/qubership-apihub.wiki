@@ -60,7 +60,6 @@ The global version pattern is validated against the following UI input fields:
 | Agent → Automation Tab                      | Snapshot Name field                  |
 | VS Code Plugin (Qubership APIHUB Extension) | PUBLISH TO APIHUB section → Version field    |
 
----
 
 ### Error Message
 
@@ -70,7 +69,6 @@ If user input does not match the applicable regex pattern, the following error m
 
 The `<pattern>` placeholder is dynamically substituted based on the validation logic.
 
----
 
 ### Error Message Logic
 
