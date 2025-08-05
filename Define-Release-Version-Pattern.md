@@ -24,9 +24,9 @@ This feature allows the user to define a regular expression (regex) pattern that
 
 # Execution
 
-1. User clicks **Edit** button.
-2. User hovers over the info icon near the **Release Version Pattern** field.
-3. The system displays a tooltip with the following message: "Enter a second regex to further restrict release-version names for this package. It is always applied in addition to the global pattern (<versionPattern>), and cannot loosen those rules. For example: if the global regex disallows special characters, this one may not allow them either."
+1. User hovers over the info icon near the **Release Version Pattern** field.
+2. The system displays a tooltip with the following message: "Enter a second regex to further restrict release-version names for this package. It is always applied in addition to the global pattern (\<versionPattern>), and cannot loosen those rules. For example: if the global regex disallows special characters, this one may not allow them either."
+3. User clicks **Edit** button.
 4. The system displays the default regular expression pattern for release version names in the **Release Version Pattern** field. Default value: [0-9]{4}.[1]{1}[1-4]{1}$
    - API to show package parameters – GET /api/v2/packages/{packageId}
      - packageId = current package Id
