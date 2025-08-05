@@ -1,5 +1,5 @@
 **Design Item ID**: DI-Portal-GS-006  
-**Design Item Name**: Version Validation 
+**Design Item Name**: Version Validation  
 **Related Design Items**: -  
 **Related API**: 
   - System info (GET /api/v1/system/info)
