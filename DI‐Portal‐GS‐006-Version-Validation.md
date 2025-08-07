@@ -50,7 +50,7 @@ When a user creates a package version, the system validates the version against 
       (where \<pattern> = the version pattern value defined in Global Settings)  
    2. The invalid pattern is not saved.  
    3. If the regex pattern is valid, the system proceeds to step 10.  
-10. The system updates the value of **Version Pattern** field, and shows notification:  
+10. The system updates the value of **Version Pattern** field, and display a success notification:  
     *“_Version Pattern has been updated_”*
     1. API to update global configuration parameters – `PATCH /api/v1/globalConfiguration`  
        - `VersionPattern` = value from **Version Pattern** field  
