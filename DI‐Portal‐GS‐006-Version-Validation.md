@@ -63,23 +63,27 @@ The global version pattern is validated against the following UI input fields:
 
 ### Error Message
 
-If user input does not match the applicable regex pattern, the following error message is displayed:
+If the user input does not match the applicable regex pattern, the system shall display one of the following error messages:
 
-> **Your version must match the following pattern: `<pattern>`**
+- For global version pattern validation failures:  
+  **The version must match the following pattern: `<pattern>`**
 
-The `<pattern>` placeholder is dynamically substituted based on the validation logic.
+- For release version pattern validation failures (Release status only):  
+  **Release version must match the following pattern: `<pattern>`**
 
+The `<pattern>` placeholder is dynamically substituted based on the below validation logic.
 
 ### Error Message Logic
 
-#### For **Release** Status Versions:
-- If **Global Version Pattern** validation fails:
-  - `<pattern>` = Version Pattern from Global Settings.
-- If Global validation passes, but **Package-level Release Version Pattern** validation fails:
-  - `<pattern>` = Package-level Release Version Pattern.
+#### For Release Status Versions:
+- If Global Version Pattern validation fails:  
+  `<pattern>` = Version Pattern from Global Settings.
+- If Global validation passes, but Package-level Release Version Pattern validation fails:  
+  `<pattern>` = Package-level Release Version Pattern.
 
-#### For **Draft** and **Archived** Status Versions:
-- `<pattern>` = Global Version Pattern from Global Settings.
+#### For Draft and Archived Status Versions:
+- `<pattern>` = Version Pattern from Global Settings.
+
 
 
 # Security
