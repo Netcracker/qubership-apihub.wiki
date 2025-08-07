@@ -65,11 +65,9 @@ The global version pattern is validated against the following UI input fields:
 
 If the user input does not match the applicable regex pattern, the system shall display one of the following error messages:
 
-- For global version pattern validation failures:  
-  **The version must match the following pattern: `<pattern>`**
+- For global version pattern validation failures: "The version must match the following pattern: `<pattern>`"
 
-- For release version pattern validation failures (Release status only):  
-  **Release version must match the following pattern: `<pattern>`**
+- For release version pattern validation failures (Release status only): "Release version must match the following pattern: `<pattern>`"
 
 The `<pattern>` placeholder is dynamically substituted based on the below validation logic.
 
