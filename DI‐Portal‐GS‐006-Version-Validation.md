@@ -97,5 +97,8 @@ Only users with the System Administrator role are authorized to configure and up
 <img src="https://github.com/user-attachments/assets/4adf0224-2683-452e-9c47-def92a506b61" width="250" />
 <img src="https://github.com/user-attachments/assets/292e70cb-3cba-40bb-982b-a5ff96adc6db" width="250" />
 <img src="https://github.com/user-attachments/assets/e0c3f8d9-8f98-4f4f-a754-02afb39d012e" width="250" />
-<img src="https://github.com/user-attachments/assets/735de7ed-2616-41c4-b1a0-54424a2f7228" width="150" />
 <img src="https://github.com/user-attachments/assets/69b85903-15ac-4f90-ad7c-dad2e3ca601f" width="250" />
+<img width="200" height="140" alt="global pattern" src="https://github.com/user-attachments/assets/47ebe46a-f661-42f0-8693-eab3aaff3bc5" />
+<img width="200" height="140" alt="release version" src="https://github.com/user-attachments/assets/f96db6e9-df98-4b5b-a6f5-603d47df87e3" />
+
+
