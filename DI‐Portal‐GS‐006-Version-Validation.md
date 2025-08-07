@@ -22,24 +22,35 @@ When a user creates a package version, the system validates the version against 
 1. APIHUB → Global Setting → Configuration Parameters tab.
 
 # Execution
-1. User hovers over the info icon near the **Version Pattern** field.
-   1. The system displays a tooltip with the following message: "Define a regular expression that all version names (draft, release, archived) must match. Do not include “@” — it’s reserved by the system."
-2. User clicks **Edit** button.
-3. The system displays the current global version pattern in the **Version Pattern** field. If no pattern is configured, the system applies and displays the default version pattern based on the following rules:  
-   1. Allowed characters: uppercase letters A–Z, lowercase letters a–z, digits 0–9, underscore (_), period (.), tilde (~), hyphen (-), and space.
-   2. The version name must not start or end with a space character.
-   3. The version name must include at least one non-space character.
-   4. The version pattern cannot be empty.
-4. API to show System info – GET /api/v1/system/info
-5. User enters a custom regex pattern into the **Version Pattern** field and clicks **Save** button.
-6. The system validates the entered regex pattern by attempting to compile it.
-   1. If the regex pattern is invalid (fails to compile), the system rejects the input and displays the error message: "Version Pattern \<pattern> has invalid pattern format" (where \<pattern> = the version pattern value defined in Global Settings)
-   2. The invalid pattern is not saved.
-   3. If the regex pattern is valid, the system proceeds to step 7.
-7. The system updates the value of **Version Pattern** field, and shows notification “Version Pattern has been updated”
-   1. API to update global configuration parameters – PATCH /api/v1/globalConfiguration
-      1. VersionPattern = value from Version Pattern field
-   2. **Note**: The new pattern only affects the validation logic for future version names during the release process; it does not impact existing version names or other stored data.
+
+1. The system displays the current global version pattern in the **Version Pattern** field. If no pattern is configured, the system applies and displays the default version pattern based on the following rules:  
+   1. Allowed characters: uppercase letters A–Z, lowercase letters a–z, digits 0–9, underscore (_), period (.), tilde (~), hyphen (-), and space.  
+   2. The version name must not start or end with a space character.  
+   3. The version name must include at least one non-space character.   
+2. User hovers over the info icon near the **Version Pattern** field.  
+   1. The system displays a tooltip with the message:  
+      *"Define a regular expression that all version names (draft, release, archived) must match. Do not include “@” — it’s reserved by the system."*  
+3. API to show system info – `GET /api/v1/system/info`  
+4. User clicks **Edit** button.  
+   1. The **Version Pattern** field shall become editable.  
+   2. The **Edit** button shall be replaced with **Cancel** and **Save** buttons.  
+5. The **Save** button shall be displayed in a disabled state if the **Version Pattern** field is empty.  
+6. On hover over the disabled **Save** button, the system displays a tooltip with the message:  
+   *"Please add a version pattern"*  
+7. The **Save** button shall be enabled only when the **Version Pattern** field contains a value.  
+8. User enters a custom regex pattern into the **Version Pattern** field and clicks **Save** button; the system shall display a loading icon on the **Save** button.  
+9. The system validates the entered regex pattern by attempting to compile it.  
+   1. If the regex pattern is invalid (fails to compile), the system rejects the input and displays the error message:  
+      *"Version Pattern \<pattern> has invalid pattern format"*  
+      (where \<pattern> = the version pattern value defined in Global Settings)  
+   2. The invalid pattern is not saved.  
+   3. If the regex pattern is valid, the system proceeds to step 10.  
+10. The system updates the value of **Version Pattern** field, and shows notification:  
+    *“Version Pattern has been updated”*  
+    1. API to update global configuration parameters – `PATCH /api/v1/globalConfiguration`  
+       1. `VersionPattern` = value from **Version Pattern** field  
+    2. **Note**: The new pattern only affects the validation logic for future version names during the release process; it does not impact existing version names or other stored data.
+
 
 ## UI Fields and Error Handling for Version Pattern Validation
 
