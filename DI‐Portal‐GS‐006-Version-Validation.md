@@ -33,7 +33,12 @@ When a user creates a package version, the system validates the version against 
 3. API to show system info – `GET /api/v1/system/info`  
 4. User clicks **Edit** button.  
    1. The **Version Pattern** field shall become editable.  
-   2. The **Edit** button shall be replaced with **Cancel** and **Save** buttons.  
+   2. The **Edit** button shall be replaced with **Cancel** and **Save** buttons.
+   3. If the user clicks the **Cancel** button:  
+      - The **Version Pattern** field shall revert to its previously saved value.  
+      - Any unsaved changes shall be discarded.  
+      - The field becomes read-only.  
+      - The **Save** and **Cancel** buttons are replaced with the **Edit** button.  
 5. The **Save** button shall be displayed in a disabled state if the **Version Pattern** field is empty.  
 6. On hover over the disabled **Save** button, the system displays a tooltip with the message:  
    *"Please add a version pattern"*  
@@ -46,10 +51,14 @@ When a user creates a package version, the system validates the version against 
    2. The invalid pattern is not saved.  
    3. If the regex pattern is valid, the system proceeds to step 10.  
 10. The system updates the value of **Version Pattern** field, and shows notification:  
-    *“Version Pattern has been updated”*  
+    *“_Version Pattern has been updated_”*
     1. API to update global configuration parameters – `PATCH /api/v1/globalConfiguration`  
-       1. `VersionPattern` = value from **Version Pattern** field  
-    2. **Note**: The new pattern only affects the validation logic for future version names during the release process; it does not impact existing version names or other stored data.
+       - `VersionPattern` = value from **Version Pattern** field  
+    2. **Note:** The new pattern only affects the validation logic for future version names during the release process; it does not impact existing version names or other stored data.
+    3. Upon successful update:
+       - The **Version Pattern** field becomes read-only again.
+       - The **Save** and **Cancel** buttons are replaced with the **Edit** button.
+
 
 
 ## UI Fields and Error Handling for Version Pattern Validation
