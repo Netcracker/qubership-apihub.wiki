@@ -33,7 +33,7 @@ When a user creates a package version, the system validates the version against 
 4. API to show System info – GET /api/v1/system/info
 5. User enters a custom regex pattern into the **Version Pattern** field and clicks **Save** button.
 6. The system validates the entered regex pattern by attempting to compile it.
-   1. If the regex pattern is invalid (fails to compile), the system rejects the input and displays the error message: "Version Pattern \<pattern> has invalid pattern format" (where \<pattern> = Version Pattern from Global Settings.)
+   1. If the regex pattern is invalid (fails to compile), the system rejects the input and displays the error message: "Version Pattern \<pattern> has invalid pattern format" (where \<pattern> = the version pattern value defined in Global Settings)
    2. The invalid pattern is not saved.
    3. If the regex pattern is valid, the system proceeds to step 7.
 7. The system updates the value of **Version Pattern** field, and shows notification “Version Pattern has been updated”
