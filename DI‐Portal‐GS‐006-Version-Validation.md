@@ -74,7 +74,7 @@ The `<pattern>` placeholder is dynamically substituted based on the validation l
 
 #### For **Release** Status Versions:
 - If **Global Version Pattern** validation fails:
-  - `<pattern>` = Global Version Pattern from Global Settings.
+  - `<pattern>` = Version Pattern from Global Settings.
 - If Global validation passes, but **Package-level Release Version Pattern** validation fails:
   - `<pattern>` = Package-level Release Version Pattern.
 
