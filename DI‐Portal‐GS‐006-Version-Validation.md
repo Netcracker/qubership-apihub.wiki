@@ -56,6 +56,8 @@ When a user creates a package version, the system validates the version against 
    1. The system display a success notification: “Version Pattern has been updated”  
    2. The Version Pattern field becomes read-only again.  
    3. The **Save** and **Cancel** buttons are replaced with the **Edit** button.
+9. User clicks the **Exit** button in the subheader.  
+   1.  The system returns the user to the previously visited page.
 
 
 ## UI Fields and Error Handling for Version Pattern Validation
