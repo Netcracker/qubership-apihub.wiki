@@ -79,6 +79,16 @@ The global version pattern is validated against the following UI input fields:
 | Agent → Automation Tab                      | Snapshot Name field                  |
 | VS Code Plugin (Qubership APIHUB Extension) | PUBLISH TO APIHUB section → Version field    |
 
+### Validation Rules
+
+- The system applies Global Version Pattern validation to all version statuses: Draft, Release, and Archived.
+- For versions in Release status:
+  - The system enforces both the Global Version Pattern and the Package-level Release Version Pattern (if defined).
+  - If the Package-level Release Version Pattern is not defined (i.e., empty), only the Global Version Pattern is enforced.
+- The Global version pattern serves as the baseline constraint.
+- The Package-level release version pattern may apply stricter rules but cannot relax or override the global version pattern.
+- If the global version pattern disallows specific characters or structures, the package-level release version pattern cannot reintroduce or permit them.
+
 
 ### Error Message
 
