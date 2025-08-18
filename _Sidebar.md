@@ -86,6 +86,7 @@
   - [Search Scope for REST API](https://github.com/Netcracker/qubership-apihub/wiki/Search-Scope-for-REST-API)
 
 ## Agent
+  - [Version Validation](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Agent%E2%80%90001-Version-Validation)
 
 ## VS Code Extension
   - [Publish to Portal from VS Code](https://github.com/Netcracker/qubership-apihub/wiki/Publish-to-Portal-from-VS-Code)
