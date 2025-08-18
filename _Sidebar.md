@@ -85,6 +85,8 @@
   - [Global Search](https://github.com/Netcracker/qubership-apihub/wiki/Global-Search)
   - [Search Scope for REST API](https://github.com/Netcracker/qubership-apihub/wiki/Search-Scope-for-REST-API)
 
+## Agent
+
 ## VS Code Extension
   - [Publish to Portal from VS Code](https://github.com/Netcracker/qubership-apihub/wiki/Publish-to-Portal-from-VS-Code)
 
