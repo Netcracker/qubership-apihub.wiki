@@ -4,6 +4,7 @@
   - [APIHUB Development Process in GitHub](https://github.com/Netcracker/qubership-apihub/wiki/Development-Management-Guide)
 </details>
 
+<details>
 <summary>Technical articles</summary>
 
   - [APIHUB Backend database structure (ERD)](https://github.com/Netcracker/qubership-apihub/wiki/APIHUB-Backend-ERD)
