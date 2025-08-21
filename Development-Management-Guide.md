@@ -367,10 +367,10 @@ TODOs:
 
 | Team    | Repo name                                          | Kind                            | Artifacts                            | Application      | Comment        |
 | ------- | -------------------------------------------------- | ------------------------------- | ------------------------------------ | ---------------- | -------------- |
-| BE      | qubership-api-linter-service                       | microservice                    | Docker image                         | API Linter       |                |
+| BE      | qubership-api-linter-service                       | microservice                    | Docker image                         | API Linter Extension      |                |
 | Mgmt    | qubership-apihub                                   | umbrella for apihub application | Helm chart, docker compose, docs mds | APIHUB           |                |
 | BE      | qubership-apihub-agent                             | microservice                    | Docker image                         | APIHUB Agent     |                |
-| BE      | qubership-apihub-agent-backend                     | microservice                    | Docker image                         | APIHUB           | To be created  |
+| BE      | qubership-apihub-agents-backend                    | microservice                    | Docker image                         | APIHUB Agents Extension          |   |
 | FE      | qubership-apihub-api-data-model                    | Ts library                      | Npm                                  | APIHUB           | QS             |
 | FE      | qubership-apihub-api-diff                          | Ts library                      | Npm                                  | APIHUB           | Fork, Damir    |
 | FE      | qubership-apihub-api-doc-viewer                    | Ts library                      | Npm                                  | APIHUB           | QS             |
@@ -390,7 +390,7 @@ TODOs:
 | FE      | qubership-apihub-nodejs-dev-image                  | Dev tooling                     | Docker image                         | Common           |                |
 | FE      | qubership-apihub-npm-gitflow                       | DevOps scripts                  | Npm                                  | Common           |                |
 | QA (BE) | qubership-apihub-postman-collections               | QA                              | Newman tests                         | QA               |                |
-| FE      | qubership-apihub-protobufjs-research               | Ts library                      | Npm                                  | RnD              | On hold        |
+| FE      | qubership-apihub-protobufjs-research               | Ts library                      | Npm                                  | RnD              | On hold, archived        |
 | FE      | qubership-apihub-rest-playground                   | Ts library                      | Npm                                  | APIHUB           | Fork, Spectral |
 | BE      | qubership-apihub-sniffer-agent                     | microservice                    | Docker image                         | APIHUB Sniffer   |                |
 | BE      | qubership-apihub-test-service                      | QA                              | Docker image                         | QA               |                |
