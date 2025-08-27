@@ -21,6 +21,10 @@
 
 The functionality provides a user with the ability to generate an API key for the current package. The API key is available for all kinds of packages (package, dashboard, group, workspace) for which it is generated and for all its child groups/packages/dashboards. The key does not have a period of life and needs to be stored on the client side because it is shown only once after generation and then the user will not see it again.
 
+# Assumption
+1. GET /api/v4/packages/{packageId}/apiKeys - has access_token_management permission for workspace/group/package/dashboard-level API keys, and for system API keys, a system administrator role is required
+2. GET /api/v2/users - requires a system administrator role or a role with the user_access_management permission in any package
+
 # Start Point
 
 1. User navigates to APIHUB Portal → specific workspace settings.
