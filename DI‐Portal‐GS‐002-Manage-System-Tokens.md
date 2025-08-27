@@ -18,6 +18,10 @@
 # Description
 The functionality provides a system administrator with the ability to generate system-wide (applicable to all packages of Portal) API keys. API key does not have a period of life and needs to be stored on the client side because it shows in APIHUB UI only once after generation, and then user will not see it again.
 
+# Assumption
+1. GET /api/v2/users - requires a system administrator role or a role with the user_access_management permission in any package
+2. GET /api/v4/packages/{packageId}/apiKeys - has access_token_management permission for workspace/group/package/dashboard-level API keys, and for system API keys, a system administrator role is required
+
 # Start Point
   - APIHUB → Global Settinfs
 
