@@ -19,6 +19,10 @@
 # Description
 The functionality provides system administrator to manage roles. The role is a set of predefined permissions. Further, this roles can be assigned to specific user for package/dashboard/group/workspace.
 
+# Assumption
+1. GET /api/v2/permissions - requires a system administrator role or a role with the user_access_management permission in any package
+2. GET /api/v2/roles - now requires a system administrator role or a role with the user_access_management permission in any package
+
 # Start Point
 * APIHUB → Global Settinfs  
 
