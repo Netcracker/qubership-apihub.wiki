@@ -18,6 +18,11 @@
 # Description
 The functionality allows users to update the order of existing roles, excluding OOB roles such as Administrator, None, and Viewer.
 
+# Assumption
+1. GET /api/v2/roles - requires a system administrator role or a role with the user_access_management permission in any package
+
+
+
 # Start Point
 1. APIHUB → Global Setting
 
