@@ -40,7 +40,9 @@ The system verifies if the [qubership-api-linter-service](https://github.com/Net
 
 **To view list of existing rulesets:**
 1. User clicks Ruleset Management tab in Portal settings.
-2. The system opens Ruleset Management page and shows the following information in the table:
+2. The system opens Ruleset Management page and shows API type selector dropdown.
+3. User can select different API types from the dropdown to filter rulesets.
+4. The system shows the following information in the table for the selected API type:
     - Ruleset Name - A unique name for the ruleset.
     - Activation History - Historical active periods displayed as date ranges
        - The system shows only the latest 100 activation records.
@@ -55,14 +57,14 @@ The system verifies if the [qubership-api-linter-service](https://github.com/Net
 qubership-api-linter-service provides OOB ruleset which is active by default.
 
 **To create new ruleset:**
-1. User clicks **[Add New Ruleset]** button.
-2. System opens Create Ruleset popup:
+1. User clicks **[Add New Ruleset]** button while viewing rulesets for a specific API type.
+2. System opens Create Ruleset popup with title "Create Ruleset for [API Type]" (e.g., "Create Ruleset for OAS 3.1"):
     - Ruleset Name (required field)
     - Ruleset File (required field, the field allows the user to select YAML file from local filesystem)
 3. User fills the required fields and clicks **Create** button.
 4. System creates new ruleset. New ruleset has Inactive status.
      - API to create new ruleset - POST /api/v1/rulesets
-5. System shows the newly created ruleset in the Ruleset Management table.
+5. System shows the newly created ruleset in the Ruleset Management table for the current API type view.
 
 **To activate a ruleset:**
 1. User hovers over ruleset in Active status.
@@ -71,7 +73,7 @@ qubership-api-linter-service provides OOB ruleset which is active by default.
 2. System displays a confirmation dialog with the message: "Activating this ruleset will automatically deactivate the currently active one. Do you want to proceed?"
 3. User clicks the **[Proceed]** button in the confirmation dialog to confirm.
 4. System sets the chosen ruleset status to "Active", automatically changing the status of the previously active ruleset to "Inactive".
-    - API to activate the selected ruleset - POST /api/v1/rulesets/{id}/activate.
+    - API to activate the selected ruleset - POST /api/v1/rulesets/{id}/activation.
 5. System refreshes the page and shows updated state of rulesets.
 
 **To delete a ruleset:**
@@ -102,7 +104,7 @@ qubership-api-linter-service provides OOB ruleset which is active by default.
 1. User hover over a ruleset from the Ruleset Management table.
 2. User clicks **[Copy Public URL]** icon.
 3. The system (client) generates a public URL according to the following format: "https://<current_server>/api/v1/rulesets/{id}/download", where \<id> is id of current ruleset.
-     - API to access ruleset file content - GET /api/v1/rulesets/{id}/download
+     - API to access ruleset file content - GET /api/v1/rulesets/{id}/data
          - inlineContent = true
          - \<id> - id of the selected ruleset
 
