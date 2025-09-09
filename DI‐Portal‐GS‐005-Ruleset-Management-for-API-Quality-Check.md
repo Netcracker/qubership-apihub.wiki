@@ -9,8 +9,9 @@
   - Create a new ruleset (POST api/v1/rulesets)
   - Get ruleset metadata (GET /api/v1/rulesets/{id})
   - Delete a ruleset (DELETE /api/v1/rulesets/{id})
-  - Activate a ruleset (POST /api/v1/rulesets/{id}/activate)
-  - Download Spectral ruleset file (GET /api/v1/rulesets/{id}/download)
+  - Get activation history for a ruleset (GET /api/v1/rulesets/{id}/activation)
+  - Activate a ruleset (POST /api/v1/rulesets/{id}/activation)
+  - Download Spectral ruleset file (GET /api/v1/rulesets/{id}/data)
 
 **Revision History:**    
 
