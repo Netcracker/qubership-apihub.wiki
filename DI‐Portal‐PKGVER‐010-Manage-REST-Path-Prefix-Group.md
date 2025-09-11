@@ -16,7 +16,7 @@
 
 ***
 # Description  
-he REST Path Prefix Group feature allows users to organize and categorize REST API operations based on a specific path prefix, which is defined for each package. This functionality is particularly beneficial when multiple versions of an API share similar paths with version-specific prefixes, as it enables users to group APIs by version or other meaningful criteria embedded in the path. This feature improves the organization and management of API operations, allowing for easier filtering and comparison.
+The REST Path Prefix Group feature allows users to organize and categorize REST API operations based on a specific path prefix, which is defined for each package. This functionality is particularly beneficial when multiple versions of an API share similar paths with version-specific prefixes, as it enables users to group APIs by version or other meaningful criteria embedded in the path. This feature improves the organization and management of API operations, allowing for easier filtering and comparison.
 
 # Start Point  
 1. User navigates to APIHUB Portal → workspace → group → package settings → API Specific Configuration tab
