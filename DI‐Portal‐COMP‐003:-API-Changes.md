@@ -7,8 +7,6 @@
 **Related API**:
 
 - Get list of changed operations (GET /api/v4/packages/{packageId}/versions/{version}/{apiType}/changes)
-- Get list of changed operations (GET /api/v4/packages/{packageId}/versions/{version}/{apiType}/changes) 
-- Get list of package revisions (GET /api/v3/packages/{packageId}/versions/{version}/revisions)
 
 **Revision History:**
 
