@@ -13,7 +13,7 @@
 ***
 
 # Assumptions
-- The API Changes tab is only available for package versions that have a previous release version. If no previous release version exists, the API Changes tab is disabled.
+The API Changes tab is only available for package versions that have a previous release version. If no previous release version exists, the API Changes tab is disabled.
 
 # Description  
 The functionality allows users to view and analyze changes in REST/GraphQL operations between the currently selected package version and the previous release version.
@@ -30,11 +30,14 @@ The functionality allows users to view and analyze changes in REST/GraphQL opera
    - API Type selector dropdown (REST API / GraphQL) - allows switching between API types if both are available
    - Changes summary with color-coded counters showing the number of operations by change severity:
      - Breaking changes (red indicator)
-     - Semi-breaking changes (orange indicator)
+     - Required Attention changes (orange indicator)
      - Deprecated changes (yellow indicator)
      - Non-breaking changes (green indicator)
-     - Annotation changes (blue indicator)
-     - Unclassified changes (gray indicator)
+     - Annotation changes (purple indicator)
+     - Unclassified changes (blue indicator)
+   - Search field in the top-right corner to search for specific operations by name or path.
+   - Filter toggle button to show/hide the filter sidebar.
+   - Export button to download a list of changes in REST/GraphQL operations between currently selected version and the previous release version.
 
 2. The system displays the left sidebar with filtering options:
    - **General Filters** section (collapsible):
@@ -45,24 +48,23 @@ The functionality allows users to view and analyze changes in REST/GraphQL opera
      - Search field to search for specific tags
      - List of available tags that can be selected for filtering
 
-3. The system displays the main content area with a list of changed operations in table format:
-   - **Name / Path** column: Shows operation title (with strikethrough for deprecated names) and HTTP method badge (e.g., POST, GET), followed by the operation path (with strikethrough for deprecated paths)
+3. The system displays the main content area with a list of changed operations in table format: (with strikethrough for changed names) and HTTP method badge (e.g., POST, GET), followed by the operation path (with strikethrough for changed paths)
+   - **Name / Path** column: Shows operation title 
      - Operations are expandable to show detailed changes
      - For each operation, change details are displayed:
        - [Updated] Path - indicates path was modified
        - [Added] Path - indicates new path was added
        - [Deleted] Path - indicates path was removed
-       - Similar indicators for other operation elements
    - **Tag** column: Shows tags associated with the operation
-   - **Audience** column: Shows the API audience (e.g., internal, external, internal external, unknown)
-   - **Kind** column: Shows API kind (bwc, no-bwc, bwc no-bwc)
+   - **Audience** column: Shows the API audience (e.g., internal, external, unknown)
+   - **Kind** column: Shows API kind (bwc, no-bwc)
    - **Changes summary** column: Shows color-coded counters of changes by severity for each operation
-
+**Note**: When displaying changed values in any column, the system shows the old value with strikethrough text and displays the new value next to it. This applies to all fields that have been modified (e.g., operation title, path, tag, audience, kind).
 4. The system provides a search field in the top-right corner to search for specific operations by name or path.
 
 5. The system provides a filter toggle button to show/hide the filter sidebar.
-
-6. The system provides a download dropdown button with sorting options (e.g., sort by change type, severity).
+ 
+6. The system provides a export button to download a list of changes in REST/GraphQL operations between currently selected version and the previous release version.
 
 ## Expand Operation Details
 
