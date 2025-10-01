@@ -72,6 +72,7 @@
 ## Comparison
   - [Semi-breaking severity of changes](https://github.com/Netcracker/qubership-apihub/wiki/Semi%E2%80%90breaking-severity-of-changes)
   - [Severity of Changes](https://github.com/Netcracker/qubership-apihub/wiki/Severity-of-Changes)
+  - [API-Changes](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90COMP%E2%80%90003-API-Changes)
 
 ## Portal Global Settings
   - [Manage Roles](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90GS%E2%80%90001-Manage-Roles)
