@@ -5,7 +5,7 @@
 
 **Related API**:    
   - Get validation summary for a package version (GET /api/v1/packages/{packageId}/versions/{version}/validation/summary)
-  - Get validated documents for a package version (GET /api/v1/packages/{packageId}/versions/{version}/validation/documents)
+  - Run manual validation for a package version (POST /api/v1/packages/{packageId}/versions/{version}/validation/summary)
   - Get validation details for a specific document (GET /api/v1/packages/{packageId}/versions/{version}/validation/documents/{slug}/details)
 
 **Revision History:**     
@@ -36,44 +36,46 @@ This functionality provides users with the ability to view the results of API qu
     - API: GET /api/v1/packages/{packageId}/versions/{versionId}/validation/summary
 2. The system displays the "Quality Validation" section under the "REST API Validation" with the following information:
     - If API quality check results are available:
-       - Validation ruleset: Name of the ruleset used for validation and its status (e.g., <Name> (<Status>)).
-       - Number of quality issues: Number of issues of each type - Errors, Warnings, and Info messages.
+       - Validation ruleset: Name of the rulesets used for validation, API type and its status.
+       - Number of quality issues: Number of issues of each type - Errors, Warnings, Info and Hints.
+       - If there are inactive rulesets (rulesets that were used but are now inactive):
+          - The system shows a "Run Validation" button to re-validate with current active rulesets
+          - API: POST /api/v1/packages/{packageId}/versions/{version}/validation/summary
     - If package version does not have validation result:
-       - The system displays the following static message under Quality Validation: "No validation results. Republish the version to start quality validation for the new revision.".
+       - The system displays the following static message under Quality Validation: "No validation results."
+       - The system shows a "Run Validation" button to start validation
     - If linter service is still processing validation:
        - The system displays the following message: "Validation is in progress, please wait...".
-    - API: GET /api/v1/packages/{packageId}/versions/{versionId}/validation/summary
+    - If validation is failed:
+       - The system shows error icon and shows tooltip on hover: "Validation failed. Some documents could not be processed during quality validation"
+       - Validation ruleset: Name of the rulesets used for validation, API type and its status.
+       - Number of failed documents: Displays the count of documents that failed validation. Hover over the info icon to see a tooltip with the list of failed document names.
 3. User clicks the validation ruleset name:
     - The system opens a popup window with the following information about the selected ruleset:
-       - Full name of the ruleset, combining its name and status (e.g., <Name> Ruleset (<Status>)).
+       - Full name of the ruleset.
+       - API type and Status
        - Download link: A clickable link that allows the user to download the YAML file of the ruleset.
+       - Copy link: A clickable link that allows the user to copy the public URL of the ruleset in YAML format.
        - Activation history: A list of activation periods for the ruleset, displayed as date ranges.
-       - API: GET /api/v1/rulesets/{id}
+       - API: GET /api/v1/rulesets/{id}/activation
 
 **To view validation results:**
 1. User clicks on the **API Quality** tab.
     - If the validation status is inProgress, then the system disables API Quality tab and shows tooltip on hover: "API quality check in progress"
-    - If the validation status is notValidated, then the system disables API Quality tab and shows tooltip on hover: "No API quality check result"
+    - If the validation status is failed, then the system disables API Quality tab and shows tooltip on hover: "API quality check is not available"
 2. The system opens Quality Validation page and shows validation results of the selected document. By default the first document is preselected. 
      - The system displays the following information:
        - table with issues found in the selected document:
-           - Type column: Indicates the severity level (Error, Warning, Info).
+           - Type column: Indicates the severity level (Error, Warning, Info, Hint).
            - Message column: Describes the validation issue.
            - Sorting of validation issues:
-              - By severity: 'error' -> 'warning' -> 'info'.
+              - By severity: 'error' -> 'warning' -> 'info' -> 'hint'.
               - Within the same severity by document position from start to end.
        - content of the validated document.
-          - API to get the published content object in a RAW format - GET /api/v2/packages/{packageId}/versions/{version}/files/{slug}/raw
        - ruleset against which version was validated.
-     - API to show validation result - GET /api/v1/packages/{packageId}/versions/{versionId}/validation/documents/{fileId}/details:
-       - packageId - current package id
-       - versionId - current version id
-       - fileId - currently selected document.
+     - API to show validation details for a specific document - GET /api/v1/packages/{packageId}/versions/{version}/validation/documents/{slug}/details
 3. User clicks on dropdown field with documents.
 4. The system show list of OpenAPI documents that were validated by linter service.
-    - API to get list of documents: GET /api/v1/packages/{packageId}/versions/{versionId}/validation/documents
-        - packageId - current package id
-        - versionId - current version id
 5. User types some value in search field in documents dropdown field.
 6. The system searches (client side) documents by title and shows only appropriate documents.
 7. User selects document.
