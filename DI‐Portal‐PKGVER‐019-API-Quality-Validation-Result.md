@@ -72,23 +72,33 @@ This functionality provides users with the ability to view the results of API qu
               - By severity: 'error' -> 'warning' -> 'info' -> 'hint'.
               - Within the same severity by document position from start to end.
        - content of the validated document.
-       - ruleset against which version was validated.
+       - ruleset against which version was validated, API type and status.
+          - User clicks the ruleset name. 
+          - The system opens a popup containing:
+             - The name of the ruleset its API type and status.
+             - A clickable link to download the ruleset YAML file.
+             - A clickable link to copy the public URL of the ruleset in YAML format.
+             - The activation history for that ruleset, listed as date ranges.
      - API to show validation details for a specific document - GET /api/v1/packages/{packageId}/versions/{version}/validation/documents/{slug}/details
 3. User clicks on dropdown field with documents.
-4. The system show list of OpenAPI documents that were validated by linter service.
+    - The system show list of OpenAPI documents that were validated by linter service.
 5. User types some value in search field in documents dropdown field.
-6. The system searches (client side) documents by title and shows only appropriate documents.
+    - The system searches documents by title and shows only appropriate documents.
 7. User selects document.
-8. The system shows validation result for the selected document (the same as in step 2).
-9. User clicks on a validation message on the left panel.
-10. The system scrolls document content to the place with the selected issue and highlights the corresponding line.
-11. User clicks JSON or YAML in format switcher (by default YAML is selected).
-12. The system shows document's content in the selected format.
-13. User clicks the ruleset name near "Validated by". 
-14. The system opens a popup containing:
-    - The name of the ruleset and its status.
-    - A clickable link to download the ruleset YAML file.
-    - The activation history for that ruleset, listed as date ranges.
-15. In the popup the system clicks on the file.
-16. The system downloads the ruleset file.
-      - API to download file: GET /api/v1/rulesets/{id}
+    - The system shows validation result for the selected document (the same as in step 2).
+
+**To view validation results in the document content:**  
+1. The system automatically highlights all validation issues in the document content with wavy underlines. The color indicates the issue severity:
+   - Red: Error
+   - Yellow: Warning
+   - Blue: Info
+   - Gray: Hint
+2. User clicks on a validation message in the left panel.
+   - The system scrolls to the corresponding issue in the document content and marks the affected code block with a vertical blue line.
+3. User hovers over a wavy underline in the document content.
+   - The system displays a tooltip with the issue description.
+4. User clicks "View Problem (Alt+F8)" in the tooltip.
+   - The system opens a modal window with a color matching the issue severity.
+   - The modal highlights the exact location of the issue (the specific line or keyword where the error occurs).
+5. User clicks JSON or YAML in the format switcher (YAML is selected by default).
+   - The system displays the document content in the selected format.
