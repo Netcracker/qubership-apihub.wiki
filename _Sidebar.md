@@ -109,4 +109,5 @@
   - [15.3 UI for managing list of OAS extensions preserved on Export](https://github.com/Netcracker/qubership-apihub/wiki/15.3-UI-for-managing-list-of-OAS-extensions-preserved-on-Export)
   - [15.4 Export of discrepancy analysis results for arbitrary package versions in Excel](https://github.com/Netcracker/qubership-apihub/wiki/15.4-Export-of-discrepancy-analysis-results-for-arbitrary-package-versions-in-Excel)
   - [15.5 Linter](https://github.com/Netcracker/qubership-apihub/wiki/15.5-Linter)
+  - [15.6 Playground improvements](https://github.com/Netcracker/qubership-apihub/wiki/15.6-Playground-improvements)
 </details>
