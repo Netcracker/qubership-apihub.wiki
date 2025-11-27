@@ -105,6 +105,14 @@ Render via JsonSchemaViewer )</td></tr></table>
 | anyOf               | Composition        | Must satisfy at least one schema                                           |
 | not                 | Composition        | Must NOT satisfy the schema                                                |
 
+## Difference between OpenAPI
+| AsyncAPI-specific keyword | Exists in JSON Schema? | Exists in OpenAPI 3.1?                                      |
+|---------------------------|-------------------------|--------------------------------------------------------------|
+| discriminator             | ✖                       | ✔ (semantics differ in OAS 3.0 but fully compatible in 3.1) |
+| externalDocs              | ✖                       | ✔                                                            |
+| deprecated                | ✖                       | ✔                                                            |
+| x-* extensions            | Partially               | ✔                                                            |
+
 
 # Custom Extensions for RabbitMQ(ampq)
 
