@@ -66,6 +66,46 @@ Render via JsonSchemaViewer</td></tr><tr><td>COMPONENTS SCHEMAS</td><td></td><td
 Analogous to components.schemas in OpenAPI
 Render via JsonSchemaViewer )</td></tr></table>
 
+# Asyncapi Properties in JSON Schema
+| Keyword             | Category           | Description                                                                 |
+|---------------------|--------------------|-----------------------------------------------------------------------------|
+| title               | Metadata           | Human-readable name of the schema                                          |
+| type                | Core               | Defines the data type (`string`, `object`, `array`, etc.)                  |
+| required            | Object             | List of required object properties                                         |
+| multipleOf          | Number             | Value must be a multiple of this number                                   |
+| maximum             | Number             | Maximum value (inclusive)                                                  |
+| exclusiveMaximum    | Number             | Maximum value (exclusive)                                                  |
+| minimum             | Number             | Minimum value (inclusive)                                                  |
+| exclusiveMinimum    | Number             | Minimum value (exclusive)                                                  |
+| maxLength           | String             | Maximum allowed string length                                              |
+| minLength           | String             | Minimum allowed string length                                              |
+| pattern             | String             | Regex pattern (ECMA-262) the string must match                             |
+| maxItems            | Array              | Maximum number of array elements                                           |
+| minItems            | Array              | Minimum number of array elements                                           |
+| uniqueItems         | Array              | All array elements must be unique                                          |
+| maxProperties       | Object             | Maximum number of object properties                                        |
+| minProperties       | Object             | Minimum number of object properties                                        |
+| enum                | Core               | Allowed set of exact values                                                |
+| const               | Core               | Value must exactly equal the specified value                               |
+| examples            | Metadata           | Array of example values                                                    |
+| if                  | Conditional        | Conditional schema: “if” branch                                            |
+| then                | Conditional        | Applied when `if` condition matches                                        |
+| else                | Conditional        | Applied when `if` condition does not match                                 |
+| readOnly            | Metadata           | Value is only used for reading (ignored in requests)                       |
+| writeOnly           | Metadata           | Value is only used for writing (ignored in responses)                      |
+| properties          | Object             | Named schemas for object properties                                        |
+| patternProperties   | Object             | Properties that match a regex key                                          |
+| additionalProperties| Object             | Schema or boolean for extra, unspecified properties                        |
+| additionalItems     | Array              | Schema/boolean for array items beyond `items` (tuple validation)           |
+| items               | Array / Schema     | Schema for array elements or tuple schemas                                  |
+| propertyNames       | Object             | Constraints applied to the names of object properties                      |
+| contains            | Array              | Array must contain at least one item matching the schema                   |
+| allOf               | Composition        | Must satisfy all listed schemas (logical AND)                              |
+| oneOf               | Composition        | Must satisfy exactly one schema                                            |
+| anyOf               | Composition        | Must satisfy at least one schema                                           |
+| not                 | Composition        | Must NOT satisfy the schema                                                |
+
+
 # Custom Extensions for RabbitMQ(ampq)
 
 prerequisite: All 11 custom extensions cannot be used simultaneously in one binding. They are divided into groups and depend on the channel type.
@@ -158,3 +198,4 @@ components:
         amqp:
           x-routing-key-source: "quote.state"  # can use
 ```
+Фынтсфзш
