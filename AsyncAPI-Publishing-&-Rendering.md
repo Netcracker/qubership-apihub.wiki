@@ -207,4 +207,172 @@ components:
         amqp:
           x-routing-key-source: "quote.state"  # can use
 ```
-Фынтсфзш
+# Endpoints Changed for AsyncAPI Support
+
+This document lists all API endpoints that were updated to support AsyncAPI 3.0 as a new API type. All endpoints that use the `{apiType}` path parameter now accept `asyncapi` as a valid value.
+
+## Operations Endpoints
+
+### 1. **GET** `/api/v2/packages/{packageId}/versions/{version}/{apiType}/operations`
+   - **Summary**: Get list of operations
+   - **Operation ID**: `getPackagesIdVersionsIdApiTypeOperations`
+   - **Changes**: 
+     - `{apiType}` parameter now accepts `asyncapi`
+     - Response schema updated to include `AsyncAPIOperation` in the `oneOf` list
+   - **Description**: Full list of operations without grouping by parent specification document. The result list depends on the API type.
+
+### 2. **GET** `/api/v2/packages/{packageId}/versions/{version}/{apiType}/operations/{operationId}`
+   - **Summary**: Get operation details
+   - **Operation ID**: `getPackagesIdVersionsIdApiTypeOperationsId`
+   - **Changes**: 
+     - `{apiType}` parameter now accepts `asyncapi`
+     - Response schema updated to include `AsyncAPIOperation` in the `oneOf` list
+   - **Description**: Operation's parameters and data. The result depends on the API type.
+
+### 3. **GET** `/api/v2/packages/{packageId}/versions/{version}/{apiType}/operations/{operationId}/changes`
+   - **Summary**: Single operation change log
+   - **Operation ID**: `getPackagesIdVersionsApiTypeOperationsIdChanges`
+   - **Changes**: 
+     - `{apiType}` parameter now accepts `asyncapi`
+   - **Description**: Get changes of one operation between current and previous published package version. The result depends on the API type.
+
+### 4. **GET** `/api/v2/packages/{packageId}/versions/{version}/{apiType}/operations/{operationId}/deprecatedItems`
+   - **Summary**: Deprecated items of single operation
+   - **Operation ID**: `getPackagesIdVersionsApiTypeOperationsIddeprecatedItems`
+   - **Changes**: 
+     - `{apiType}` parameter now accepts `asyncapi`
+   - **Description**: Get list of all deprecated items inside of the single operation.
+
+### 5. **GET** `/api/v2/packages/{packageId}/versions/{version}/{apiType}/operations/{operationId}/models/{modelName}/usages`
+   - **Summary**: List of operations with the same model
+   - **Operation ID**: `getPackagesIdVersionsApiTypeOperationsIdModelsModelName`
+   - **Changes**: 
+     - `{apiType}` parameter now accepts `asyncapi`
+   - **Description**: Get list of operations that have the same model.
+
+## Deprecated Operations Endpoints
+
+### 6. **GET** `/api/v2/packages/{packageId}/versions/{version}/{apiType}/deprecated`
+   - **Summary**: Get list of deprecated operations
+   - **Operation ID**: `getPackagesIdVersionsIdApiTypeDeprecations`
+   - **Changes**: 
+     - `{apiType}` parameter now accepts `asyncapi`
+     - Response schema updated to include `AsyncAPIOperationMeta` in the `oneOf` list
+   - **Description**: List of deprecated operations in the current version.
+
+## Export Endpoints
+
+### 7. **GET** `/api/v2/packages/{packageId}/versions/{version}/{apiType}/export/operations`
+   - **Summary**: Export operations to xlsx file
+   - **Operation ID**: `getPackagesIdVersionsIdApiTypeOperationsExport`
+   - **Changes**: 
+     - `{apiType}` parameter now accepts `asyncapi`
+   - **Description**: Export operations of specific API type.
+
+### 8. **GET** `/api/v2/packages/{packageId}/versions/{version}/{apiType}/export/operations/deprecated`
+   - **Summary**: Export deprecated operations to xlsx file
+   - **Operation ID**: `getPackagesIdVersionsIdApiTypeDeprecatedOperationsExport`
+   - **Changes**: 
+     - `{apiType}` parameter now accepts `asyncapi`
+   - **Description**: Export operations of specific API type.
+
+### 9. **GET** `/api/v3/packages/{packageId}/versions/{version}/{apiType}/export/changes`
+   - **Summary**: Export changes to xlsx file
+   - **Changes**: 
+     - `{apiType}` parameter now accepts `asyncapi`
+   - **Description**: Export changes between two compared package versions.
+
+## Changes/Changelog Endpoints
+
+### 10. **GET** `/api/v4/packages/{packageId}/versions/{version}/{apiType}/changes`
+   - **Summary**: Get list of changed operations
+   - **Operation ID**: `getPackagesIdVersionsIdApiTypeChangesV4`
+   - **Changes**: 
+     - `{apiType}` parameter now accepts `asyncapi`
+     - Response schema updated to include `AsyncAPIOperationInfoFromDifferentVersions` in the `oneOf` list for version comparison
+   - **Description**: Get changes between two compared package versions with details by operations. The result list depends on the API type.
+
+## Tags Endpoints
+
+### 11. **GET** `/api/v2/packages/{packageId}/versions/{version}/{apiType}/tags`
+   - **Summary**: Get list of operations tags
+   - **Operation ID**: `getPackagesIdVersionsIdApiTypeTags`
+   - **Changes**: 
+     - `{apiType}` parameter now accepts `asyncapi`
+   - **Description**: Get list of operations tags in one published version. The result list depends on the API type.
+
+## Operation Groups Endpoints
+
+### 12. **POST** `/api/v3/packages/{packageId}/versions/{version}/{apiType}/groups`
+   - **Summary**: Create manual operation group
+   - **Operation ID**: `PostPackageIdVersionApiTypeGroupsV3`
+   - **Changes**: 
+     - `{apiType}` parameter now accepts `asyncapi`
+   - **Description**: Create manual operation group. Manual groups can be created for both packages and dashboards. One group can contain operations of one API type only.
+
+### 13. **GET** `/api/v2/packages/{packageId}/versions/{version}/{apiType}/groups/{groupName}`
+   - **Summary**: Get list of operations for operation group
+   - **Changes**: 
+     - `{apiType}` parameter now accepts `asyncapi`
+   - **Description**: Get list of operations from operation group. The result list depends on the API type.
+
+### 14. **PATCH** `/api/v3/packages/{packageId}/versions/{version}/{apiType}/groups/{groupName}`
+   - **Summary**: Update parameters of operation group
+   - **Operation ID**: `patchPackageIdVersionApiTypeGroupName`
+   - **Changes**: 
+     - `{apiType}` parameter now accepts `asyncapi`
+   - **Description**: Update parameters of operations group.
+
+### 15. **GET** `/api/v1/packages/{packageId}/versions/{version}/{apiType}/groups/{groupName}/template`
+   - **Summary**: Get export template of operation group
+   - **Operation ID**: `getPackageIdVersionApiTypeGroupNameTemplate`
+   - **Changes**: 
+     - `{apiType}` parameter now accepts `asyncapi`
+   - **Note**: This feature is currently supported only for `apiType = rest`, but the parameter now accepts `asyncapi` for future compatibility.
+
+### 16. **GET** `/api/v3/packages/{packageId}/versions/{version}/{apiType}/groups/{groupName}/documents`
+   - **Summary**: Get list of documents for operation group
+   - **Changes**: 
+     - `{apiType}` parameter now accepts `asyncapi`
+   - **Description**: Get list of documents for operation group.
+
+### 17. **POST** `/api/v3/packages/{packageId}/versions/{version}/{apiType}/groups/{groupName}/publish`
+   - **Summary**: Publish operation group
+   - **Changes**: 
+     - `{apiType}` parameter now accepts `asyncapi`
+   - **Description**: Publish operation group.
+
+### 18. **GET** `/api/v3/packages/{packageId}/versions/{version}/{apiType}/groups/{groupName}/publish/{publishId}/status`
+   - **Summary**: Get publish status
+   - **Changes**: 
+     - `{apiType}` parameter now accepts `asyncapi`
+   - **Description**: Get status of publish operation.
+
+## Build/Export Group Endpoints
+
+### 19. **POST** `/api/v3/packages/{packageId}/versions/{version}/{apiType}/build/groups/{groupName}/buildType/{buildType}`
+   - **Summary**: Async document transformation
+   - **Changes**: 
+     - `{apiType}` parameter now accepts `asyncapi`
+   - **Note**: Document transformation is currently available only for `apiType = REST`, but the parameter now accepts `asyncapi` for future compatibility.
+   - **Description**: Async task for document transformation. Document transformation is required for exporting operations group.
+
+### 20. **GET** `/api/v3/packages/{packageId}/versions/{version}/{apiType}/export/groups/{groupName}/buildType/{buildType}`
+   - **Summary**: Get export file
+   - **Changes**: 
+     - `{apiType}` parameter now accepts `asyncapi`
+   - **Note**: Export is currently available only for `apiType = REST`, but the parameter now accepts `asyncapi` for future compatibility.
+   - **Description**: Get export file for operation group.
+
+## Summary
+
+**Total Endpoints Changed**: 20
+
+All endpoints that use the `{apiType}` path parameter now accept `asyncapi` as a valid value alongside `rest`, `graphql`, and `protobuf`. The response schemas for operation-related endpoints have been updated to include AsyncAPI-specific schemas:
+
+- `AsyncAPIOperation` - for operation details
+- `AsyncAPIOperationMeta` - for operation metadata (action, channel, protocol, tags)
+- `AsyncAPIOperationInfoFromDifferentVersions` - for version comparison
+
+Note: Some endpoints (like template export and build/export group operations) currently have functional limitations that restrict them to REST API type only, but the parameter validation has been updated to accept `asyncapi` for future compatibility.
+
