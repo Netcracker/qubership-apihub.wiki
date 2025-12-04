@@ -4,18 +4,19 @@ This design document describes the implementation of Async API 3.0 specification
 
 # Scope:  
 
-<table><tr><td>Page/Functionality</td><td>Scope</td><td>Out of Scope</td></tr><tr><td>Overview Tab</td><td>·Display AsyncAPI Operations</td><td>·AsyncAPI Validation</td></tr><tr><td>API Operations Tab</td><td>·Display AsyncAPI operations in operations list
-·Filter by protocol (Kafka/AMQP)
-·Display action badges (send/receive)
-·Display protocol column
-·Display custom metadata</td><td></td></tr><tr><td>API Changes Tab</td><td></td><td>Out of scope</td></tr><tr><td>Deprecated Tab</td><td></td><td>Out of scope</td></tr><tr><td>API Quality</td><td></td><td>Out of scope</td></tr><tr><td>Documents Tab</td><td>·Display Document Overview Page
-·Display Document Operation Page
-·Support Export with File Formats(YAML/JSON)
-·Support Export with AsyncAPI Extensions (Preserve/Remove Extensions)</td><td>·Support Export with File Formats(Interactive HTML)
-·Preview(stoplight)
-·Copy Public link to source
-·Copy page template</td></tr><tr><td>Package Settings</td><td>·Support all Tabs(except API Specific Configuration)</td><td>·API Specific Configuration(applicable only for REST API)</td></tr><tr><td>Global Search</td><td>·Support &quot;AsyncAPI&quot; option to API type filter
-·Search AsyncAPI operations</td><td>·Advanced search filters specific to AsyncAPI(API specific params)</td></tr></table>
+<table><tr><td>Page/Functionality</td><td>Scope</td><td>Out of Scope</td></tr><tr><td>Overview Tab</td><td>·Display AsyncAPI Operations</td><td>·AsyncAPI Validation</td></tr><tr><td>API Operations Tab</td><td>Display AsyncAPI operations in operations list
+Filter by protocol (Kafka/AMQP)
+Display action badges (send/receive)
+Display protocol column
+Display custom metadata</td><td></td></tr><tr><td>API Changes Tab</td><td></td><td>Out of scope</td></tr><tr><td>Deprecated Tab</td><td></td><td>Out of scope</td></tr><tr><td>API Quality</td><td></td><td>Out of scope</td></tr><tr><td>Documents Tab</td><td>·Display Document Overview Page
+Display Document Operation Page
+Support Export with File Formats(YAML/JSON)
+</td><td>Support Export with File Formats(Interactive HTML)
+Support Export with AsyncAPI Extensions (Preserve/Remove Extensions)
+Preview(stoplight)
+Copy Public link to source
+Copy page template</td></tr><tr><td>Package Settings</td><td>·Support all Tabs(except API Specific Configuration)</td><td>·API Specific Configuration(applicable only for REST API)</td></tr><tr><td>Global Search</td><td>·Support &quot;AsyncAPI&quot; option to API type filter
+Search AsyncAPI operations</td><td>Advanced search filters specific to AsyncAPI(API specific params)</td></tr></table>
 
 # Description:
 
