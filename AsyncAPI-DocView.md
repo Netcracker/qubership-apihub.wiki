@@ -29,4 +29,4 @@
 | `channels.<?>.bindings.amqp.exchange.x-channel-bindings` | `same as above` | `no` | `same as above` |
 | `components.<?>.messages.<?>.bindings.amqp.x-routing-key-source` | `String` | `no` | Document what is used as routing-key when message is published.<br><br>**Example:** `quote.state` |
 
-
+# Mockups
