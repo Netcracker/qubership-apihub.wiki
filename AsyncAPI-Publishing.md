@@ -1,378 +1,70 @@
-# Summary:
-
-This design document describes the implementation of Async API 3.0 specification support and rendering in APIHUB Portal. The feature adds support for rendering Async API 3.0 specifications, with initial support limited to two protocols: Kafka and RabbitMQ (AMQP).
-
-# Scope:  
-
-<table><tr><td>Page/Functionality</td><td>Scope</td><td>Out of Scope</td></tr><tr><td>Overview Tab</td><td>·Display AsyncAPI Operations</td><td>·AsyncAPI Validation</td></tr><tr><td>API Operations Tab</td><td>Display AsyncAPI operations in operations list
-Filter by protocol (Kafka/AMQP)
-Display action badges (send/receive)
-Display protocol column
-Display custom metadata</td><td></td></tr><tr><td>API Changes Tab</td><td></td><td>Out of scope</td></tr><tr><td>Deprecated Tab</td><td></td><td>Out of scope</td></tr><tr><td>API Quality</td><td></td><td>Out of scope</td></tr><tr><td>Documents Tab</td><td>·Display Document Overview Page
-Display Document Operation Page
-Support Export with File Formats(YAML/JSON)
-</td><td>Support Export with File Formats(Interactive HTML)
-Support Export with AsyncAPI Extensions (Preserve/Remove Extensions)
-Preview(stoplight)
-Copy Public link to source
-Copy page template</td></tr><tr><td>Package Settings</td><td>·Support all Tabs(except API Specific Configuration)</td><td>·API Specific Configuration(applicable only for REST API)</td></tr><tr><td>Global Search</td><td>·Support &quot;AsyncAPI&quot; option to API type filter
-Search AsyncAPI operations</td><td>Advanced search filters specific to AsyncAPI(API specific params)</td></tr></table>
-
-# Description:
-
-## Support AsyncAPI in Package Version Tabs  
-
-<table><tr><td></td><td>Description</td><td>Mockup</td><td>API</td></tr><tr><td>1</td><td>Package Settings
-·remove "API Specific Configuration" tab
-·API Specific Configuration is not applicable to AsyncAPI specifications</td><td>[Figma
-link]</td><td></td></tr><tr><td>2</td><td>Overview Tab → Summary
-·add "AsyncAPI Operations" section
-○Default order: 1. REST API Operations, 2. PgphQL Operations, 3. AsyncAPI Operations
-·remove "Compare" button from header
-·remove "AsyncAPI Validation" table
-○Table shall not be displayed for AsyncAPI operation type</td><td>[Figma
-link]</td><td></td></tr><tr><td>3</td><td>Overview Tab → Group → Create Manual Group
-·add "AsyncAPI" option to "API Type" dropdown field
-·User can select "AsyncAPI" when creating a new manual group for AsyncAPI operations</td><td>[Figma
-link]</td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td>4</td><td>API Operations Tab
-• Update operations table columns for Async API (Name/Path, Protocol)
-• Add "Protocol" column to general filters</td><td>[Figma
-link]</td><td></td></tr><tr><td>5</td><td>API Operations Tab → API Type Selector:
-• add "AsyncAPI" option to API type dropdown
-• Default order: 1. REST, 2. GraphQL, 3. AsyncAPI</td><td>[Figma
-link]</td><td></td></tr><tr><td>6</td><td>Documents Tab:
-• add AsyncAPI document type with AsyncAPI icon</td><td>[Figma
-link]</td><td></td></tr><tr><td>7</td><td>Documents Tab → Operations View:
-• add updated Operations View(Protocol column, new path)</td><td>[Figma
-link]</td><td></td></tr><tr><td>8</td><td>Global Search:
-• add "AsyncAPI" option to API type filter
-○ Default order: 1. REST, 2. GraphQL, 3. AsyncAPI</td><td>[Figma
-link]</td><td></td></tr></table>
-
-## Rendering AsyncAPI in DocView
-### AsyncAPI 3.0 vs OpenAPI 3.0
-
-<img width="397" height="1035" alt="asyncapi-3-0-vs-oas3-0" src="https://github.com/user-attachments/assets/73bc1bfc-be85-496e-a406-3694c504b99c" />
-
-## AsyncAPI 3.0 Elements Using JSON Schema  
-
-<table><tr><td>Element Path</td><td>Type</td><td>Description</td><td>Usage in Rendering</td></tr><tr><td>MESSAGE PAYLOAD</td><td></td><td></td><td></td></tr><tr><td>message/payload</td><td>SchemaObject or any</td><td>JSON Schema for message payload</td><td>Main data schema for the message
-Analogous to Request Body in OpenAPI
-Render via JsonSchemaViewer</td></tr><tr><td>operations.{operationName}.message/payload</td><td>SchemaObject or any</td><td>Operation payload</td><td>Message payload for the operation</td></tr><tr><td>channels.{channelName}.messages.{messageName}.payload</td><td>SchemaObject or any</td><td>Channel message payload</td><td>Message payload in the channel</td></tr><tr><td>components/messages.{messageName}.payload</td><td>SchemaObject or any</td><td>Payload in message definition</td><td>Reusable payload</td></tr><tr><td>MESSAGE HEADERS</td><td></td><td></td><td></td></tr><tr><td>message Headers</td><td>SchemaObject or ReferenceObject</td><td>JSON Schema for message headers</td><td>Message headers schema
-Analogous to Request Headers in OpenAPI
-Render via JsonSchemaViewer</td></tr><tr><td>operations.{operationName}.message Headers</td><td>SchemaObject or ReferenceObject</td><td>Operation headers</td><td>Message headers for the operation</td></tr><tr><td>channels.{channelName}.messages.{messageName}.headers</td><td>SchemaObject or ReferenceObject</td><td>Channel message headers</td><td>Message headers in the channel</td></tr><tr><td>components/messages.{messageName}.headers</td><td>SchemaObject or ReferenceObject</td><td>Headers in message definition</td><td>Reusable headers</td></tr><tr><td>components.messageTraits.{traitName}.headers</td><td>SchemaObject or ReferenceObject</td><td>Headers from message trait</td><td>Headers from trait (applied to messages)</td></tr><tr><td>CHANNEL PARAMETERS</td><td></td><td></td><td></td></tr><tr><td>channels.{channelName}.parameters.{paramName}.schema</td><td>SchemaObject</td><td>JSON Schema for channel parameter</td><td>Channel parameter schema
-Analogous to Path Parameters in OpenAPI
-Render via JsonSchemaViewer</td></tr><tr><td>components.params.{paramName}.schema</td><td>SchemaObject</td><td>JSON Schema for parameter in components</td><td>Reusable parameter schema
-Render via JsonSchemaViewer</td></tr><tr><td>COMPONENTS SCHEMAS</td><td></td><td></td><td></td></tr><tr><td>components}schemas.{schemaName}</td><td>SchemaObject</td><td>Reusable JSON Schema</td><td>Reusable schemas
-Analogous to components.schemas in OpenAPI
-Render via JsonSchemaViewer )</td></tr></table>
-
-# Asyncapi Properties in JSON Schema
-| Keyword             | Category           | Description                                                                 |
-|---------------------|--------------------|-----------------------------------------------------------------------------|
-| title               | Metadata           | Human-readable name of the schema                                          |
-| type                | Core               | Defines the data type (`string`, `object`, `array`, etc.)                  |
-| required            | Object             | List of required object properties                                         |
-| multipleOf          | Number             | Value must be a multiple of this number                                   |
-| maximum             | Number             | Maximum value (inclusive)                                                  |
-| exclusiveMaximum    | Number             | Maximum value (exclusive)                                                  |
-| minimum             | Number             | Minimum value (inclusive)                                                  |
-| exclusiveMinimum    | Number             | Minimum value (exclusive)                                                  |
-| maxLength           | String             | Maximum allowed string length                                              |
-| minLength           | String             | Minimum allowed string length                                              |
-| pattern             | String             | Regex pattern (ECMA-262) the string must match                             |
-| maxItems            | Array              | Maximum number of array elements                                           |
-| minItems            | Array              | Minimum number of array elements                                           |
-| uniqueItems         | Array              | All array elements must be unique                                          |
-| maxProperties       | Object             | Maximum number of object properties                                        |
-| minProperties       | Object             | Minimum number of object properties                                        |
-| enum                | Core               | Allowed set of exact values                                                |
-| const               | Core               | Value must exactly equal the specified value                               |
-| examples            | Metadata           | Array of example values                                                    |
-| if                  | Conditional        | Conditional schema: “if” branch                                            |
-| then                | Conditional        | Applied when `if` condition matches                                        |
-| else                | Conditional        | Applied when `if` condition does not match                                 |
-| readOnly            | Metadata           | Value is only used for reading (ignored in requests)                       |
-| writeOnly           | Metadata           | Value is only used for writing (ignored in responses)                      |
-| properties          | Object             | Named schemas for object properties                                        |
-| patternProperties   | Object             | Properties that match a regex key                                          |
-| additionalProperties| Object             | Schema or boolean for extra, unspecified properties                        |
-| additionalItems     | Array              | Schema/boolean for array items beyond `items` (tuple validation)           |
-| items               | Array / Schema     | Schema for array elements or tuple schemas                                  |
-| propertyNames       | Object             | Constraints applied to the names of object properties                      |
-| contains            | Array              | Array must contain at least one item matching the schema                   |
-| allOf               | Composition        | Must satisfy all listed schemas (logical AND)                              |
-| oneOf               | Composition        | Must satisfy exactly one schema                                            |
-| anyOf               | Composition        | Must satisfy at least one schema                                           |
-| not                 | Composition        | Must NOT satisfy the schema                                                |
-
-## Difference between OpenAPI
-| AsyncAPI-specific keyword | Exists in JSON Schema? | Exists in OpenAPI 3.1?                                      |
-|---------------------------|-------------------------|--------------------------------------------------------------|
-| discriminator             | ✖                       | ✔ (semantics differ in OAS 3.0 but fully compatible in 3.1) |
-| externalDocs              | ✖                       | ✔                                                            |
-| deprecated                | ✖                       | ✔                                                            |
-| x-* extensions            | Partially               | ✔                                                            |
-
-
-# Custom Extensions for RabbitMQ(ampq)
-
-prerequisite: All 11 custom extensions cannot be used simultaneously in one binding. They are divided into groups and depend on the channel type.
-
-## Usage Structure
-
-Key Point: The is Field in bindings.amqp
-
-In AsyncAPI 3.0 for AMQP channel binding, there is a mandatory field that determines the channel type:
-
-- is: queue  $\rightarrow$  channel is a queue (Queue)  
-- is:routingKey  $\rightarrow$  channel is an exchange (Exchange)
-
-This means that properties for queue and exchange are mutually exclusive - they cannot be used together in one channel.
-
-## Custom Extensions Groups
-
-### Group 1: Queue Properties (used only if is: queue)
-
-All properties in this group can be used together in one channel with is: queue:
-
-<table><tr><td>#</td><td>Custom Extension</td><td>Format</td><td>Description</td></tr><tr><td>1</td><td>channels.&lt;&gt;.bindings.amqp.queue.x-dead-letter</td><td>boolean</td><td>Set to true for DLQ</td></tr><tr><td>2</td><td>channels.&lt;&gt;.bindings.amqp.queue.x-exported</td><td>boolean</td><td>BG functionality for exporting messages between RabbitMQ VHosts</td></tr><tr><td>3</td><td>channels.&lt;&gt;.bindings.amqp.queue.x-type</td><td>String</td><td>Queue type, e.g., quorum</td></tr><tr><td>4</td><td>channels.&lt;&gt;.bindings.amqp.queue.x-auto-delete</td><td>boolean</td><td>Auto-delete attribute for queue</td></tr><tr><td>5</td><td>channels.&lt;&gt;.bindings.amqp.queue.x-channel-bindings</td><td>Array of objects with the following fields: 
-• channelAddress - mandatory 
-•routingKey - optional</td><td>List of relations between RabbitMQ Queue&#x27;s and Exchanges or between Exchanges only. 
-Example: 
-x-channel-bindings: 
-- { channelAddress: &quot;quote_state_change_exchange_v1&quot;, routingKey: &quot;INProgress&quot; } 
-- { channelAddress: &quot;some-exchange-name&quot; } 
-Note: 
-• Here channelAddress is a source channel for the message routing and current channel is a destination.</td></tr></table>
-
-**Example:**
-
-```yaml
-channels:
-  my-queue:
-    bindings:
-      amqp:
-        is: queue  # ← determines this is a queue
-        queue:
-          x-dead-letter: true      # can use
-          x-exported: true          # can use
-          x-type: quorum            # can use
-          x-auto-delete: false      # can use
-          x-channel-bindings: [...] # can use
-```
-
-### Group 2: Exchange Properties (used only if is:routingKey)
-
-All properties in this group can be used together in one channel with is:routingKey:
-
-<table><tr><td>#</td><td>Custom Extension</td><td>Format</td><td>Description</td></tr><tr><td>6</td><td>channels.&lt;&gt;.bindings.amqp.exchange.x-dead-letter</td><td>boolean</td><td>Set to true for DLX</td></tr><tr><td>7</td><td>channels.&lt;&gt;.bindings.amqp.exchange.x-type</td><td>String</td><td>Exchange type: fanout, topic, or direct</td></tr><tr><td>8</td><td>channels.&lt;&gt;.bindings.amqp.exchange.x-auto-delete</td><td>boolean</td><td>Auto-delete attribute for exchange</td></tr><tr><td>9</td><td>channels.&lt;&gt;.bindings.amqp.exchange.x-exclusive</td><td>boolean</td><td>Exclusive attribute for exchange</td></tr><tr><td rowspan="2">10</td><td rowspan="2">channels.&lt;&gt;.bindings.amqp.exchange.x-channel-bindings</td><td rowspan="2">Array of objects with the following fields:
-• channelAddress - mandatory
-•routingKey - optional</td><td>List of relations between RabbitMQ Queue&#x27;s and Exchanges or between Exchanges only.
-Example:
-x-channel-bindings:
-- { channelAddress: &quot;quote_state_change_exchange_v1&quot;, routingKey: &quot;INProgress&quot; }
-- { channelAddress: &quot;some-exchange-name&quot; }</td></tr><tr><td>Note:
-• Here channelAddress is a source channel for the message routing and current channel is a destination.</td></tr></table>
-
-**Example:**
-
-```yaml
-channels:
-  my-exchange:
-    bindings:
-      amqp:
-        is: routingKey  # ← determines this is an exchange
-        exchange:
-          x-dead-letter: true      # can use
-          x-type: fanout            # can use
-          x-auto-delete: false      # can use
-          x-exclusive: false        # can use
-          x-channel-bindings: [...] # can use
-```
-
-### Group 3: Message Properties (independent of channel type)
-
-<table><tr><td>#</td><td>Custom Extension</td><td>Format</td><td>Description</td></tr><tr><td>11</td><td>components/messages.&lt;&gt;.bindings.amqp.x-routing-key-source</td><td>String</td><td>Document what is used as routing-key when message is published. Example: quote.state</td></tr></table>
-
-Used in message definition and does not depend on channel type.
-
-**Example:**
-
-```yaml
-components:
-  messages:
-    MyMessage:
-      bindings:
-        amqp:
-          x-routing-key-source: "quote.state"  # can use
-```
-# Endpoints Changed for AsyncAPI Support
-
-This document lists all API endpoints that were updated to support AsyncAPI 3.0 as a new API type. All endpoints that use the `{apiType}` path parameter now accept `asyncapi` as a valid value.
-
-## Operations Endpoints
-
-### 1. **GET** `/api/v2/packages/{packageId}/versions/{version}/{apiType}/operations`
-   - **Summary**: Get list of operations
-   - **Operation ID**: `getPackagesIdVersionsIdApiTypeOperations`
-   - **Changes**: 
-     - `{apiType}` parameter now accepts `asyncapi`
-     - Response schema updated to include `AsyncAPIOperation` in the `oneOf` list
-   - **Description**: Full list of operations without grouping by parent specification document. The result list depends on the API type.
-
-### 2. **GET** `/api/v2/packages/{packageId}/versions/{version}/{apiType}/operations/{operationId}`
-   - **Summary**: Get operation details
-   - **Operation ID**: `getPackagesIdVersionsIdApiTypeOperationsId`
-   - **Changes**: 
-     - `{apiType}` parameter now accepts `asyncapi`
-     - Response schema updated to include `AsyncAPIOperation` in the `oneOf` list
-   - **Description**: Operation's parameters and data. The result depends on the API type.
-
-### 3. **GET** `/api/v2/packages/{packageId}/versions/{version}/{apiType}/operations/{operationId}/changes`
-   - **Summary**: Single operation change log
-   - **Operation ID**: `getPackagesIdVersionsApiTypeOperationsIdChanges`
-   - **Changes**: 
-     - `{apiType}` parameter now accepts `asyncapi`
-   - **Description**: Get changes of one operation between current and previous published package version. The result depends on the API type.
-
-### 4. **GET** `/api/v2/packages/{packageId}/versions/{version}/{apiType}/operations/{operationId}/deprecatedItems`
-   - **Summary**: Deprecated items of single operation
-   - **Operation ID**: `getPackagesIdVersionsApiTypeOperationsIddeprecatedItems`
-   - **Changes**: 
-     - `{apiType}` parameter now accepts `asyncapi`
-   - **Description**: Get list of all deprecated items inside of the single operation.
-
-### 5. **GET** `/api/v2/packages/{packageId}/versions/{version}/{apiType}/operations/{operationId}/models/{modelName}/usages`
-   - **Summary**: List of operations with the same model
-   - **Operation ID**: `getPackagesIdVersionsApiTypeOperationsIdModelsModelName`
-   - **Changes**: 
-     - `{apiType}` parameter now accepts `asyncapi`
-   - **Description**: Get list of operations that have the same model.
-
-## Deprecated Operations Endpoints
-
-### 6. **GET** `/api/v2/packages/{packageId}/versions/{version}/{apiType}/deprecated`
-   - **Summary**: Get list of deprecated operations
-   - **Operation ID**: `getPackagesIdVersionsIdApiTypeDeprecations`
-   - **Changes**: 
-     - `{apiType}` parameter now accepts `asyncapi`
-     - Response schema updated to include `AsyncAPIOperationMeta` in the `oneOf` list
-   - **Description**: List of deprecated operations in the current version.
-
-## Export Endpoints
-
-### 7. **GET** `/api/v2/packages/{packageId}/versions/{version}/{apiType}/export/operations`
-   - **Summary**: Export operations to xlsx file
-   - **Operation ID**: `getPackagesIdVersionsIdApiTypeOperationsExport`
-   - **Changes**: 
-     - `{apiType}` parameter now accepts `asyncapi`
-   - **Description**: Export operations of specific API type.
-
-### 8. **GET** `/api/v2/packages/{packageId}/versions/{version}/{apiType}/export/operations/deprecated`
-   - **Summary**: Export deprecated operations to xlsx file
-   - **Operation ID**: `getPackagesIdVersionsIdApiTypeDeprecatedOperationsExport`
-   - **Changes**: 
-     - `{apiType}` parameter now accepts `asyncapi`
-   - **Description**: Export operations of specific API type.
-
-### 9. **GET** `/api/v3/packages/{packageId}/versions/{version}/{apiType}/export/changes`
-   - **Summary**: Export changes to xlsx file
-   - **Changes**: 
-     - `{apiType}` parameter now accepts `asyncapi`
-   - **Description**: Export changes between two compared package versions.
-
-## Changes/Changelog Endpoints
-
-### 10. **GET** `/api/v4/packages/{packageId}/versions/{version}/{apiType}/changes`
-   - **Summary**: Get list of changed operations
-   - **Operation ID**: `getPackagesIdVersionsIdApiTypeChangesV4`
-   - **Changes**: 
-     - `{apiType}` parameter now accepts `asyncapi`
-     - Response schema updated to include `AsyncAPIOperationInfoFromDifferentVersions` in the `oneOf` list for version comparison
-   - **Description**: Get changes between two compared package versions with details by operations. The result list depends on the API type.
-
-## Tags Endpoints
-
-### 11. **GET** `/api/v2/packages/{packageId}/versions/{version}/{apiType}/tags`
-   - **Summary**: Get list of operations tags
-   - **Operation ID**: `getPackagesIdVersionsIdApiTypeTags`
-   - **Changes**: 
-     - `{apiType}` parameter now accepts `asyncapi`
-   - **Description**: Get list of operations tags in one published version. The result list depends on the API type.
-
-## Operation Groups Endpoints
-
-### 12. **POST** `/api/v3/packages/{packageId}/versions/{version}/{apiType}/groups`
-   - **Summary**: Create manual operation group
-   - **Operation ID**: `PostPackageIdVersionApiTypeGroupsV3`
-   - **Changes**: 
-     - `{apiType}` parameter now accepts `asyncapi`
-   - **Description**: Create manual operation group. Manual groups can be created for both packages and dashboards. One group can contain operations of one API type only.
-
-### 13. **GET** `/api/v2/packages/{packageId}/versions/{version}/{apiType}/groups/{groupName}`
-   - **Summary**: Get list of operations for operation group
-   - **Changes**: 
-     - `{apiType}` parameter now accepts `asyncapi`
-   - **Description**: Get list of operations from operation group. The result list depends on the API type.
-
-### 14. **PATCH** `/api/v3/packages/{packageId}/versions/{version}/{apiType}/groups/{groupName}`
-   - **Summary**: Update parameters of operation group
-   - **Operation ID**: `patchPackageIdVersionApiTypeGroupName`
-   - **Changes**: 
-     - `{apiType}` parameter now accepts `asyncapi`
-   - **Description**: Update parameters of operations group.
-
-### 15. **GET** `/api/v1/packages/{packageId}/versions/{version}/{apiType}/groups/{groupName}/template`
-   - **Summary**: Get export template of operation group
-   - **Operation ID**: `getPackageIdVersionApiTypeGroupNameTemplate`
-   - **Changes**: 
-     - `{apiType}` parameter now accepts `asyncapi`
-   - **Note**: This feature is currently supported only for `apiType = rest`, but the parameter now accepts `asyncapi` for future compatibility.
-
-### 16. **GET** `/api/v3/packages/{packageId}/versions/{version}/{apiType}/groups/{groupName}/documents`
-   - **Summary**: Get list of documents for operation group
-   - **Changes**: 
-     - `{apiType}` parameter now accepts `asyncapi`
-   - **Description**: Get list of documents for operation group.
-
-### 17. **POST** `/api/v3/packages/{packageId}/versions/{version}/{apiType}/groups/{groupName}/publish`
-   - **Summary**: Publish operation group
-   - **Changes**: 
-     - `{apiType}` parameter now accepts `asyncapi`
-   - **Description**: Publish operation group.
-
-### 18. **GET** `/api/v3/packages/{packageId}/versions/{version}/{apiType}/groups/{groupName}/publish/{publishId}/status`
-   - **Summary**: Get publish status
-   - **Changes**: 
-     - `{apiType}` parameter now accepts `asyncapi`
-   - **Description**: Get status of publish operation.
-
-## Build/Export Group Endpoints
-
-### 19. **POST** `/api/v3/packages/{packageId}/versions/{version}/{apiType}/build/groups/{groupName}/buildType/{buildType}`
-   - **Summary**: Async document transformation
-   - **Changes**: 
-     - `{apiType}` parameter now accepts `asyncapi`
-   - **Note**: Document transformation is currently available only for `apiType = REST`, but the parameter now accepts `asyncapi` for future compatibility.
-   - **Description**: Async task for document transformation. Document transformation is required for exporting operations group.
-
-### 20. **GET** `/api/v3/packages/{packageId}/versions/{version}/{apiType}/export/groups/{groupName}/buildType/{buildType}`
-   - **Summary**: Get export file
-   - **Changes**: 
-     - `{apiType}` parameter now accepts `asyncapi`
-   - **Note**: Export is currently available only for `apiType = REST`, but the parameter now accepts `asyncapi` for future compatibility.
-   - **Description**: Get export file for operation group.
-
-## Summary
-
-**Total Endpoints Changed**: 20
-
-All endpoints that use the `{apiType}` path parameter now accept `asyncapi` as a valid value alongside `rest`, `graphql`, and `protobuf`. The response schemas for operation-related endpoints have been updated to include AsyncAPI-specific schemas:
-
-- `AsyncAPIOperation` - for operation details
-- `AsyncAPIOperationMeta` - for operation metadata (action, channel, protocol, tags)
-- `AsyncAPIOperationInfoFromDifferentVersions` - for version comparison
-
-Note: Some endpoints (like template export and build/export group operations) currently have functional limitations that restrict them to REST API type only, but the parameter validation has been updated to accept `asyncapi` for future compatibility.
+## Summary:
+
+This design document describes the implementation of AsyncAPI 3.0 specification support and rendering in APIHUB Portal.
+
+### Assumptions
+- **API Operation (AsyncAPI).** For AsyncAPI, the term *API Operation* denotes the combination of three entities: **channels**, **messages**, and **operations**.
+- **API Changes tab** and **API Quality tab** are out of scope for this document (handled by separate stories).
+
+## Scope
+
+| Page / Functionality | Scope | Out of Scope |
+|---------------------|--------|--------------|
+| **Overview Tab** | • Summary<br>• Activity history<br>• Revision history | • Groups |
+| **Operation Tab** | • Filters<br>• List of operations(Messages)<br>• List view<br>• Detailed view | • Export operations to Excel |
+| **API Changes Tab** | — | Out of Scope |
+| **Deprecated Tab** | Same as in Operation Tab, but with deprecated badges (filters, list of deprecated operations, list view, detailed view). | • Export operations to Excel |
+| **API Quality Tab** | — | Out of Scope |
+| **Documents Tab** | • Overview tab<br>• View operations tab<br>• Export<br>• Copy public link to source<br>• Copy page template | • Preview (Stoplight)<br>• Export with extensions settings (preserve/remove extensions) |
+
+---
+
+## Overview Tab
+
+| Description | Mockups | API |
+|-------------|---------|-----|
+| **Summary.** If the user opens the Summary page, the system shall display a summary of the AsyncAPI package version, including: (1) total number of operations, (2) number of deprecated operations, (3) number of no-BWC operations. | [Figma — Overview Tab](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=582-184237&t=NUPTVADeEiamTjnS-1) | |
+| **Activity history.** If the user opens the Activity history tab, the system shall provide the ability to view a list of actions performed by users on the current package. | | |
+| **Revision history.** If the user opens the Revision history tab, the system shall provide the ability to view information about all revisions of the current package. | | |
+
+---
+
+## API Operation (Messages) Tab
+
+| Description | Mockups | API |
+|-------------|---------|-----|
+| **Filters.**<br><br>If the user is on the API Operation (Messages) tab, the system shall display filters on the left sidebar.<br><br>The filters shall consist of:<br>• Filter by Audience<br>• Filter by Protocol<br>• Filter by API Kind<br>• Filter by Channel<br><br>Filter by Channel shall show a list of all channels in the current package version and shall allow the user to filter the list of messages by selected channel(s).<br><br>If the user clicks the filter button (to the right of "Search operations"), the system shall collapse or expand the filters sidebar. | [Figma — Operation List View](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=582-170140&t=NUPTVADeEiamTjnS-1) | |
+| **Main list of operations (messages) — List View.**<br><br>If the user is on the API Operation (Messages) tab, the system shall display the main list of all messages by default in List View.<br><br>The table shall have the following columns:<br>• **Messages** — Message title, operation action (send or receive), and channel address<br>• **Channel** — the channel in which the message is defined<br>• **Protocol** — the protocol used by the message in the channel<br>• **API Kind** — the kind of the message (from extension; see extensions section below)<br>• **Audience** — the audience of the message (from extension) | [Figma — Operation List View](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=582-170140&t=NUPTVADeEiamTjnS-1) | |
+| **Main list of operations (messages) — Detailed View.**<br><br>If the user switches to Detailed View (via the Detailed View button), the system shall display the screen in two parts:<br>• On the left — only the data from the Messages column (message title, operation action, and channel address)<br>• On the right — the Doc View for the selected message<br><br>The filters sidebar shall remain in place and unchanged. | [Figma — Operation Detailed View](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=586-33325&t=NUPTVADeEiamTjnS-1) | |
+| **Search operations.**<br><br>If the user enters text in the Search operations field, the system shall filter the list of messages by message name so that the user can find the required message. | [Figma — Operation List View](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=582-170140&t=NUPTVADeEiamTjnS-1) | |
+
+---
+
+## Deprecated Tab
+
+| Description | Mockups | API |
+|-------------|---------|-----|
+| **Filters.**<br><br>The system shall behave the same as described for the API Operation (Messages) tab: filters on the left sidebar (Filter by Audience, Filter by Protocol, Filter by API Kind, Filter by Channel), with the ability to collapse or expand the filters sidebar via the filter button. | [Figma — Deprecated Tab](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=582-185562&t=NUPTVADeEiamTjnS-1) | |
+| **Main list of API operations (messages).**<br><br>The system shall behave the same as described for the API Operation (Messages) tab (list of messages with table columns: Messages, Channel, Protocol, API Kind, Audience).<br><br>If a message or channel is deprecated, the system shall display a yellow **deprecated** badge next to the message title or in the Channel column under the channel title, as defined in the Deprecated logic below. | [Figma — Deprecated Tab](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=582-185562&t=NUPTVADeEiamTjnS-1) | |
+| **Deprecated logic.**<br><br>In AsyncAPI 3.0 there is no native `deprecated: true/false` for channels and messages; it exists only for Schema Object and Operation Object. Deprecated state is expressed via extensions (see the list of extensions below).<br><br>• **Message deprecated.** If the user marks a message as deprecated via the extension `components.messages.<?>.x-deprecated`, the entire message shall be treated as deprecated. The system shall display a yellow **deprecated** badge to the right of the message title.<br><br>• **Channel deprecated.** If the user marks a channel as deprecated via the extension `channels.<?>.x-deprecated`, that channel and all messages within it shall be treated as deprecated. The system shall display a yellow **deprecated** badge in the Channel column, under the channel title only. The system shall not duplicate the deprecated badge on every message row that belongs to the deprecated channel. | [Figma — Deprecated Tab](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=582-185562&t=NUPTVADeEiamTjnS-1) | |
+| **Deprecated in Doc View.**<br><br>If the user opens a message and the message is deprecated, the system shall open Doc View and display a yellow **deprecated** badge to the right of the Message title in the Doc View header. | [Figma — Deprecated in Doc View](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=582-185573&t=NUPTVADeEiamTjnS-1) | |
+
+---
+
+
+## Documents Tab
+
+| Description | Mockups | API |
+|-------------|---------|-----|
+| **List of documents.**<br><br>If the user selects the Documents tab, the system shall display a page consisting of a left sidebar and a main content area.<br><br>The system shall display in the left sidebar a list of all documents in the current package version. AsyncAPI documents shall be shown with a specific purple icon.<br><br>Above the list of documents, the system shall display a "Search" field. If the user enters text in Search, the system shall allow the user to search by name for documents in the current package version. | [Figma — Documents Tab, List & Overview](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=594-24195&t=NUPTVADeEiamTjnS-1) | |
+| **Overview tab view (default).**<br><br>By default, the main content area shall open in Overview tab view.<br><br>The system shall display information from the selected AsyncAPI document taken from the specification **info** section: version, title, and description.<br><br>If the user selects a different document from the list, the system shall update the main content area and display the overview for the newly selected document. | [Figma — Documents Tab, List & Overview](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=594-24195&t=NUPTVADeEiamTjnS-1) | |
+| **Operations tab view.**<br><br>If the user switches to the Operations tab view, the system shall display all operations (messages) for the document currently selected from the list.<br><br>The structure of the messages table (columns: Messages, Channel, Protocol, API Kind, Audience) shall be the same as in the API Operation (Messages) tab. | [Figma — Documents Tab, Operations View](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=592-41924&t=NUPTVADeEiamTjnS-1) | |
+| **More functionality.**<br><br>If the user clicks the "More" button, the system shall display additional options:<br><br>• **Export.** If the user selects Export, the system shall open an export settings modal. The modal shall offer:<br>– File format: JSON or YAML<br>After the user selects the format and clicks Export, the system shall download the selected document locally.<br><br>• **Copy public link to source.** The system shall provide the ability to copy the public link to the source.<br><br>• **Copy page template.** The system shall provide the ability to copy the page template. | | |
+
+---
+
+## Extensions Table
+<img width="1556" height="889" alt="asyncAPI_extensions" src="https://github.com/user-attachments/assets/0628ebcd-88b6-49e9-9583-dc10b18189fd" />
+
+
 
