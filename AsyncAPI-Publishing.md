@@ -63,8 +63,22 @@ This design document describes the implementation of AsyncAPI 3.0 specification 
 
 ---
 
-## Extensions Table
-<img width="1556" height="889" alt="asyncAPI_extensions" src="https://github.com/user-attachments/assets/0628ebcd-88b6-49e9-9583-dc10b18189fd" />
+## Custom Properties (Extensions)
 
+| Custom Property | Format | Mandatory | Description |
+|-----------------|--------|-----------|-------------|
+| `channels.<?>.x-api-kind` | String | no | Value: no-BWC. Mark that channel is not supported BWC policies |
+| `channels.<?>.x-deprecated` | boolean | no | Mark that Channel as deprecated |
+| `operations.<?>.x-api-kind` | String | no | Value: no-BWC. Mark that operation is not supported BWC policies |
+| `channels.<?>.bindings.amqp.queue.x-dead-letter` | boolean | no | Set to true for DLQ |
+| `channels.<?>.bindings.amqp.queue.x-exported` | boolean | no | BG functionality for exporting messages between RabbitMQ VHosts |
+| `channels.<?>.bindings.amqp.exchange.x-exported` | boolean | no | BG functionality for exporting messages between RabbitMQ VHosts |
+| `channels.<?>.bindings.amqp.queue.x-type` | String | no | quorum |
+| `channels.<?>.bindings.amqp.exchange.x-dead-letter` | boolean | no | Set to true for DLX |
+| `channels.<?>.bindings.amqp.queue.x-channel-bindings` | Array of objects with the following fields:<br>• channelAddress - mandatory<br>• routingKey - optional | no | List of relations between RabbitMQ Queue's and Exchanges or between Exchanges only.<br><br>Example:<br>```yaml<br>x-channel-bindings:<br>  - { channelAddress: "quote_state_change_exchange_v1", routingKey: "IN_PROGRESS" }<br>  - { channelAddress: "some-exchange-name" }<br>```<br><br>Note:<br>• Here channelAddress is a source channel for the message routing and current channel is a destination. |
+| `channels.<?>.bindings.amqp.exchange.x-channel-bindings` | same as above | no | same as above |
+| `components.<?>.messages.<?>.bindings.amqp.x-routing-key-source` | String | no | Document what is used as routing-key when message is published. Example: quote.state |
+| `components.<?>.messages.<?>.x-deprecated` | boolean | no | Mark that Message as deprecated |
 
+---
 
