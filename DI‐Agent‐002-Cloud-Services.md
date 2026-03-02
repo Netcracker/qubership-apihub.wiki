@@ -163,4 +163,4 @@ This design item defines the functionality of the APIHUB Agent Cloud Services pa
 7. If the user needs to promote another version, the user clicks the **Re-promote Version** button (the button label changes from "Promote Version" to "Re-promote Version" after a successful promotion) and repeats steps 4.1–4.5 above.
 
 # Mockups
-<img width="500" height="250" alt="Cloud Services" src="https://github.com/user-attachments/assets/308adbf6-0dbe-4b09-84c8-3b2947a04e17" />
+![Cloud Services](https://github.com/user-attachments/assets/090a73dd-adfe-4967-9aab-ecf4f675c68e)
