@@ -3,13 +3,15 @@
 **Related Design Items**:
 - [DI-Agent-001 Version Validation](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Agent%E2%80%90001-Version-Validation)
 
-**Related API**: 
-  - Get agents (GET /api/v1/agents)
-  - Get namespaces (GET /api/v1/agents/{agentId}/namespaces)
-  - Run discovery (POST /agents/{agentId}/namespaces/{namespaceKey}/workspaces/{workspaceKey}/discover)
-  - Get services (GET /agents/{agentId}/namespaces/{namespaceKey}/workspaces/{workspaceKey}/services)
-  - Create snapshot (POST /agents/{agentId}/namespaces/{namespaceKey}/snapshots)
-  - Promote version (POST /agents/{agentId}/namespaces/{namespaceKey}/snapshots/publish)
+**Related API:**
+- Get agents (GET /api/v2/agents)
+- Get namespaces (GET /api/v2/agents/{agentId}/namespaces)
+- Run discovery (POST /api/v2/agents/{agentId}/namespaces/{namespace}/workspaces/{workspaceId}/discover)
+- Get services (GET /api/v3/agents/{agentId}/namespaces/{namespace}/workspaces/{workspaceId}/services)
+- Create snapshot (POST /api/v2/agents/{agentId}/namespaces/{namespace}/workspaces/{workspaceId}/snapshots)
+- Promote version (POST /api/v2/agents/{agentId}/namespaces/{namespace}/workspaces/{workspaceId}/snapshots?promote=true)
+- Get snapshot details (GET /api/v2/agents/{agentId}/namespaces/{namespace}/workspaces/{workspaceId}/snapshots/{version})
+- Get spec (GET /api/v2/agents/{agentId}/namespaces/{namespace}/workspaces/{workspaceId}/services/{serviceId}/specs/{fileId})
 
 **Revision History:**  
 
@@ -21,8 +23,6 @@
 
 # Description
 This design item defines the functionality of the APIHUB Agent Cloud Services page. The Agent allows users to discover API documents from Kubernetes services, create snapshots, validate backward compatibility, and promote versions to the APIHUB Portal.
-
-# Workflow 1: Navigation and Cloud/Namespace/Workspace Selection
 
 ## Start Point
 1. The user navigates to APIHUB Portal → Agent.
@@ -38,14 +38,9 @@ This design item defines the functionality of the APIHUB Agent Cloud Services pa
    2. The **Namespace** dropdown is disabled until an agent is selected in the **Cloud** dropdown.
 4. The user selects a target workspace from the **Portal Workspace** dropdown.
    1. The system displays a list of portal workspaces available in APIHUB. The user can type to search workspaces by name.
-   2. When the user selects a workspace (and the active tab is Services), the system automatically triggers the discovery process for the selected namespace in the context of the selected workspace.
+   2. When the user selects a workspace, the system automatically triggers the discovery process for the selected namespace in the context of the selected workspace.
 
-# Workflow 2: Discover Services
-
-## Start Point
-1. The user has selected a cloud (agent), namespace, and portal workspace (see Workflow 1).
-
-## Execution
+**To discover services:**
 
 1. The system displays the **Discover Services** step. Initially, if no discovery process has been performed before in the selected namespace/workspace, the page is blank (no services displayed).
 2. The user clicks the **Run Discovery** button.
@@ -55,29 +50,23 @@ This design item defines the functionality of the APIHUB Agent Cloud Services pa
      - List of all discovered services.
      - If a service does not contain an API specification, the service is displayed as disabled.
      - If a service contains at least one specification, the service is enabled, and the user can expand it to view the API document(s) underneath.
-   - **Labels** column: displays all labels discovered for the services. The set of discovered labels is determined by the agent's `discoveryGroupingLabels` configuration parameter.
+   - **Labels** column: displays all labels discovered for the services.
    - **Baseline Package** column: displays the ID and name of the corresponding package in APIHUB, if any. The user can hover over a service row to reveal a **View Package** link that opens the package in APIHUB Portal.
-     - If the Baseline Package field for a service is empty (abnormal situation), the user should contact the APIHUB team to check the reference data.
 5. If the user wants to re-run the discovery, the user clicks the **Restart Discovery** button (the button label changes from "Run Discovery" to "Restart Discovery" after a successful discovery). The system re-executes the discovery process and refreshes the results.
 
-# Workflow 3: View API Document
-
-## Start Point
-1. The user has completed the discovery process (see Workflow 2) and sees the list of discovered services with API documents.
-
-## Execution
+**To view API document:**
 
 1. The user clicks on a discovered API document under a service.
 2. The system opens the API document in a popup dialog. The behavior depends on the API type of the document:
 
-### OpenAPI documents (openapi-3-1, openapi-3-0, openapi-2-0)
+### OpenAPI documents
 
 1. The system opens a specification viewer dialog with the document title as the header and metadata showing Cloud, Namespace, and Service.
 2. Two view modes are available, toggled via the view mode switcher in the dialog header:
    - **Doc** — rendered interactive documentation view.
    - **Raw** — raw specification source with a navigation tree on the left side.
 
-### GraphQL documents (graphql-schema, graphapi, introspection)
+### GraphQL documents
 
 1. The system opens a **GraphQL Playground** dialog (based on GraphiQL — an in-browser interactive GraphQL IDE).
 2. The dialog header contains:
@@ -105,17 +94,10 @@ This design item defines the functionality of the APIHUB Agent Cloud Services pa
    - Set variables and HTTP headers in the bottom panels (**Variables**, **Headers**).
 5. The view mode toggler (Doc/Raw) is **not available** for GraphQL documents — only the interactive playground is shown.
 
-### AsyncAPI documents (asyncapi-2)
+### AsyncAPI documents
 
 1. The system opens a specification viewer dialog with the document title as the header and metadata showing Cloud, Namespace, and Service.
 2. Only **Raw** view is available — the raw specification source is displayed. No view mode toggler is shown.
-
-### JSON Schema documents
-
-1. The system opens a specification viewer dialog with the document title as the header and metadata showing Cloud, Namespace, and Service.
-2. Two view modes are available:
-   - **Doc** — rendered schema documentation view.
-   - **Raw** — raw specification source.
 
 ### Markdown documents
 
@@ -125,12 +107,7 @@ This design item defines the functionality of the APIHUB Agent Cloud Services pa
 
 1. The system displays a "Preview is not available" message with a **Download** button allowing the user to save the file locally.
 
-# Workflow 4: Snapshot Creation
-
-## Start Point
-1. The user has completed the discovery process (see Workflow 2).
-
-## Execution
+**To create snapshot:**
 
 1. The user clicks the **Next** button after discovering services and documents. The system opens the **Create Snapshot** step.
 2. The system displays a table containing services with API documents found in the previous step. Services without API documents are not displayed.
@@ -143,12 +120,7 @@ This design item defines the functionality of the APIHUB Agent Cloud Services pa
 5. The user can hover over a service row to reveal a **View Snapshot** link. Clicking it opens the created snapshot in APIHUB Portal.
 6. If the user needs to create another snapshot, the user clicks the **Reset** button and repeats steps 3.1–3.4 above.
 
-# Workflow 5: Validation Results
-
-## Start Point
-1. The user has created a snapshot (see Workflow 4).
-
-## Execution
+**To see validation results:**
 
 1. The user clicks the **Next** button after snapshot creation. The system opens the **Validation Results** step.
 2. For each service for which a snapshot was created, the system displays a table with the following columns:
@@ -173,12 +145,7 @@ This design item defines the functionality of the APIHUB Agent Cloud Services pa
 
 > **Note**: You may validate the BWC and store the API contracts in the promote operation only if the Baseline Package field is filled in for the service.
 
-# Workflow 6: Promote Version
-
-## Start Point
-1. The user has created a snapshot and reviewed validation results (see Workflows 4–5).
-
-## Execution
+**To promote version:**
 
 1. The user clicks the **Next** button in the Validation Results step. The system opens the **Promote Version** step.
 2. The system displays only services for which a snapshot has been created and which have a baseline package in APIHUB.
@@ -186,7 +153,6 @@ This design item defines the functionality of the APIHUB Agent Cloud Services pa
 4. To promote a version, the user performs the following steps:
    1. The user selects the required service(s). The user cannot select a service if they do not have appropriate grants for the baseline package of the service.
    2. The user specifies the **Version** field — this will be the new version of the reference data in APIHUB.
-      - If this version has already been published, the promote operation will override the previously published data.
       - For Release status, the version must match the format **YYYY.Q** (where YYYY is the year and Q is the quarter). If the format is invalid, the system displays an error message: "The release version must have the format: YYYY.Q, where YYYY is the year, Q is the quarter of the year".
       - See [DI-Agent-001 Version Validation](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Agent%E2%80%90001-Version-Validation) for detailed validation rules.
    3. The **Previous Version** field is pre-filled with the value of the baseline version specified during the snapshot creation step. This field is read-only.
@@ -196,9 +162,5 @@ This design item defines the functionality of the APIHUB Agent Cloud Services pa
 6. When the version is promoted, the system displays the publishing status. The user can hover over a service row to reveal a **View Version** link. Clicking it opens the published version in APIHUB Portal.
 7. If the user needs to promote another version, the user clicks the **Re-promote Version** button (the button label changes from "Promote Version" to "Re-promote Version" after a successful promotion) and repeats steps 4.1–4.5 above.
 
-# Security
-
-- The user must have "manage" permission for the baseline package to promote a version in the respective status.
-
 # Mockups
-
+<img width="13086" height="3970" alt="Cloud Services" src="https://github.com/user-attachments/assets/92cdbf28-68e3-45e4-ac66-c8210c5e4c95" />
