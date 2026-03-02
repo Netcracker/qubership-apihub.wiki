@@ -119,4 +119,4 @@ If user clicks on the found package/version, the system shall open Summary tab o
 
 Filtering panel
 
-# Screen View
+# Mockups
