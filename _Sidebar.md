@@ -95,7 +95,7 @@
   - [Search Scope for REST API](https://github.com/Netcracker/qubership-apihub/wiki/Search-Scope-for-REST-API)
 
 ## Agent
-  - [Version Validation (Agent)](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Agent%E2%80%90001-Version-Validation)
+  - [Version Validation](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Agent%E2%80%90001-Version-Validation)
   - [Cloud Services](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Agent%E2%80%90002-Cloud-Services)
 
 ## VS Code Extension
