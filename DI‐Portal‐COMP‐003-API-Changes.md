@@ -281,5 +281,5 @@ This mode allows comparing operations between two REST Path Prefix groups. This 
 4. User clicks **Compare** button.
 5. The system updates the comparison page with the newly selected items.
 
-# Screen View
+# Mockups
 ![Standardized UI layout for API comparison pages](https://github.com/user-attachments/assets/34f7d6f6-ccd7-4e28-a88a-6cc5effc9f83)
