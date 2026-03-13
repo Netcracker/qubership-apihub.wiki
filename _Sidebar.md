@@ -5,8 +5,10 @@
 </details>
 
 <details>
-<summary>Technical articles</summary>
+<summary>Architecture & system design articles</summary>
 
+  - [Architecture landscape](https://github.com/Netcracker/qubership-apihub/wiki/Architecture-landscape)
+  - [Features list](https://github.com/Netcracker/qubership-apihub/wiki/Features-list)
   - [APIHUB Backend database structure (ERD)](https://github.com/Netcracker/qubership-apihub/wiki/APIHUB-Backend-ERD)
 </details>
 
