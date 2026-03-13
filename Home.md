@@ -23,9 +23,7 @@ Overall architecture diagram:
 
 ### APIHUB Agent
 
-#### Status 
-
-Under construction (Opensource adaptation in progress)
+#### Status: production ready
 
 #### Description
 
@@ -42,13 +40,11 @@ Integrates with Qubership-APIHUB application
 
 ### APIHUB API Linter
 
-#### Status
-
-Under construction (Development preview)
+#### Status: production ready
 
 #### Description
 
-The qubership-api-linter-service is a Golang-based microservice that provides a REST API endpoint for linting and validating OpenAPI Specification (OAS) files. It serves as a quality control tool for API definitions, helping developers maintain consistency and adhere to best practices in their API documentation.
+The qubership-api-linter-service is a Golang-based microservice that provides a REST API endpoint for linting and validating OpenAPI Specification (OAS) files. It serves as a quality control tool for API definitions, helping developers maintain consistency and adhere to best practices in their API documentation. It has two linting approaches, conventional one (based on Spectral tool) and AI based one.
 
 #### Repositories 
 
@@ -56,9 +52,7 @@ The qubership-api-linter-service is a Golang-based microservice that provides a 
 
 ### APIHUB Sniffer
 
-#### Status
-
-Under construction (code published, PoC quality. Development planned for R25.3)
+#### Status: On Hold
 
 #### Description
 
