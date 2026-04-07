@@ -35,6 +35,7 @@ create_package | \<User name> created \<package name> \<kind> | Package manageme
 delete_package | \<User name> deleted \<package name> \<kind> | Package management
 patch_package_meta | \<User name> updated <array [parameter]> of \<package name> package. <br><br>enum for parameter:<br>-name<br>-description<br>-serviceName<br>-imageUrl<br>-defaultRole | Package management
 delete_revision | Deleted \<@revision> revision of \<version name> version in \<status name> status in the \<package name> package | Package version
+update_document_shareability | \<User name> changed shareability status of "\<document name>" to \<new status> in \<version name> version of \<package name> package. <br><br>enum for new status:<br>- shareable<br>- non-shareable<br>- unknown | Package version
 
 
 The system allows the users to search events by user name or package name.
@@ -48,7 +49,7 @@ The system allows the use to filter events by event group. Available filter opti
 2. The system shows the following filtering options: 
    - Package management: Events related to package creation, deletion, and metadata updates.
    - New version: Events for publishing new versions or revisions of packages.
-   - Package version: Events related to version metadata changes, deletions, etc.
+   - Package version: Events related to version metadata changes, deletions, document shareability updates, etc.
    - Package security: Events for generating and revoking access tokens.
    - Package members: Events related to role assignments, updates, and deletions.
 3. The user selects one or multiple filtering options.
