@@ -60,7 +60,7 @@ The system is deployed on Kubernetes and consists of 6 microservices, 12 TypeScr
                     │  │  qubership-apihub-agent (Go)       │              │
                     │  │  K8s service discovery             │              │
                     │  │  Pluggable runners per API type    │              │
-                    │  │  REST/GraphQL/Markdown/JSON Schema │              │
+                    │  │  REST/GraphQL/AsyncAPI/Markdown/JSON │              │
                     │  └───────────────────────────────────┘              │
                     └─────────────────────────────────────────────────────┘
 ```
@@ -79,7 +79,7 @@ The system is deployed on Kubernetes and consists of 6 microservices, 12 TypeScr
 
 | Service | Language | Repository | Port | Purpose |
 |---------|----------|-----------|------|---------|
-| **API Linter Service** | Go 1.25 | `qubership-api-linter-service` | 8080 | Lints API specs via Spectral and AI/OpenAI engines |
+| **API Linter Service** | Go 1.25 | `qubership-api-linter-service` | 8080 | Lints API specs via Spectral and AI/OpenAI engines; optional **version quality scoring** after lint completion |
 | **Agents Backend** | Go 1.25 | `qubership-apihub-agents-backend` | 8080 | Manages agent instances, snapshots, namespace security |
 
 ### 3.3 Separately Deployed
@@ -102,7 +102,7 @@ User → UI → Backend (POST /api/v2/packages/{id}/publish)
         Consumer receives ZIP (config + source files)
                 ↓
         PackageVersionBuilder.run() via api-processor:
-          1. Parse files → detect API type (REST/GraphQL/Markdown/Unknown)
+          1. Parse files → detect API type (REST/GraphQL/AsyncAPI/Markdown/Unknown)
           2. Build documents (VersionDocument objects)
           3. Extract operations (per HTTP method / per GraphQL query)
           4. Normalize via api-unifier
@@ -129,6 +129,7 @@ Agent (in remote K8s cluster):
   4. For each service, runs all DiscoveryRunners in parallel:
      - REST runner: probes Swagger/OpenAPI endpoints
      - GraphQL runner: GraphQL introspection
+     - AsyncAPI runner: AsyncAPI document endpoints
      - Markdown runner: Markdown document URLs
      - JSON Schema runner: JSON Schema URLs
   5. Returns discovered documents to Agents Backend
@@ -169,13 +170,13 @@ Layer 2 (Normalization):
   api-unifier ─── Normalizes API specs (resolve $ref, merge allOf, unify defaults, hash)
                   Defines the CRITICAL SpecType union:
                     'openapi-3.0' | 'openapi-3.1' | 'json-schema-04/06/07' |
-                    'asyncapi-2' | 'graphapi'
-                  Contains resolveSpec() for auto-detection
+                    'asyncapi-3' | 'graphapi'
+                  Contains resolveSpec() for auto-detection (AsyncAPI 2.x inputs are handled on the path to AsyncAPI 3 rules where applicable)
 
 Layer 3 (Analysis):
   api-diff ────── Structural diff between two API specs
                   Produces classified changes: breaking | non-breaking | risky | annotation | deprecated
-                  Contains COMPARE_ENGINES_MAP: SpecType → CompareEngine
+                  Contains COMPARE_ENGINES_MAP: SpecType → CompareEngine (AsyncAPI 3 compare rules under `src/asyncapi/`)
   api-visitor ─── Visitor pattern for structured OpenAPI traversal
 
 Layer 4 (UI Data Model):
@@ -185,8 +186,8 @@ Layer 4 (UI Data Model):
 Layer 5 (Orchestration):
   api-processor ── Main orchestrator (PackageVersionBuilder)
                    Registers ApiBuilder instances per API type:
-                     restApiBuilder, graphqlApiBuilder, textApiBuilder, unknownApiBuilder
-                   Implements build strategies: build, changelog, export, document-group
+                     restApiBuilder, graphqlApiBuilder, asyncApiBuilder (AsyncAPI), textApiBuilder, unknownApiBuilder
+                   Implements build strategies: build, changelog, export, document-group (including shareability-aware export)
 
 Layer 6 (UI Rendering):
   api-doc-viewer ── React components: JsonSchemaViewer, GraphQLOperationViewer + diff variants
@@ -222,7 +223,7 @@ class-view (zero APIHUB deps; uses D3, ELK)
 | OpenAPI 3.0/3.1 | ✅ `rest` | ✅ `Rest` | ✅ REST runner | ✅ | ✅ | ✅ | ✅ (JSON Schema) | ✅ | ✅ Spectral+AI |
 | Swagger 2.0 | ✅ (via conversion) | ✅ (→ OAS3) | ✅ | ✅ | (→ OAS3) | (→ OAS3) | ✅ | ✅ | ✅ Spectral+AI |
 | GraphQL | ✅ `graphql` | ✅ `GraphQL` | ✅ GraphQL runner | ✅ | ✅ (graphapi) | ✅ | ✅ (GraphApi) | ✅ | ❌ |
-| AsyncAPI | ✅ `asyncapi` | ✅ `Kafka` | ❌ | ❌ | ⚠️ minimal | ✅ | ❌ | ✅ (apispec-view) | ✅ Spectral |
+| AsyncAPI | ✅ `asyncapi` | ✅ `Kafka` *(enum label; AsyncAPI build)* | ✅ AsyncAPI runner | ✅ | ✅ `asyncapi-3` | ✅ | ⚠️ partial vs REST | ✅ (apispec-view) | ✅ Spectral (+ scoring) |
 | Protobuf/gRPC | ✅ `protobuf` | ✅ `gRPC` | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Markdown | — | ✅ `MD` | ✅ MD runner | ✅ viewer | — | — | — | — | — |
 | **MCP (future)** | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
@@ -260,6 +261,9 @@ class-view (zero APIHUB deps; uses D3, ELK)
 - `docker-compose.yml` in `qubership-apihub/docker-compose/apihub-generic/`
 - Includes all services + PostgreSQL
 - Keycloak variant available for SSO testing
+
+### Local Kubernetes quickstart (optional analytics)
+- `qubership-apihub/helm-templates/local-k8s-quickstart/` may include an **Apache Superset** subchart for BI/analytics alongside the stack (see chart `README` in that folder)
 
 ### Infrastructure Dependencies
 | Component | Required | Purpose |

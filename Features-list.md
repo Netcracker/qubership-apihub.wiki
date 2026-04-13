@@ -6,7 +6,7 @@
 - **OpenAPI 3.0 / 3.1** — Full support: parsing, operations extraction, diffing, linting, rendering, export
 - **Swagger 2.0** — Full support via automatic conversion to OpenAPI 3.x
 - **GraphQL** — Full support: schema parsing (SDL/introspection), GraphAPI intermediate format, diffing, rendering
-- **AsyncAPI 2.x** — Partial support: diffing, rendering (apispec-view), Spectral linting; no operations extraction or full data model
+- **AsyncAPI 3.x** — End-to-end support in the TS stack: normalization (`asyncapi-3` in api-unifier), diff/changelog (api-diff), build/export/changelog strategies (api-processor), Portal UI (operations/changes/shareability); Spectral validation and **version scoring** in the linter service; **K8s discovery** via the agent AsyncAPI runner
 - **Protobuf / gRPC** — Type stub support: backend recognizes the type, build consumer handles it; no dedicated processing pipeline
 - **Markdown** — Document-level support: parsing, rendering, versioning; no operations
 - **Unknown / Generic** — Fallback: any file can be stored and versioned as an unknown document
@@ -44,6 +44,7 @@
 
 ### 2.2 Operations Extraction
 - **REST operations**: Per HTTP method + path extraction from OpenAPI specs
+- **AsyncAPI operations**: Per-channel / message-oriented operations (AsyncAPI 3 pipeline)
 - **GraphQL operations**: Per query/mutation/subscription extraction
 - **Operation metadata**: Tags, deprecation status, API audience, search scopes
 - **Operation IDs**: Normalized, deterministic operation ID generation
@@ -94,6 +95,10 @@
 - **Cached results**: Content-addressable caching (document hash + ruleset → result)
 - **Ruleset activation**: Activate/deactivate rulesets per API type
 
+### 3.4 Version quality scoring
+- **Aggregated score**: After Spectral/AI lint completes, the service can compute a **version-level quality score** (validation + backward-compatibility signals) and persist it (`GET /api/v1/packages/{packageId}/versions/{version}/scoring`)
+- **Database**: Scoring results stored via dedicated migration (`version_score` table)
+
 ## 4. Web User Interface
 
 ### 4.1 Portal Application
@@ -110,7 +115,8 @@
 - **Settings management**: Roles, admins, API tokens, rulesets configuration
 - **User profile**: Personal settings, PAT management
 - **Activity tracking**: Audit trail of all user actions
-- **Export**: Excel reports, document generation, async export with status tracking
+- **Export**: Excel reports, document generation, async export with status tracking; **shareability** options (which documents to include / visibility) in export settings
+- **Document shareability**: Per-document shareability controls on the version **Documents** tab (markers, bulk actions, export integration)
 
 ### 4.2 Agents Application
 - **Agent management**: View registered agents, their status and health
@@ -119,7 +125,7 @@
 - **Spec promotion**: Promote discovered specs to the Portal as published packages
 
 ### 4.3 Interactive Components
-- **`<apispec-view>`**: Full API documentation viewer (OpenAPI 2/3, AsyncAPI) with sidebar navigation
+- **`<apispec-view>`**: Full API documentation viewer (OpenAPI 2/3, AsyncAPI) with sidebar navigation; AsyncAPI operation tables use dedicated cells where needed (e.g. `AsyncApiTableCell`)
 - **`<operation-view>`**: Single operation detail viewer
 - **`<diff-operation-view>`**: Side-by-side operation diff with change severity filtering
 - **`<rest-playground>`**: Interactive REST API testing from OpenAPI specs (parameter auto-population, auth panel, response viewer)
@@ -151,10 +157,10 @@
 - **Pluggable runners**: DiscoveryRunner interface with per-API-type implementations
 - **REST/OpenAPI discovery**: Probes Swagger config URLs and OpenAPI endpoints
 - **GraphQL discovery**: GraphQL introspection queries
+- **AsyncAPI discovery**: AsyncAPI document URL probing
 - **Markdown discovery**: Markdown file URL probing
 - **JSON Schema discovery**: JSON Schema URL probing
-- **SmartPlug discovery**: Custom SmartPlug format endpoints
-- **apihub-config**: Explicit spec declaration via service-level config
+- **apihub-config**: Explicit spec declaration via service-level config (see agent `documentation/dev_docs/apihub-config.md`)
 
 ### 5.3 Agent Management
 - **Auto-registration**: Agents register on startup with periodic heartbeats (~30s)
@@ -277,10 +283,10 @@
 
 | Area | Gap | Impact |
 |------|-----|--------|
-| **AsyncAPI** | No operations extraction, limited UI support | Cannot browse AsyncAPI operations like REST/GraphQL |
+| **AsyncAPI** | Richer than REST for some analytics (e.g. data model depth) | Treat AsyncAPI 3 as the normalized spec; legacy AsyncAPI 2-only edge cases may need migration |
 | **Protobuf/gRPC** | Type stubs only, no processing pipeline | Cannot diff, lint, or render Protobuf specs |
-| **UI API Types** | UI only supports REST + GraphQL in type definitions | Other types show as generic documents |
-| **Agent Discovery** | No AsyncAPI, Protobuf, or future format runners | Cannot auto-discover these API types |
+| **UI API Types** | First-class operation UX for REST, GraphQL, AsyncAPI | Protobuf/Markdown-as-doc and other types are limited or document-only |
+| **Agent Discovery** | No Protobuf/MCP runners yet | gRPC/Protobuf and MCP still manual or future work |
 | **AI Linting** | OpenAPI only | No AI review for GraphQL, AsyncAPI, etc. |
 | **MCP API Type** | Not supported | No parsing, diffing, rendering, or discovery for MCP specs |
 

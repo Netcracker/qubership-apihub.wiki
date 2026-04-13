@@ -29,10 +29,10 @@ Overall architecture diagram:
 
 qubership-apihub-agent is a golang application (microservice) providing the following features:
 
-Designed for k8s deployment, Requires ClusterView permissions
-Using k8s API able to execute REST calls to any service
-Discovers API specificiations (OpenAPI, GQL) exposed by services
-Integrates with Qubership-APIHUB application
+Designed for k8s deployment; requires ClusterView permissions  
+Uses the k8s API and can execute HTTP calls to cluster services  
+Discovers API specifications (**OpenAPI**, **GraphQL**, **AsyncAPI**, **Markdown**, **JSON Schema**, unknown/generic) exposed by services, with optional **apihub-config** for explicit URLs  
+Integrates with Qubership-APIHUB via Agents Backend
 
 #### Repositories 
 
@@ -44,7 +44,7 @@ Integrates with Qubership-APIHUB application
 
 #### Description
 
-The qubership-api-linter-service is a Golang-based microservice that provides a REST API endpoint for linting and validating OpenAPI Specification (OAS) files. It serves as a quality control tool for API definitions, helping developers maintain consistency and adhere to best practices in their API documentation. It has two linting approaches, conventional one (based on Spectral tool) and AI based one.
+The qubership-api-linter-service is a Golang-based microservice that provides REST APIs for linting and validating API specifications (**OpenAPI** and **AsyncAPI** via Spectral, plus configurable rulesets). It serves as a quality control tool for API definitions. Linting approaches: **Spectral** (CLI) and optional **AI/OpenAI**-based review for OpenAPI. After lint tasks complete, the service can compute a **version-level quality score** and expose it via `GET .../scoring` (see service API spec in the repository).
 
 #### Repositories 
 
@@ -70,6 +70,11 @@ The qubership-api-linter-service is a Golang-based microservice that provides a 
 ## Qubership & APIHUB applications map for API Management sub-domains perspective
 
 ![apihub-api-management](https://github.com/user-attachments/assets/eec45b8c-2789-471c-9e81-656118a5bb8f)
+
+## Architecture & features (wiki)
+
+- [Architecture landscape](Architecture-landscape) — system diagram, microservices, TS library stack, API type matrix, deployment
+- [Features list](Features-list) — product capabilities, AsyncAPI/scoring/shareability, agents, limitations
 
 ## Development processes guide
 
