@@ -52,7 +52,7 @@
   - [API Quality Validation Result](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90019-API-Quality-Validation-Result)
   - [Export of discrepancy analysis results for arbitrary package versions in Excel](https://github.com/Netcracker/qubership-apihub/wiki/Export-of-discrepancy-analysis-results-for-arbitrary-package-versions-in-Excel)
   - [AI Recommendations Tab](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90PKGVER%E2%80%90021-AI-Recommendations-Tab)
-
+  - [Ruleset Severity Downgrade](https://github.com/Netcracker/qubership-apihub/wiki/Ruleset-Severity-Downgrade)
 ## Dashboard version editing/creation
   - [Configure dashboard version from scratch](https://github.com/Netcracker/qubership-apihub/wiki/Configure-dashboard-version-from-scratch)
   - [Edit dashboard version](https://github.com/Netcracker/qubership-apihub/wiki/Edit-dashboard-version)
