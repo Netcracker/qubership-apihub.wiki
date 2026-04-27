@@ -19,7 +19,7 @@ For more details please refer to main APIHUB application repository: [https://gi
 During APIHUB development and evolution some extra applications were created.
 
 Overall architecture diagram:
-![apihub-applications](https://github.com/user-attachments/assets/41c33e2a-b3dc-4129-b613-a950ba3d12f2)
+![apihub-applications](images/APIHUB_applications.png)
 
 ### APIHUB Agent
 
@@ -69,7 +69,7 @@ The qubership-api-linter-service is a Golang-based microservice that provides RE
 
 ## Qubership & APIHUB applications map for API Management sub-domains perspective
 
-![apihub-api-management](https://github.com/user-attachments/assets/eec45b8c-2789-471c-9e81-656118a5bb8f)
+![apihub-api-management](images/APIHUB_vs_API_Management_domain.png)
 
 ## Architecture & features (wiki)
 
