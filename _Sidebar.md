@@ -56,6 +56,7 @@
 ## Dashboard version editing/creation
   - [Configure dashboard version from scratch](https://github.com/Netcracker/qubership-apihub/wiki/Configure-dashboard-version-from-scratch)
   - [Edit dashboard version](https://github.com/Netcracker/qubership-apihub/wiki/Edit-dashboard-version)
+  - [Document Shareability](https://github.com/Netcracker/qubership-apihub/wiki/Document-Shareability)
 
 ## Package/Dashboard Settings
   - [General Settings](https://github.com/Netcracker/qubership-apihub/wiki/General-Settings)
