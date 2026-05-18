@@ -227,3 +227,5 @@ Permissions
 
 <img width="3884" height="3054" alt="Shareable   non-shareable" src="https://github.com/user-attachments/assets/0bceb6f7-52bf-4560-9ef3-831f8c7653e4" />
 
+<img width="3884" height="3054" alt="Shareable   non-shareable" src="https://github.com/user-attachments/assets/9997297e-42cb-4bf4-a97d-5cbc723ec788" />
+
