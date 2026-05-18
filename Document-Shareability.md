@@ -224,8 +224,4 @@ Permissions
 | Change shareability status of a document | Package Owner or Admin |
 
 ## Mockups
-
-<img width="3884" height="3054" alt="Shareable   non-shareable" src="https://github.com/user-attachments/assets/0bceb6f7-52bf-4560-9ef3-831f8c7653e4" />
-
-<img width="3884" height="3054" alt="Shareable   non-shareable" src="https://github.com/user-attachments/assets/9997297e-42cb-4bf4-a97d-5cbc723ec788" />
-
+<img src="https://github.com/user-attachments/assets/0a993454-aa5c-4d6d-b7cb-80a0a410b8c9" width="100%">
