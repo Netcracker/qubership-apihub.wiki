@@ -97,6 +97,7 @@
 ## Global Search
   - [Global Search](https://github.com/Netcracker/qubership-apihub/wiki/Global-Search)
   - [Search Scope for REST API](https://github.com/Netcracker/qubership-apihub/wiki/Search-Scope-for-REST-API)
+  - [Global Search v4](https://github.com/Netcracker/qubership-apihub/wiki/Global-Search-v4)
 
 ## Agent
   - [Version Validation](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Agent%E2%80%90001-Version-Validation)
