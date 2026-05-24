@@ -14,10 +14,11 @@
 
 <details>
 <summary>Design Items</summary>
+## Contract types
+  - [MCP](https://github.com/Netcracker/qubership-apihub/wiki/MCP-Registry-Support)
+  - [AsyncAPI](https://github.com/Netcracker/qubership-apihub/wiki/AsyncAPI)
 
 ## General Functionality
-  - [AsyncAPI](https://github.com/Netcracker/qubership-apihub/wiki/AsyncAPI-Publishing-&-Rendering)
-  - [AsyncAPI DocView](https://github.com/Netcracker/qubership-apihub/wiki/AsyncAPI-DocView)
   - [Navigation to APIHUB (log in / log out)](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90GF%E2%80%90001-Navigation-to-APIHUB-(log-in---log-out))
   - [Create Workspace](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90GF%E2%80%90002-Create-Workspace)
   - [Create Group](https://github.com/Netcracker/qubership-apihub/wiki/DI%E2%80%90Portal%E2%80%90GF%E2%80%90003--Create-Group)
