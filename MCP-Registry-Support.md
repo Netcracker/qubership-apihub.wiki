@@ -41,9 +41,9 @@ The user opens a package version (Overview / Summary tab). If the published vers
 
 | № | Description | UI (Mockup) | API / Logic |
 | ----- | ----- | ----- | ----- |
-| 1 | Render MCP block on Summary with counters per kind (Init / Tools / Prompts / Resources). | [Figma \- 1.0](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72286) | GET /api/v2/packages/{packageId}/versions/{version} returns contracts.mcp \= { init, tools, prompts, resources } (integers, default 0). Block is shown only if at least one is \> 0\. |
+| 1 | Render MCP block on Summary with counters per kind (Init / Tools / Prompts / Resources). | 1.0 | GET /api/v2/packages/{packageId}/versions/{version} returns contracts.mcp \= { init, tools, prompts, resources } (integers, default 0). Block is shown only if at least one is \> 0\. |
 | 2 | When there is only one MCP endpoint, hide the MCP Endpoints sub-row. | need to create 1.1 without MCP Endpoints | TBD \- not in PR \#427. contracts.mcp returns only counts, not the list of unique mcpEndpoint values. Front-end has no way to know endpoint count from Summary response alone. See \# UI vs API gaps (gap 1). |
-| 3 | When there are 2+ MCP endpoints, render one row per endpoint URL with deep link to the registry filtered by that endpoint. | [Figma \- 1.0](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72286) | TBD \- not in PR \#427. Same as row 2\. Workaround: fetch GET .../mcp/init and group entities by mcpEndpoint. |
+| 3 | When there are 2+ MCP endpoints, render one row per endpoint URL with deep link to the registry filtered by that endpoint. | 1.0 | TBD \- not in PR \#427. Same as row 2\. Workaround: fetch GET .../mcp/init and group entities by mcpEndpoint. |
 
 ### Use Case 2: Overview (Init artifact)
 
@@ -57,9 +57,9 @@ When the user opens the registry of an MCP endpoint, the system shall fetch the 
 
 | № | Description | UI (Mockup) | API / Logic |
 | ----- | ----- | ----- | ----- |
-| 1 | Render full Overview: title {serverInfo.name} {serverInfo.version}, Capabilities: list, Instructions: body. | [Figma \- 2.0](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72152) | GET .../mcp/init/{entityId} → data.serverInfo, data.capabilities, data.instructions. |
-| 2 | Render Overview with partial description in the Instruction. | [Figma \- 2.1](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72155) | Same endpoint. |
-| 3 | Render Overview without Instructions | [Figma \- 2.2](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72158) | Same endpoint. |
+| 1 | Render full Overview: title {serverInfo.name} {serverInfo.version}, Capabilities: list, Instructions: body. | 2.0 | GET .../mcp/init/{entityId} → data.serverInfo, data.capabilities, data.instructions. |
+| 2 | Render Overview with partial description in the Instruction. | 2.1 | Same endpoint. |
+| 3 | Render Overview without Instructions | 2.2 | Same endpoint. |
 
 ### Use Case 3: MCP Registry \- Browse and Entity Details
 
@@ -72,9 +72,9 @@ Within a published package version, the user navigates the MCP Registry by choos
 
 | № | Description | UI (Mockup) | API / Logic |
 | ----- | ----- | ----- | ----- |
-| 1 | Open the dropdown and pick an artifact (for example Tools). | [Figma \- 3.0](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72149) | GET .../mcp/tools (or prompts / resources). Returns entities. Overview uses init (Use Case 2). |
-| 2 | Open entity card. Raw View is the default. | [Figma \- 3.1](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72181) | GET .../mcp/{entity}/{entityId}. Response \= McpContract \+ data. |
-| 3 | Entity card detailed view (metadata header and Raw View body). | [Figma \- 3.2](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72278) | Same endpoint. Header from top-level fields (kind, name, mcpEndpoint, documentId). Body from data. |
+| 1 | Open the dropdown and pick an artifact (for example Tools). | 3.0 | GET .../mcp/tools (or prompts / resources). Returns entities. Overview uses init (Use Case 2). |
+| 2 | Open entity card. Raw View is the default. | 3.1 | GET .../mcp/{entity}/{entityId}. Response \= McpContract \+ data. |
+| 3 | Entity card detailed view (metadata header and Raw View body). | 3.2 | Same endpoint. Header from top-level fields (kind, name, mcpEndpoint, documentId). Body from data. |
 
 ### Use Case 4: Publish \- Upload and View Documents
 
@@ -86,11 +86,11 @@ The user uploads documents in Configure package version. MCP files and other doc
 
 | № | Description | UI (Mockup) | API / Logic |
 | ----- | ----- | ----- | ----- |
-| 1 | Drag-and-drop documents into the upload area. | [Figma \- 4.0](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72256) | Front-end stages files locally. |
-| 2 | Staged documents with type detection. Add MCP artifacts to publish. | [Figma \- 4.1](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72261) | Document type includes mcp |
-| 3 | Mixed upload: MCP-related and unrelated documents in one publish. | [Figma \- 4.2](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72360) | Artifacts bound to mcpEndpoint metadata. Other types uploaded as regular documents. |
-| 4 | After publish, view Overview in registry. | [Figma \- 4.3](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72405) | Read path: Use Case 2\. |
-| 5 | View artifact content in Raw View | [Figma \- 4.4](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72452) | GET .../mcp/{entity}/{entityId} with Raw View only. |
+| 1 | Drag-and-drop documents into the upload area. | 4.0 | Front-end stages files locally. |
+| 2 | Staged documents with type detection. Add MCP artifacts to publish. | 4.1 | Document type includes mcp |
+| 3 | Mixed upload: MCP-related and unrelated documents in one publish. | 4.2 | Artifacts bound to mcpEndpoint metadata. Other types uploaded as regular documents. |
+| 4 | After publish, view Overview in registry. | 4.3 | Read path: Use Case 2\. |
+| 5 | View artifact content in Raw View | 4.4 | GET .../mcp/{entity}/{entityId} with Raw View only. |
 
 ### Use Case 5: Publish \- Multiple MCP Endpoints
 
@@ -101,12 +101,12 @@ When the user configures publish with several MCP endpoints or loads artifacts i
 
 | № | Description | UI (Mockup) | API / Logic |
 | ----- | ----- | ----- | ----- |
-| 1 | Sequential upload of artifacts into different endpoints. | [Figma \- 5.0](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72253) | One MCP discovery file per endpoint. |
-| 2 | Create an MCP endpoint slot for uploadable files. | [Figma \- 5.1](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72266) | URL stored as BuildConfig.files\[\].metadata.mcpEndpoint. |
-| 3 | One MCP endpoint loaded in configure UI. | [Figma \- 5.2](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72292) | Same publish flow. |
-| 4 | Transfer documents to the file upload area. | [Figma \- 5.3](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72503) | Front-end progress UI. |
-| 5 | Upload more artifacts for another MCP endpoint. | [Figma \- 5.4](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72355) | Same as step 1 for a second endpoint. |
-| 6 | Two MCP endpoints loaded in configure UI. | [Figma \- 5.5](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72531) | Configure context only. After publish, Summary behavior is Use Case 1 (row 3 TBD mockup). |
+| 1 | Sequential upload of artifacts into different endpoints. | 5.0 | One MCP discovery file per endpoint. |
+| 2 | Create an MCP endpoint slot for uploadable files. | 5.1 | URL stored as BuildConfig.files\[\].metadata.mcpEndpoint. |
+| 3 | One MCP endpoint loaded in configure UI. | 5.2 | Same publish flow. |
+| 4 | Transfer documents to the file upload area. | 5.3 | Front-end progress UI. |
+| 5 | Upload more artifacts for another MCP endpoint. | 5.4 | Same as step 1 for a second endpoint. |
+| 6 | Two MCP endpoints loaded in configure UI. | 5.5 | Configure context only. After publish, Summary behavior is Use Case 1 (row 3 TBD mockup). |
 
 ### Use Case 6: Publish \- Portal Upload Rules
 
@@ -116,8 +116,8 @@ Validation while uploading in configure package version.
 
 | № | Description | UI (Mockup) | API / Logic |
 | ----- | ----- | ----- | ----- |
-| 1 | Upload different documents to the portal. | [Figma \- 6.0](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72241) | General mixed upload on portal. |
-| 2 | Block duplicate document type for same endpoint. | [Figma \- 6.1](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72271) | TBD \- not in api. Front-end validation only. |
+| 1 | Upload different documents to the portal. | 6.0 | General mixed upload on portal. |
+| 2 | Block duplicate document type for same endpoint. | 6.1 | TBD \- not in api. Front-end validation only. |
 
 ### Use Case 7: Publish \- Overview Required
 
@@ -127,8 +127,8 @@ Validation while uploading in configure package version.
 
 | № | Description | UI (Mockup) | API / Logic |
 | ----- | ----- | ----- | ----- |
-| 1 | Notification when no overview artifact at upload time. | [Figma \- 7.0](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72247) | TBD \- not in api. Front-end derives state from upload queue. |
-| 2 | Chaotic upload allowed. Publish enabled only after Overview file. | [Figma \- 7.1](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72295) | TBD \- not in api. Front-end gate on presence of init file per endpoint. |
+| 1 | Notification when no overview artifact at upload time. | 7.0 | TBD \- not in api. Front-end derives state from upload queue. |
+| 2 | Chaotic upload allowed. Publish enabled only after Overview file. | 7.1 | TBD \- not in api. Front-end gate on presence of init file per endpoint. |
 
 ### Use Case 8: Edit MCP Endpoint URL
 
@@ -139,9 +139,9 @@ The user edits the URL of an existing MCP endpoint after publish.
 
 | № | Description | UI (Mockup) | API / Logic |
 | ----- | ----- | ----- | ----- |
-| 1 | Edit URL name inline. | [Figma \- 8.0 Edit URL name](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72302) | TBD \- not in api. |
-| 2 | Edit URL name via popup. | [Figma \- 8.1 Edit URL popup](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72306) | TBD \- not in api. Same as row 1 |
-| 3 | Notification after URL change. | [Figma \- 8.2 Notification](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72316) | TBD \- not in api. Toast / notification trigger missing. |
+| 1 | Edit URL name inline. | 8.0 | TBD \- not in api. |
+| 2 | Edit URL name via popup. | 8.1 | TBD \- not in api. Same as row 1 |
+| 3 | Notification after URL change. | 8.2 | TBD \- not in api. Toast / notification trigger missing. |
 
 ### Use Case 9: Delete MCP Endpoint
 
@@ -152,8 +152,8 @@ The user deletes an entire MCP endpoint and all its entities.
 
 | № | Description | UI (Mockup) | API / Logic |
 | ----- | ----- | ----- | ----- |
-| 1 | Delete confirmation popup. | [Figma \- 9.0 Delete endpoint popup](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72311) | TBD \- not in api. No DELETE endpoint for an MCP endpoint. |
-| 2 | State after delete. | [Figma \- 9.1 After delete](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72321) | TBD \- not in api. Same as row 1\. |
+| 1 | Delete confirmation popup. | 9.0 | TBD \- not in api. No DELETE endpoint for an MCP endpoint. |
+| 2 | State after delete. | 9.1 | TBD \- not in api. Same as row 1\. |
 
 ### Use Case 10: Edit / Add / Delete artifact Labels
 
@@ -164,11 +164,11 @@ The user manages labels attached to a single MCP artifact (tool / prompt / resou
 
 | № | Description | UI (Mockup) | API / Logic |
 | ----- | ----- | ----- | ----- |
-| 1 | Edit labels inline. | [Figma \- 10.0 Edit labels](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72325) |  |
-| 2 | Edit labels via popup. | [Figma \- 10.1 Edit labels popup](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72333) |  |
-| 3 | Add label via popup. | [Figma \- 10.3 Add label popup](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72343) |  |
-| 4 | Show added labels. | [Figma \- 10.4 Added labels](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72352) |  |
-| 5 | Edit labels (state). | [Figma \- 10.2 Edit labels (state)](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72329) |  |
+| 1 | Edit labels inline. | 10.0 |  |
+| 2 | Edit labels via popup. | 10.1 |  |
+| 3 | Add label via popup. | 10.3 |  |
+| 4 | Show added labels. | 10.4 |  |
+| 5 | Edit labels (state). | 10.2 |  |
 
 ### Use Case 11: Delete artifact
 
@@ -179,8 +179,8 @@ The user deletes a single artifact (tool / prompt / resource).
 
 | № | Description | UI (Mockup) | API / Logic |
 | ----- | ----- | ----- | ----- |
-| 1 | Delete artifact (button). | [Figma \- 11.0 Delete artifact](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72348) |  |
-| 2 | Delete artifact (confirmation). | [Figma \- 11.1 Delete artifact popup](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72338) |  |
+| 1 | Delete artifact (button). | 11.0 |  |
+| 2 | Delete artifact (confirmation). | 11.1 |  |
 
 ### Use Case 12: Replace Existing artifact Document
 
@@ -191,9 +191,9 @@ The user replaces a artifact of a previously published MCP endpoint with a newer
 
 | № | Description | UI (Mockup) | API / Logic |
 | ----- | ----- | ----- | ----- |
-| 1 | Upload same-type artifact into existing endpoint. | [Figma \- 12.0 Same-type into existing endpoint](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72534) |  |
-| 2 | Select an existing endpoint and load existing artifacts. | [Figma \- 12.1 Load existing artifacts](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72540) |  |
-| 3 | Confirm document is replaced. | [Figma \- 12.2 Document replaced](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72537) |  |
+| 1 | Upload same-type artifact into existing endpoint. | 12.0 |  |
+| 2 | Select an existing endpoint and load existing artifacts. | 12.1 |  |
+| 3 | Confirm document is replaced. | 12.2 |  |
 
 ### Use Case 13: Warning \- Endpoint Missing Required artifact
 
@@ -204,9 +204,9 @@ When an MCP endpoint is missing a required artifact (e.g. init Overview), the sy
 
 | № | Description | UI (Mockup) | API / Logic |
 | ----- | ----- | ----- | ----- |
-| 1 | Render warning on the endpoint with missing artifact. | [Figma \- 13.0](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72523) | Per-endpoint completeness not in Summary API. Workaround: group GET .../mcp/init by mcpEndpoint. See gap 4\. |
-| 2 | Add the missing file and select the required endpoint. | [Figma \- 13.1 Add missing file](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72517) | Existing publish flow with BuildConfig.files\[\].metadata.mcpEndpoint. |
-| 3 | Document added (post-publish). | [Figma \- 13.2 Document added](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72528) | Same. |
+| 1 | Render warning on the endpoint with missing artifact. | 13.0 | Per-endpoint completeness not in Summary API. Workaround: group GET .../mcp/init by mcpEndpoint. See gap 4\. |
+| 2 | Add the missing file and select the required endpoint. | 13.1 | Existing publish flow with BuildConfig.files\[\].metadata.mcpEndpoint. |
+| 3 | Document added (post-publish). | 13.2 | Same. |
 
 ### Use Case 14: Documents Tab \- Empty State and Type Icons
 
@@ -214,8 +214,8 @@ MCP artifacts are grouped under dedicated endpoint sections, unlike other contra
 
 | № | Description | UI (Mockup) | API / Logic |
 | ----- | ----- | ----- | ----- |
-| 1 | Empty State on Documents Tab. | [Figma \- 14.0](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72289) | UI-only empty state in Documents context. Not the same as an empty GET .../mcp/{entity} list. |
-| 2 | Document type / option icons (Tools, Resources, etc.). | [Figma \- 14.1](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72167) | Icons mapped on the client. Applies to Documents Tab, not MCP Registry collection dropdown. |
+| 1 | Empty State on Documents Tab. | 14.0 | UI-only empty state in Documents context. Not the same as an empty GET .../mcp/{entity} list. |
+| 2 | Document type / option icons (Tools, Resources, etc.). | 14.1 | Icons mapped on the client. Applies to Documents Tab, not MCP Registry collection dropdown. |
 
 ### Use Case 15: Global Search \- MCP entities (Figma 15.x)
 
@@ -223,8 +223,8 @@ After selecting MCP in the API Type filter, Global Search searches across all ar
 
 | № | Description | UI (Mockup) | API / Logic |
 | ----- | ----- | ----- | ----- |
-| 1 | Empty state for Global Search. | [Figma \- 15.0 Search Empty State](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72170) | Existing search endpoint. |
-| 2 | Filled state. Icons only for MCP artifacts. | [Figma \- 15.1 Search Filled](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72176) | POST /api/v4/search with types: \["mcp", ...\]. Response contracts\[\]: SearchResultContract\[\] with contractType: "mcp" and kind: McpContractKind. |
+| 1 | Empty state for Global Search. | 15.0 | Existing search endpoint. |
+| 2 | Filled state. Icons only for MCP artifacts. | 15.1 | POST /api/v4/search with types: \["mcp", ...\]. Response contracts\[\]: SearchResultContract\[\] with contractType: "mcp" and kind: McpContractKind. |
 
 # Backend
 
@@ -300,18 +300,19 @@ mcp added.
 
 | \# | UI behavior | Source frames | Why it is a gap | Suggested API |
 | ----- | ----- | ----- | ----- | ----- |
-| 1 | "MCP Endpoints" sub-list on Summary (hide when 1 endpoint, show when 2+) | [1.0](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72286) (Use Case 1 row 3\) | VersionContent.contracts.mcp returns only per-kind counts. It does not return the list of distinct mcpEndpoint values, so the front-end cannot decide whether to show the sub-list or count endpoints without an extra request. Workaround: call GET .../mcp/init and group by mcpEndpoint. | Add an endpoints: string\[\] (or endpoints: { url, counts }\[\]) field next to contracts.mcp counts. |
-| 2 | Block duplicate-type upload to one endpoint | [6.1](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72271) | No backend validation rule. Today only enforceable on the client. | Either a builder-side validation surfaced in the publish error, or a publish-time backend check. |
-| 3 | "No overview" notification \+ Publish gated by Overview | [7.0](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72247), [7.1](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72295) | No backend signal. Front-end has to derive completeness from the staged upload set. | Either a publish-time validation that fails on missing init per endpoint, or a publishability endpoint that returns blocking / warning issues. |
-| 4 | Warning on endpoint missing required artifact | [13.0](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72523) | Per-version counts exist, per-endpoint counts do not. Front-end has to fetch each kind and group by mcpEndpoint to detect "no init for this endpoint". | Per-endpoint summary endpoint: GET .../mcp/endpoints returning \[{ mcpEndpoint, init, tools, prompts, resources }\]. |
-| 5 | Edit MCP endpoint URL (in-place \+ popup \+ notification) | [8.0](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72302), [8.1](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72306), [8.2](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72316) | No PATCH / PUT for mcpEndpoint. The value is captured at publish time as file metadata and is immutable after publish. | PATCH /api/v1/packages/{packageId}/versions/{version}/mcp/endpoints/{mcpEndpoint} body { mcpEndpoint: string }. |
-| 6 | Delete MCP endpoint | [9.0](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72311), [9.1](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72321) | No DELETE for an MCP endpoint. | DELETE /api/v1/packages/{packageId}/versions/{version}/mcp/endpoints/{mcpEndpoint} removing all entities of that endpoint. |
-| 7 | Edit / Add / Delete artifact labels | [10.0](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72325), [10.1](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72333), [10.2](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72329), [10.3](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72343), [10.4](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72352) | McpContract has no labels field at all. BuildConfig.files\[\].labels is publish-only and per-file, not per-entity. | Add labels: string\[\] to McpContract and an endpoint PATCH .../mcp/{entity}/{entityId}/labels. |
-| 8 | Delete artifact | [11.0](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72348), [11.1](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72338) | No DELETE for an individual MCP entity. | DELETE .../mcp/{entity}/{entityId}. |
-| 9 | Replace a single document of an existing endpoint | [12.0](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72534), [12.1](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72540), [12.2](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72537) | The only path today is full republish (new revision via the existing publish flow). No partial-replace API. | Decide whether to support partial replace or to standardize on full republish \+ UI label "Replaced in revision N". |
-| 10 | Overview field mapping (serverInfo, capabilities, instructions) on init data | [2.0](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72152), [2.1](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72155), [2.2](https://www.figma.com/design/Yh7cjYj1FpHeDWt1hYMAkT/-APIHUB--Tasks?node-id=3476-72158) | Backend returns opaque data. Field rules are documented in Use Case 2\. Front-end derives Instructions visibility from instructions only. | Optional: overviewSummary: { hasInstructions } on init details response. |
+| 1 | "MCP Endpoints" sub-list on Summary (hide when 1 endpoint, show when 2+) | 1.0 (Use Case 1 row 3\) | VersionContent.contracts.mcp returns only per-kind counts. It does not return the list of distinct mcpEndpoint values, so the front-end cannot decide whether to show the sub-list or count endpoints without an extra request. Workaround: call GET .../mcp/init and group by mcpEndpoint. | Add an endpoints: string\[\] (or endpoints: { url, counts }\[\]) field next to contracts.mcp counts. |
+| 2 | Block duplicate-type upload to one endpoint | 6.1 | No backend validation rule. Today only enforceable on the client. | Either a builder-side validation surfaced in the publish error, or a publish-time backend check. |
+| 3 | "No overview" notification \+ Publish gated by Overview | 7.0, 7.1 | No backend signal. Front-end has to derive completeness from the staged upload set. | Either a publish-time validation that fails on missing init per endpoint, or a publishability endpoint that returns blocking / warning issues. |
+| 4 | Warning on endpoint missing required artifact | 13.0 | Per-version counts exist, per-endpoint counts do not. Front-end has to fetch each kind and group by mcpEndpoint to detect "no init for this endpoint". | Per-endpoint summary endpoint: GET .../mcp/endpoints returning \[{ mcpEndpoint, init, tools, prompts, resources }\]. |
+| 5 | Edit MCP endpoint URL (in-place \+ popup \+ notification) | 8.0, 8.1, 8.2 | No PATCH / PUT for mcpEndpoint. The value is captured at publish time as file metadata and is immutable after publish. | PATCH /api/v1/packages/{packageId}/versions/{version}/mcp/endpoints/{mcpEndpoint} body { mcpEndpoint: string }. |
+| 6 | Delete MCP endpoint | 9.0, 9.1 | No DELETE for an MCP endpoint. | DELETE /api/v1/packages/{packageId}/versions/{version}/mcp/endpoints/{mcpEndpoint} removing all entities of that endpoint. |
+| 7 | Edit / Add / Delete artifact labels | 10.0, 10.1, 10.2, 10.3, 10.4 | McpContract has no labels field at all. BuildConfig.files\[\].labels is publish-only and per-file, not per-entity. | Add labels: string\[\] to McpContract and an endpoint PATCH .../mcp/{entity}/{entityId}/labels. |
+| 8 | Delete artifact | 11.0, 11.1 | No DELETE for an individual MCP entity. | DELETE .../mcp/{entity}/{entityId}. |
+| 9 | Replace a single document of an existing endpoint | 12.0, 12.1, 12.2 | The only path today is full republish (new revision via the existing publish flow). No partial-replace API. | Decide whether to support partial replace or to standardize on full republish \+ UI label "Replaced in revision N". |
+| 10 | Overview field mapping (serverInfo, capabilities, instructions) on init data | 2.0, 2.1, 2.2 | Backend returns opaque data. Field rules are documented in Use Case 2\. Front-end derives Instructions visibility from instructions only. | Optional: overviewSummary: { hasInstructions } on init details response. |
 |  |  |  |  |  |
 |  |  |  |  |  |
 
 # Mockups
+<img alt="МСР Registry" src="https://github.com/user-attachments/assets/60896b43-bc4f-4e92-a2c5-db6d1d476b70" />
 
