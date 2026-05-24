@@ -14,6 +14,7 @@
 
 <details>
 <summary>Design Items</summary>
+
 ## Contract types
   - [MCP](https://github.com/Netcracker/qubership-apihub/wiki/MCP-Registry-Support)
   - [AsyncAPI](https://github.com/Netcracker/qubership-apihub/wiki/AsyncAPI)
