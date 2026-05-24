@@ -1,12 +1,11 @@
 ## **Summary**
-
-## This design document describes the implementation of AsyncAPI 3.0 specification support and rendering in APIHUB Portal.
+This design document describes the implementation of AsyncAPI 3.0 specification support and rendering in APIHUB Portal.
 
 ## **Assumptions**
 
-* ## APIHUB API Operation for AsyncAPI, the term **API Operation** denotes the combination of three entities: **channel, operation, and message**. One row in the operations list corresponds to one such triple. 
+APIHUB API Operation for AsyncAPI, the term **API Operation** denotes the combination of three entities: **channel, operation, and message**. One row in the operations list corresponds to one such triple. 
 
-* ## API Changes tab and API Quality tab are out of scope for this document (handled by separate stories).
+* API Changes tab and API Quality tab are out of scope for this document (handled by separate stories).
 
 * List of all channels in the current package version means the set of channels that are used by at least one APIHUB operation (as defined above) in the AsyncAPI document(s) of the current package version. The system renders this list using channel.title (one entry per channel).  
 * For AsyncAPI 3.0, labels are informational only. Functional metadata (API Kind, Audience, deprecation, etc.) shall be defined using specification extensions (e.g. x-api-kind, x-audience). This is a change from REST/OpenAPI behavior, where labels can affect functional metadata. For AsyncAPI 3.0, use extensions in the spec to set functional properties; labels remain available for informational purposes.
