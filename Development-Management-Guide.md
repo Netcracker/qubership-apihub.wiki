@@ -40,7 +40,7 @@ This document outlines the development process for the **APIHUB** product in Git
 
 # Generic notes
 
-The APIHUB application's source code is distributed across **20+ repositories**:
+The APIHUB application's source code is distributed across **30+ repositories**:
 [View the full list](https://github.com/Netcracker?q=topic%3Aapihub&type=all&language=&sort=).
 
 Each repository represents either:
@@ -74,7 +74,7 @@ We follow the **Gitflow** approach.
 
 Reference: [A Successful Git Branching Model](https://nvie.com/posts/a-successful-git-branching-model/).
 
-Long story short
+Long story short:
 - `develop` is the the top-forward integration branch. Default branch.
 - `bugfix/X` and `feature/X` branched from `develop` and merged after dev testing, review in the branch.
 - `develop` must be stable eventually
@@ -172,6 +172,7 @@ Bug definition of done: fixed, dev tested, merged to develop, QA tested, include
   - **Status: empty**
   - **Sprint: empty** (exception: **Dev Lead** can create a Bug directly to current Sprint; QA can create Bug directly to current Sprint if the Bug found during testing of a feature from current Sprint)
   - **Team: choose BE or FE**
+  - **REF: fill it with E1234/I1234** (it is a number of internal ticketing system. E - external queue, I - internal queue)
 
 **Example**: [Bug #30](https://github.com/Netcracker/qubership-apihub-backend/issues/30).
 
