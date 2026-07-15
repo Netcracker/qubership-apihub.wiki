@@ -2,9 +2,9 @@
 
 ## 1. System Overview
 
-APIHUB is an **API Management and Registry platform** — a centralized system for storing, analyzing, comparing, and documenting API specifications. It supports multiple API specification formats (OpenAPI/Swagger, GraphQL, AsyncAPI, Protobuf/gRPC, Markdown) and provides a rich Web UI for browsing, searching, and collaborating on API specs across an organization.
+APIHUB is an **API Management and Registry platform** — a centralized system for storing, analyzing, comparing, and documenting API specifications and contracts. It supports OpenAPI/Swagger, GraphQL, AsyncAPI, **DDLAPI** database-schema contracts, Markdown, Protobuf/gRPC stubs, and **MCP catalog contracts**. The backend also exposes a separate MCP server for API-catalog tools and AI integrations.
 
-The system is deployed on Kubernetes and consists of 6 microservices, 12 TypeScript libraries, CI/CD infrastructure, and E2E test suites — totaling 22 repositories.
+The system is deployed on Kubernetes and consists of core services, 12 TypeScript libraries, CI/CD infrastructure, E2E test suites, and auxiliary repositories — **27+ repositories** in the current workspace.
 
 ## 2. High-Level Architecture Diagram
 
@@ -71,7 +71,7 @@ The system is deployed on Kubernetes and consists of 6 microservices, 12 TypeScr
 
 | Service | Language | Repository | Port | Purpose |
 |---------|----------|-----------|------|---------|
-| **Backend** | Go 1.25 | `qubership-apihub-backend` | 8080 | Central micro-monolith: REST API, auth, RBAC, build orchestration, MCP server, AI chat, cleanup jobs |
+| **Backend** | Go 1.26 | `qubership-apihub-backend` | 8080 | Central micro-monolith: REST API, auth, RBAC, build orchestration, MCP server, AI chat, cleanup jobs |
 | **UI** | TypeScript/React + nginx | `qubership-apihub-ui` | 8080 | Two SPAs (Portal + Agents) served via nginx reverse proxy |
 | **Build Task Consumer** | TypeScript/NestJS | `qubership-apihub-build-task-consumer` | 3000 | Stateless worker that processes API specs (parse, diff, changelog) |
 
@@ -79,14 +79,14 @@ The system is deployed on Kubernetes and consists of 6 microservices, 12 TypeScr
 
 | Service | Language | Repository | Port | Purpose |
 |---------|----------|-----------|------|---------|
-| **API Linter Service** | Go 1.25 | `qubership-api-linter-service` | 8080 | Lints API specs via Spectral and AI/OpenAI engines; optional **version quality scoring** after lint completion |
-| **Agents Backend** | Go 1.25 | `qubership-apihub-agents-backend` | 8080 | Manages agent instances, snapshots, namespace security |
+| **API Linter Service** | Go 1.26 | `qubership-api-linter-service` | 8080 | Lints API specs via Spectral and AI/OpenAI engines; optional **version quality scoring** after lint completion |
+| **Agents Backend** | Go 1.26 | `qubership-apihub-agents-backend` | 8080 | Manages agent instances, snapshots, namespace security |
 
 ### 3.3 Separately Deployed
 
 | Service | Language | Repository | Port | Purpose |
 |---------|----------|-----------|------|---------|
-| **Agent** | Go 1.25 | `qubership-apihub-agent` | 8080 | Discovers API specs in K8s clusters via pluggable runners |
+| **Agent** | Go 1.26 | `qubership-apihub-agent` | 8080 | Discovers API specs in K8s clusters via pluggable runners |
 
 ## 4. Data Flow
 
@@ -102,7 +102,7 @@ User → UI → Backend (POST /api/v2/packages/{id}/publish)
         Consumer receives ZIP (config + source files)
                 ↓
         PackageVersionBuilder.run() via api-processor:
-          1. Parse files → detect API type (REST/GraphQL/AsyncAPI/Markdown/Unknown)
+          1. Parse files → detect API or contract type (REST/GraphQL/AsyncAPI/DDL/MCP/Markdown/Unknown)
           2. Build documents (VersionDocument objects)
           3. Extract operations (per HTTP method / per GraphQL query)
           4. Normalize via api-unifier
@@ -170,7 +170,7 @@ Layer 2 (Normalization):
   api-unifier ─── Normalizes API specs (resolve $ref, merge allOf, unify defaults, hash)
                   Defines the CRITICAL SpecType union:
                     'openapi-3.0' | 'openapi-3.1' | 'json-schema-04/06/07' |
-                    'asyncapi-3' | 'graphapi'
+                    'asyncapi-3' | 'graphapi' | 'ddlapi-1.0'
                   Contains resolveSpec() for auto-detection (AsyncAPI 2.x inputs are handled on the path to AsyncAPI 3 rules where applicable)
 
 Layer 3 (Analysis):
@@ -186,7 +186,7 @@ Layer 4 (UI Data Model):
 Layer 5 (Orchestration):
   api-processor ── Main orchestrator (PackageVersionBuilder)
                    Registers ApiBuilder instances per API type:
-                     restApiBuilder, graphqlApiBuilder, asyncApiBuilder (AsyncAPI), textApiBuilder, unknownApiBuilder
+                     restApiBuilder, graphqlApiBuilder, asyncApiBuilder, ddlBuilder, mcpBuilder, textApiBuilder, unknownApiBuilder
                    Implements build strategies: build, changelog, export, document-group (including shareability-aware export)
 
 Layer 6 (UI Rendering):
@@ -226,9 +226,10 @@ class-view (zero APIHUB deps; uses D3, ELK)
 | AsyncAPI | ✅ `asyncapi` | ✅ `Kafka` *(enum label; AsyncAPI build)* | ✅ AsyncAPI runner | ✅ | ✅ `asyncapi-3` | ✅ | ⚠️ partial vs REST | ✅ (apispec-view) | ✅ Spectral (+ scoring) |
 | Protobuf/gRPC | ✅ `protobuf` | ✅ `gRPC` | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Markdown | — | ✅ `MD` | ✅ MD runner | ✅ viewer | — | — | — | — | — |
-| **MCP (future)** | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| **DDLAPI** | ✅ contracts | ✅ `ddlBuilder` | ❌ | ⚠️ contracts | ✅ `ddlapi-1.0` | ✅ | — | ✅ | ❌ |
+| **MCP contracts** | ✅ contracts | ✅ `mcpBuilder` | ❌ | ✅ Contracts tab | ❌ (not a SpecType) | ❌ (not a SpecType) | — | raw/contract views | ❌ |
 
-> **Note for future MCP support**: Adding MCP as a new API type requires changes across 8+ repositories. See Section 9 for the extension roadmap.
+> MCP catalog contracts are distinct from the backend's MCP server. The server exposes APIHUB catalog tools to MCP clients; it is not a catalog document type.
 
 ## 7. Authentication & Authorization
 
@@ -273,60 +274,68 @@ class-view (zero APIHUB deps; uses D3, ELK)
 | Olric | Built-in | Distributed cache + pub/sub (LAN discovery in K8s) |
 | OpenAI API | Optional | AI-powered linting and chat |
 
-## 9. Extension Points for New API Types
+## 9. Extension Points for API and Contract Types
 
-Adding a new API type (e.g., **MCP — Model Context Protocol**) requires changes across the following layers:
+An API type represented by `SpecType` is normalized and usually diffed as a specification. **DDLAPI is such a type**: its canonical value is `ddlapi-1.0`. MCP catalog data is deliberately different: it is a processor **contract type** handled by `mcpBuilder`, not a classic `ApiType` or `SpecType`. The backend MCP server is a separate integration endpoint.
+
+### Contract types: MCP and DDL
+
+`mcpBuilder` and `ddlBuilder` are registered through processor contract constants (`MCP_CONTRACT_TYPE` and `DDL_CONTRACT_TYPE`). Their document types are persisted by backend document/contract models and rendered in the Portal Contracts tab via `contract-types.ts`. DDL additionally has a DDLAPI processing and comparison pipeline; MCP catalog contracts organize endpoint initialization, tools, resources, and prompts without becoming operation APIs.
+
+### Adding another `SpecType`
+
+The following roadmap describes adding another first-class specification type (for example, the earlier AsyncAPI integration), rather than adding MCP as a `SpecType`.
 
 ### Layer 1: Format Definition
-- **Create `qubership-apihub-mcpapi`** (optional): JSON-based intermediate format for MCP specs (like `graphapi` for GraphQL)
+- Define the canonical source or intermediate format when required (for example, `graphapi` for GraphQL).
 
 ### Layer 2: Normalization (`api-unifier`)
-1. Add `'mcp'` to `SpecType` union in `src/spec-type.ts`
+1. Add the new value to `SpecType` in `src/spec-type.ts`
 2. Add detection in `resolveSpec()` function
-3. Create `src/rules/mcp.ts` with `NormalizationRules`
+3. Create a dedicated normalization-rules module
 4. Register in `RULES` map
 
 ### Layer 3: Diffing (`api-diff`)
-1. Create `src/mcp/` comparison module with rules, classification, and descriptions
+1. Create a comparison module with rules, classification, and descriptions
 2. Implement `CompareEngine` function
 3. Register in `COMPARE_ENGINES_MAP`
 
 ### Layer 3b: Visitor (`api-visitor`)
-1. Create `src/apitypes/mcp/` with `McpWalker` and `McpVisitor`
+1. Create an API-type walker and visitor
 2. Define CrawlRules for MCP structure
 
 ### Layer 4: Data Model (`api-data-model` / `api-doc-viewer`)
-1. Create `src/mcp/` module with node kinds, types, and tree builders
-2. Add `createMcpTree()` and `createMcpDiffTree()` functions
+1. Create a type-specific module with node kinds, types, and tree builders
+2. Add normal and diff tree builders
 3. Create React viewer components
 
 ### Layer 5: Processing (`api-processor`)
-1. Create `src/apitypes/mcp/` with `mcpApiBuilder: ApiBuilder<McpDocument>`
+1. Create `src/apitypes/<type>/` with an `ApiBuilder`
 2. Implement parser, document builder, operations builder, dumper
 3. Register in `PackageVersionBuilder` constructor
 4. Update `BuilderType` and `OperationsApiType` unions
 
 ### Layer 6: Backend (`apihub-backend`)
-1. Add `const McpApiType ApiType = "mcp"` in `view/CommonOperation.go`
+1. Add the operation API type constant in `view/CommonOperation.go`
 2. Update switch statements in `entity/OperationEntity.go`
 3. Update search entity mappings
 4. Update build result processing
 
 ### Layer 7: UI (`apihub-ui`)
-1. Add `API_TYPE_MCP` in `shared/src/entities/api-types.ts`
+1. Add the UI API-type constant in `shared/src/entities/api-types.ts`
 2. Create MCP operation viewer component
 3. Update `DocSpecView.tsx` for MCP rendering
 
 ### Layer 8: Agent Discovery (`apihub-agent`)
-1. Create `api_type/mcp/discovery.go` implementing `DiscoveryRunner`
+1. Create `api_type/<type>/discovery.go` implementing `DiscoveryRunner`
 2. Register runner in `document_discovery.go`
 
 ### Layer 9: Linting (`api-linter-service`)
-1. Add `'mcp'` to `ApiType` enum in `view/document.go`
+1. Add the document/API type to the linter enum and configuration
 2. Create/configure linter rules for MCP
 
 ### Layer 10: Build Consumer (`build-task-consumer`)
-1. Add `'Mcp'` to `OperationSchema.apiType` enum
+1. Add the operation API type to the build-consumer schema where applicable
 
 ## 10. CI/CD Architecture
 

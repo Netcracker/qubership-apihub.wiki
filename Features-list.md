@@ -9,6 +9,8 @@
 - **AsyncAPI 3.x** — End-to-end support in the TS stack: normalization (`asyncapi-3` in api-unifier), diff/changelog (api-diff), build/export/changelog strategies (api-processor), Portal UI (operations/changes/shareability); Spectral validation and **version scoring** in the linter service; **K8s discovery** via the agent AsyncAPI runner
 - **Protobuf / gRPC** — Type stub support: backend recognizes the type, build consumer handles it; no dedicated processing pipeline
 - **Markdown** — Document-level support: parsing, rendering, versioning; no operations
+- **DDLAPI** — Database-schema contracts with an end-to-end DDLAPI pipeline: normalization, diff/changelog, processor, document viewer, and Portal contract views.
+- **MCP contracts** — MCP endpoint metadata and tools, prompts, and resources can be published and browsed in the Portal Contracts tab. They are catalog contracts, not an operation `ApiType`.
 - **Unknown / Generic** — Fallback: any file can be stored and versioned as an unknown document
 
 ### 1.2 Package & Version Management
@@ -27,6 +29,7 @@
 - **Slug-based access**: Documents accessible by human-readable slugs
 - **Raw file access**: Download original source files
 - **Markdown rendering**: Full Markdown document rendering with GitHub Flavored Markdown support
+- **Mermaid diagrams**: Mermaid code blocks are rendered as diagrams in Markdown document views, with a safe fallback for invalid diagrams.
 
 ## 2. API Analysis & Processing
 
@@ -202,6 +205,8 @@
   - `search_rest_api_operations` — Search for API operations by text
   - `get_rest_api_operations_specification` — Get OpenAPI spec for an operation
   - `get_rest_api_operation_diff` — Get diff between operation versions
+- **AI assistant**: Honey uses the backend MCP tools for catalog-assisted conversations.
+- **Catalog contracts**: MCP endpoints, tools, prompts, and resources can also be published as MCP contracts and browsed in the Portal. These contracts are separate from the MCP server protocol endpoint.
 
 ### 7.2 AI Chat Integration
 - **OpenAI-powered chat**: Conversational AI interface with MCP tool integration
@@ -286,8 +291,8 @@
 | **AsyncAPI** | Richer than REST for some analytics (e.g. data model depth) | Treat AsyncAPI 3 as the normalized spec; legacy AsyncAPI 2-only edge cases may need migration |
 | **Protobuf/gRPC** | Type stubs only, no processing pipeline | Cannot diff, lint, or render Protobuf specs |
 | **UI API Types** | First-class operation UX for REST, GraphQL, AsyncAPI | Protobuf/Markdown-as-doc and other types are limited or document-only |
-| **Agent Discovery** | No Protobuf/MCP runners yet | gRPC/Protobuf and MCP still manual or future work |
+| **Agent Discovery** | No DDLAPI or MCP contract discovery runners | Database schemas and MCP contracts must be published without agent discovery |
 | **AI Linting** | OpenAPI only | No AI review for GraphQL, AsyncAPI, etc. |
-| **MCP API Type** | Not supported | No parsing, diffing, rendering, or discovery for MCP specs |
+| **DDL API Changes** | Partial UI coverage | DDL contracts are processed and diffed, but the API Changes experience is not yet equivalent to REST/GraphQL |
 
-> **Future work**: Adding MCP API type support will address the last gap. See architecture document Section 9 for the detailed extension roadmap.
+> **Future work**: Protobuf remains a stub path, and agent discovery does not yet cover DDLAPI or MCP contracts. See architecture document Section 9 for the distinction between adding a `SpecType` and adding a contract type.
