@@ -1,89 +1,23 @@
-# Welcome to the qubership-apihub wiki!
+# Qubership APIHUB
 
-This is a Wiki contains documentation and materials related to Qubership-APIHUB product and its ecosystem.
+![Qubership APIHUB logo](https://netcracker.github.io/qubership-apihub/landing/logo.png)
 
-Here we store User documentation, design articles, test cases architecture notes and so on.
+[![Latest release](https://img.shields.io/github/v/release/Netcracker/qubership-apihub)](https://github.com/Netcracker/qubership-apihub/releases)
 
-Please see table of content on the right side.
+The documentation lives in the repository under
+[`docs/`](https://github.com/Netcracker/qubership-apihub/tree/develop/docs) and is published on the
+[documentation site](https://netcracker.github.io/qubership-apihub/docs/). This wiki is no longer updated. Changes to the docs go through pull requests.
 
-## APIHUB
+## Where to go
 
-Application status: Production ready
-
-APIHUB itself is an application (k8s native, microservice architecture based) implements Dev Portal functionality in API Management domain.
-
-For more details please refer to main APIHUB application repository: [https://github.com/Netcracker/qubership-apihub](https://github.com/Netcracker/qubership-apihub)
-
-## Supplementary applications
-
-During APIHUB development and evolution some extra applications were created.
-
-Overall architecture diagram:
-![apihub-applications](images/APIHUB_applications.png)
-
-### APIHUB Agent
-
-#### Status: production ready
-
-#### Description
-
-qubership-apihub-agent is a golang application (microservice) providing the following features:
-
-Designed for k8s deployment; requires ClusterView permissions  
-Uses the k8s API and can execute HTTP calls to cluster services  
-Discovers API specifications (**OpenAPI**, **GraphQL**, **AsyncAPI**, **Markdown**, **JSON Schema**, unknown/generic) exposed by services, with optional **apihub-config** for explicit URLs  
-Integrates with Qubership-APIHUB via Agents Backend
-
-#### Repositories 
-
-[https://github.com/Netcracker/qubership-apihub-agent](https://github.com/Netcracker/qubership-apihub-agent)
-
-### APIHUB API Linter
-
-#### Status: production ready
-
-#### Description
-
-The qubership-api-linter-service is a Golang-based microservice that provides REST APIs for linting and validating API specifications (**OpenAPI** and **AsyncAPI** via Spectral, plus configurable rulesets). It serves as a quality control tool for API definitions. Linting approaches: **Spectral** (CLI) and optional **AI/OpenAI**-based review for OpenAPI. After lint tasks complete, the service can compute a **version-level quality score** and expose it via `GET .../scoring` (see service API spec in the repository).
-
-#### Repositories 
-
-[https://github.com/Netcracker/qubership-api-linter-service](https://github.com/Netcracker/qubership-api-linter-service)
-
-### APIHUB Sniffer
-
-#### Status: On Hold
-
-#### Description
-
-"Cloud Wireshark". Contains two parts:
-
-**sniffer-agent** - DaemonSet for k8s which works on hostNetwork level and collects all network packets to S3 storage
-
-**traffic-analyzer** - A service to load, analyze and make reports on the captured packet data. qubership-apihub-traffic-analyzer is intended to use as web-service in connection with qubership-apihub-sniffer-agent.
-
-#### Repositories
-- [https://github.com/Netcracker/qubership-apihub-sniffer-agent](https://github.com/Netcracker/qubership-apihub-sniffer-agent)
-- [https://github.com/Netcracker/qubership-apihub-traffic-analyzer](https://github.com/Netcracker/qubership-apihub-traffic-analyzer)
-
-
-## Qubership & APIHUB applications map for API Management sub-domains perspective
-
-![apihub-api-management](images/APIHUB_vs_API_Management_domain.png)
-
-## Architecture & features (wiki)
-
-- [Architecture landscape](Architecture-landscape) — system diagram, microservices, TS library stack, API type matrix, deployment
-- [Features list](Features-list) — product capabilities, AsyncAPI/scoring/shareability, agents, limitations
-
-## Development processes guide
-
-Comprehensive description of aspects of Qubership APIHUB development.
-
-Mandatory for reading for new team members.
-
-[Development processes guide](https://github.com/Netcracker/qubership-apihub/wiki/Development-Management-Guide)
-
-## Why Qubership APIHUB? Competitors analysis
-
-*TODO*
+| Destination | Purpose |
+|---|---|
+| [All sites](https://netcracker.github.io/qubership-apihub/) | Navigation page that links every site of the product |
+| [Product landing](https://netcracker.github.io/qubership-apihub/landing/) | What APIHUB is and what the latest releases bring |
+| [Documentation](https://netcracker.github.io/qubership-apihub/docs/) | Installation, user guide, administration, architecture, and development |
+| [Design items](https://netcracker.github.io/qubership-apihub/docs/design/) | Functional design of the Portal features |
+| [API change rules](https://netcracker.github.io/qubership-apihub/docs/reference/api-changes/) | How APIHUB classifies changes between API versions |
+| [Storybooks](https://netcracker.github.io/qubership-apihub/storybook/) | Interactive catalog of the UI components and viewers |
+| [Database ERD](https://netcracker.github.io/qubership-apihub/erd/) | Entity-relationship diagrams of the backend database |
+| [Releases](https://github.com/Netcracker/qubership-apihub/releases) | Release notes and artifacts |
+| [Report an issue](https://github.com/Netcracker/qubership-apihub/issues/new/choose) | Bug reports and feature requests |
